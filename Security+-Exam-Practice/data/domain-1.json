@@ -1,0 +1,2113 @@
+{
+ "schemaVersion": 1,
+ "exam": "SY0-801",
+ "domain": 1,
+ "items": [
+  {
+   "id": "S8-1.1-0001",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A clinic adds a second internet provider and a load-balanced pair of web servers so that its patient portal stays reachable if one link or one server fails. Which of the following security goals does this change primarily support?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Confidentiality",
+     "why": "Confidentiality keeps data from unauthorized readers. Extra links and servers do not hide or encrypt anything."
+    },
+    {
+     "id": "b",
+     "text": "Integrity",
+     "why": "Integrity means data is not altered without authorization. Redundant paths do not detect or prevent changes to data."
+    },
+    {
+     "id": "c",
+     "text": "Availability",
+     "why": "Correct. Redundant links and servers keep the service reachable for authorized users when a component fails."
+    },
+    {
+     "id": "d",
+     "text": "Non-repudiation",
+     "why": "Non-repudiation proves who performed an action, usually with digital signatures. Redundancy does not tie actions to people."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Availability is the part of the CIA triad that keeps systems and data usable when they are needed. Redundancy, load balancing and failover are typical availability controls, while encryption serves confidentiality and hashing serves integrity."
+  },
+  {
+   "id": "S8-1.1-0002",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "After an outage, a security manager must determine which administrator ran a specific command on a core switch and at what time. The switch sends every executed command, with the user name and a timestamp, to a central server. Which element of AAA provides this information?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Authentication",
+     "why": "Authentication verifies the identity of the administrator at login. It does not by itself record what the person did afterward."
+    },
+    {
+     "id": "b",
+     "text": "Authorization",
+     "why": "Authorization decides which commands an authenticated user is allowed to run. It does not keep a record of the commands that were run."
+    },
+    {
+     "id": "c",
+     "text": "Accounting",
+     "why": "Correct. Accounting records who did what and when, which lets the manager trace the command to a user and a time."
+    },
+    {
+     "id": "d",
+     "text": "Identification",
+     "why": "Identification is the claim of an identity, such as typing a user name. It produces no history of actions."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "AAA stands for authentication (prove who you are), authorization (what you may do) and accounting (a record of what you did). Command logging with user names and timestamps is accounting, and it supports investigations and audits."
+  },
+  {
+   "id": "S8-1.1-0003",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A purchasing manager claims that he never approved a large order, although the approval came from his account. The company wants to make such denials impossible to defend in the future. Which of the following controls BEST meets this goal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Require a digital signature with the approver's own private key",
+     "why": "Correct. Only the holder of the private key can create a signature that verifies with the matching public key, which provides non-repudiation."
+    },
+    {
+     "id": "b",
+     "text": "Store a SHA-256 hash of each approved order in the database",
+     "why": "A hash shows that the order was not changed later, but anyone can compute a hash, so it does not prove who approved the order."
+    },
+    {
+     "id": "c",
+     "text": "Encrypt each order with a symmetric key shared by the finance team",
+     "why": "A shared key is known by several people, so any of them could have produced the message. It cannot prove one person's action."
+    },
+    {
+     "id": "d",
+     "text": "Keep approved orders on a mirrored storage volume",
+     "why": "Mirroring protects availability against disk failure. It gives no proof of who approved an order."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Non-repudiation means a person cannot credibly deny an action. A digital signature made with a private key that only one person controls ties the action to that person, and it also proves integrity. Hashes alone and shared secrets cannot identify a single signer."
+  },
+  {
+   "id": "S8-1.1-0004",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company is replacing its VPN, which gives remote users full access to the internal network after one login. The architect wants to follow Zero Trust principles. Which of the following BEST describes the new access model?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Users on the office LAN are trusted, while remote users must pass MFA",
+     "why": "Trusting users because they are on the internal network is the implicit trust that Zero Trust removes."
+    },
+    {
+     "id": "b",
+     "text": "Each request is evaluated using identity, device health and context",
+     "why": "Correct. Zero Trust never trusts by network location; every request to every resource is verified using identity, device posture and context."
+    },
+    {
+     "id": "c",
+     "text": "A stronger perimeter firewall is placed between the VPN and the LAN",
+     "why": "A stronger perimeter still assumes that whatever is inside can be trusted. Zero Trust does not depend on a single perimeter."
+    },
+    {
+     "id": "d",
+     "text": "Users authenticate once each morning and then reach any internal resource",
+     "why": "One login that opens everything is the same broad, persistent trust as the old VPN. Zero Trust verifies access per resource and per session."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Zero Trust follows the idea of never trust, always verify. Access decisions are made for each resource using identity, device posture and other signals such as location or time, and access is limited to what is needed. Network location alone never grants trust."
+  },
+  {
+   "id": "S8-1.1-0005",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A help desk technician must be able to reset passwords for user accounts in one department. The administrator grants only the password-reset permission on that department's accounts instead of adding the technician to the domain administrators group. Which principle is the administrator applying?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Defense in depth",
+     "why": "Defense in depth stacks several layers of controls. Here, one permission set is reduced, which is a different idea."
+    },
+    {
+     "id": "b",
+     "text": "Least privilege",
+     "why": "Correct. The technician receives only the rights needed for the task, on only the accounts concerned."
+    },
+    {
+     "id": "c",
+     "text": "Separation of duties",
+     "why": "Separation of duties splits a sensitive task between people so no one can complete it alone. Nothing is split here."
+    },
+    {
+     "id": "d",
+     "text": "Implicit trust",
+     "why": "Implicit trust grants access based on assumptions such as location. The administrator is doing the opposite by limiting rights."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Least privilege gives users and services only the access needed to do their job, and nothing more. Limiting the scope of rights reduces the damage that an error or a compromised account can cause."
+  },
+  {
+   "id": "S8-1.1-0006",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "During a penetration test, a tester bypassed a misconfigured perimeter firewall and reached a file server. The tester then failed to log in because of MFA, and the endpoint agent on the server blocked the tool used for the next attempt. Which concept does this outcome BEST illustrate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Least privilege",
+     "why": "Least privilege limits the rights of accounts. The scenario describes several separate barriers, not reduced permissions."
+    },
+    {
+     "id": "b",
+     "text": "Compensating control",
+     "why": "A compensating control replaces a control that cannot be implemented. Here, the MFA and endpoint agent were planned layers, not substitutes."
+    },
+    {
+     "id": "c",
+     "text": "Defense in depth",
+     "why": "Correct. When one layer (the firewall) failed, other independent layers (MFA, endpoint protection) still stopped the attack."
+    },
+    {
+     "id": "d",
+     "text": "Security through obscurity",
+     "why": "Obscurity relies on hiding how a system works. The controls that stopped the tester work even when the attacker knows they exist."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Defense in depth uses several independent layers of controls (network, identity, host, data) so that the failure of one layer does not lead to a full compromise. The CIA triad, AAA, Zero Trust and least privilege are all applied across these layers."
+  },
+  {
+   "id": "S8-1.1-0007",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Which of the following is an example of a managerial control?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A host-based firewall that blocks inbound file sharing",
+     "why": "A firewall is enforced by technology, so it is a technical (logical) control."
+    },
+    {
+     "id": "b",
+     "text": "An access control vestibule at the data center entrance",
+     "why": "A vestibule limits physical entry to a space, so it is a physical control."
+    },
+    {
+     "id": "c",
+     "text": "An annual risk assessment reviewed by senior leadership",
+     "why": "Correct. Risk assessments and the decisions made from them are part of managing the security program, which makes them managerial (administrative) controls."
+    },
+    {
+     "id": "d",
+     "text": "Daily rotation of backup tapes by operations staff",
+     "why": "A recurring task carried out by people in daily operations is an operational control."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Managerial (administrative) controls govern the security program: risk assessments, policies, planning and oversight. Technical controls are enforced by systems, operational controls are carried out by people as part of daily work, and physical controls protect spaces and equipment."
+  },
+  {
+   "id": "S8-1.1-0008",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A sign on the fence around a power substation reads: Trespassers will be prosecuted. Which control type does the sign represent?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Preventive",
+     "why": "A preventive control physically or logically stops the action. A sign cannot stop someone from climbing the fence."
+    },
+    {
+     "id": "b",
+     "text": "Detective",
+     "why": "A detective control identifies an event during or after it happens, such as a camera or an alarm. A sign records nothing."
+    },
+    {
+     "id": "c",
+     "text": "Corrective",
+     "why": "A corrective control limits damage or restores a system after an incident. The sign acts before any incident."
+    },
+    {
+     "id": "d",
+     "text": "Deterring",
+     "why": "Correct. The sign tries to discourage an intruder by warning of the consequences, which is a deterrent."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "A deterring control discourages an attack by making it look risky or costly, but it does not block it. Signs, visible cameras and warning banners are classic deterrents, often combined with preventive controls such as locks and fences."
+  },
+  {
+   "id": "S8-1.1-0009",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A factory runs a legacy control system that cannot support multifactor authentication, which the security policy requires. The security team places the system on an isolated network segment that can be reached only through a monitored jump server that enforces MFA. Which control type BEST describes this measure?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Compensating",
+     "why": "Correct. The isolation and the MFA-protected jump server provide equivalent protection because the required control cannot be applied to the system itself."
+    },
+    {
+     "id": "b",
+     "text": "Directive",
+     "why": "A directive control tells people what to do, such as a policy or a procedure. Network isolation enforces access technically."
+    },
+    {
+     "id": "c",
+     "text": "Deterring",
+     "why": "A deterrent only discourages an attacker. Segmentation and a jump server actually restrict who can reach the system."
+    },
+    {
+     "id": "d",
+     "text": "Corrective",
+     "why": "A corrective control acts after an incident to limit damage or restore service. This measure is put in place before any incident."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A compensating control is an alternative safeguard used when the normal control is not possible, for example because of legacy technology or cost. It must reduce the risk to a level close to what the original control would have achieved."
+  },
+  {
+   "id": "S8-1.1-0010",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "After ransomware began encrypting files on a workstation, the endpoint protection agent stopped the process and restored the affected files from local snapshots. Which control type does the file restoration represent?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Detective",
+     "why": "Spotting the malicious process is detective, but the question is about restoring the files, which happens after the damage."
+    },
+    {
+     "id": "b",
+     "text": "Preventive",
+     "why": "A preventive control stops the incident from happening. Some files were already encrypted before the restoration."
+    },
+    {
+     "id": "c",
+     "text": "Corrective",
+     "why": "Correct. Restoring files from snapshots returns the system to its normal state after an incident, which is corrective."
+    },
+    {
+     "id": "d",
+     "text": "Compensating",
+     "why": "A compensating control replaces a control that cannot be used. The restoration is not a substitute for another control."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Corrective controls reduce the impact of an incident and restore normal operation, for example restoring from backup, rolling back changes or reimaging a host. One product often provides several types: the same agent can detect, prevent and correct."
+  },
+  {
+   "id": "S8-1.1-0011",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A notice next to the data center door says: All visitors must sign the logbook and wear a visible badge at all times. Which control type BEST describes this notice?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Preventive",
+     "why": "Nothing in a notice physically stops a visitor. A badge reader or a locked door would be preventive."
+    },
+    {
+     "id": "b",
+     "text": "Directive",
+     "why": "Correct. The notice tells people what they are required to do, which is a directive control."
+    },
+    {
+     "id": "c",
+     "text": "Detective",
+     "why": "A detective control discovers or records an event. The notice itself does not record anything."
+    },
+    {
+     "id": "d",
+     "text": "Compensating",
+     "why": "A compensating control stands in for a control that cannot be implemented. The notice is not replacing another control."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Directive controls instruct people to behave in a certain way: policies, procedures, notices and rules of behavior. They rely on compliance, so they are usually combined with preventive or detective controls such as door locks and visitor log reviews."
+  },
+  {
+   "id": "S8-1.1-0012",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A system administrator installs a file integrity monitoring tool on a web server. The tool compares system binaries with a stored baseline every hour and sends an alert when a file changes. Which of the following BEST classifies this control?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Technical and preventive",
+     "why": "The tool is technical, but it does not block the change; it reports it after the file was modified."
+    },
+    {
+     "id": "b",
+     "text": "Technical and detective",
+     "why": "Correct. It is enforced by software (technical) and its job is to discover changes that already happened (detective)."
+    },
+    {
+     "id": "c",
+     "text": "Operational and corrective",
+     "why": "The tool runs automatically without people performing a task, and it does not restore the original file."
+    },
+    {
+     "id": "d",
+     "text": "Managerial and detective",
+     "why": "The tool does detect changes, but a software tool is not a governance activity, so it is not managerial."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Every control has a category (who or what implements it: technical, managerial, operational, physical) and a type (what it does: preventive, deterring, detective, corrective, compensating, directive). File integrity monitoring is a technical control of the detective type."
+  },
+  {
+   "id": "S8-1.1-0013",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "Two internal services protect their API messages with an HMAC that uses a secret key shared by both services. An auditor states that this design provides integrity but lacks non-repudiation. Which of the following BEST explains the auditor's statement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Both services share the key, so either could have made the MAC",
+     "why": "Correct. A shared secret cannot prove which of the key holders produced a message, so neither service can be held solely responsible."
+    },
+    {
+     "id": "b",
+     "text": "An HMAC can be reversed to recover the original message text",
+     "why": "An HMAC is based on a one-way hash function. It cannot be reversed, and reversibility has nothing to do with non-repudiation."
+    },
+    {
+     "id": "c",
+     "text": "An HMAC cannot detect messages that were modified in transit",
+     "why": "Detecting modification is exactly what an HMAC does. The auditor agrees that integrity is provided."
+    },
+    {
+     "id": "d",
+     "text": "HMAC keys are published in certificates that anyone can download",
+     "why": "HMAC keys are secret symmetric keys. Public keys in certificates belong to asymmetric signatures."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Non-repudiation requires proof tied to a single party, which is why it relies on digital signatures made with a private key held by one entity. An HMAC uses a symmetric key known to both sides, so it proves integrity and that the message came from a key holder, but not which one."
+  },
+  {
+   "id": "S8-1.1-0014",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A security manager is reviewing the controls protecting a server room. Which of the following are preventive controls? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A badge reader that unlocks the door only for authorized staff",
+     "why": "Correct. The badge reader stops unauthorized people from entering, which is preventive."
+    },
+    {
+     "id": "b",
+     "text": "A camera that records everyone entering the room",
+     "why": "A camera records or deters, but it does not stop entry. It is detective (and deterring when visible)."
+    },
+    {
+     "id": "c",
+     "text": "An application allow list on the servers in the room",
+     "why": "Correct. An allow list blocks any program that is not approved before it can run, which is preventive."
+    },
+    {
+     "id": "d",
+     "text": "A weekly review of the door access logs",
+     "why": "Reviewing logs finds suspicious entries after the fact, which is detective."
+    },
+    {
+     "id": "e",
+     "text": "A restore procedure for the servers from offline backups",
+     "why": "Restoring after an incident brings systems back to normal, which is corrective."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "c"
+    ]
+   },
+   "explanation": "Preventive controls stop an unwanted action before it happens, such as locks, badge readers, firewalls and allow lists. Cameras and log reviews are detective, and restoration from backup is corrective."
+  },
+  {
+   "id": "S8-1.1-0015",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "An organization is planning a Zero Trust architecture. Which of the following practices align with Zero Trust principles? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Trust devices because they have an internal IP address",
+     "why": "Trust based on network location is exactly what Zero Trust removes."
+    },
+    {
+     "id": "b",
+     "text": "Segment the network so that workloads reach only the services they need",
+     "why": "Correct. Fine-grained segmentation limits lateral movement and grants only the required paths."
+    },
+    {
+     "id": "c",
+     "text": "Use one shared administrator account for faster troubleshooting",
+     "why": "Shared accounts break accountability and give broad access, which conflicts with least privilege and verification of each identity."
+    },
+    {
+     "id": "d",
+     "text": "Re-evaluate access when the device posture or user risk changes",
+     "why": "Correct. Zero Trust verifies continuously and can reduce or revoke access when signals change."
+    },
+    {
+     "id": "e",
+     "text": "Keep user sessions open for several weeks to reduce login prompts",
+     "why": "Long-lived sessions extend trust far beyond the initial check, which is the opposite of continuous verification."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "b",
+     "d"
+    ]
+   },
+   "explanation": "Zero Trust assumes that the network is already hostile. It verifies every request explicitly, applies least privilege, segments resources to limit lateral movement, and re-evaluates trust when context changes."
+  },
+  {
+   "id": "S8-1.1-0016",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "multiple",
+   "difficulty": 1,
+   "stem": "A data center manager wants to add controls that belong to the physical/environmental category. Which of the following should the manager choose? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A clean-agent fire suppression system in the server hall",
+     "why": "Correct. Fire suppression protects equipment from an environmental threat, so it is a physical/environmental control."
+    },
+    {
+     "id": "b",
+     "text": "Network access control on the management switches",
+     "why": "NAC is enforced by network devices and software, so it is a technical control."
+    },
+    {
+     "id": "c",
+     "text": "Concrete bollards in front of the building entrance",
+     "why": "Correct. Bollards physically stop vehicles from reaching the building, which is a physical control."
+    },
+    {
+     "id": "d",
+     "text": "An acceptable use policy signed by all employees",
+     "why": "A policy that sets rules for behavior is a managerial control."
+    },
+    {
+     "id": "e",
+     "text": "Log correlation rules in the SIEM",
+     "why": "SIEM rules are implemented in software, so they are technical controls."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "c"
+    ]
+   },
+   "explanation": "Physical/environmental controls protect facilities, people and equipment: fences, bollards, locks, lighting, fire suppression and HVAC. Technical controls are implemented in hardware or software, and managerial controls are policies and program oversight."
+  },
+  {
+   "id": "S8-1.1-0017",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "match",
+   "difficulty": 2,
+   "stem": "A new security analyst is building a control inventory. Match each control to its control category. Options may be used more than once.",
+   "data": {
+    "prompt": "Match each control with its category.",
+    "left": [
+     {
+      "id": "l1",
+      "text": "Firewall rule that blocks inbound SMB from the internet"
+     },
+     {
+      "id": "l2",
+      "text": "Data classification policy approved by the board"
+     },
+     {
+      "id": "l3",
+      "text": "Locked cage around the network racks"
+     },
+     {
+      "id": "l4",
+      "text": "Security awareness sessions run by the security team"
+     },
+     {
+      "id": "l5",
+      "text": "Full disk encryption enforced by device management"
+     },
+     {
+      "id": "l6",
+      "text": "Annual risk assessment of critical systems"
+     },
+     {
+      "id": "l7",
+      "text": "Daily check of backup job results by operators"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "text": "Technical/logical"
+     },
+     {
+      "id": "r2",
+      "text": "Managerial/administrative"
+     },
+     {
+      "id": "r3",
+      "text": "Operational"
+     },
+     {
+      "id": "r4",
+      "text": "Physical/environmental"
+     }
+    ]
+   },
+   "answer": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r4",
+     "l4": "r3",
+     "l5": "r1",
+     "l6": "r2",
+     "l7": "r3"
+    }
+   },
+   "explanation": "Technical controls are enforced by hardware or software (firewall rules, disk encryption). Managerial controls direct and oversee the program (policies, risk assessments). Operational controls are tasks people perform as part of daily work (awareness sessions, checking backup results). Physical controls protect spaces and equipment (locked cages)."
+  },
+  {
+   "id": "S8-1.2-0001",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A network engineer wants to upgrade the firmware on the production firewalls next week. According to the company's change management process, which of the following groups reviews the request and approves or rejects it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The change advisory board",
+     "why": "Correct. The CAB reviews the risk, impact, testing and timing of a change and makes the approval decision."
+    },
+    {
+     "id": "b",
+     "text": "The users of the affected applications",
+     "why": "Users are stakeholders who should be informed, but they do not formally approve infrastructure changes."
+    },
+    {
+     "id": "c",
+     "text": "The firewall vendor's support team",
+     "why": "The vendor can give technical advice, but it has no authority over the company's change approvals."
+    },
+    {
+     "id": "d",
+     "text": "The help desk team on duty that week",
+     "why": "The help desk should know about the change to handle calls, but it is not the approval body."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "The change advisory board (CAB) is the group that evaluates change requests, weighing impact, risk, test results and backout plans before approving them. A formal approval process prevents unreviewed changes that could create outages or security gaps."
+  },
+  {
+   "id": "S8-1.2-0002",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "During a maintenance window, an upgrade of the VPN concentrators fails and remote users cannot connect. The team must return the devices to their previous working state before the window closes. Which of the following documents should guide the team?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The impact analysis",
+     "why": "The impact analysis describes what could be affected and how. It is written before the change, not used to undo it."
+    },
+    {
+     "id": "b",
+     "text": "The backout plan",
+     "why": "Correct. A backout plan lists the exact steps and checks needed to return the system to its last known-good state."
+    },
+    {
+     "id": "c",
+     "text": "The standard operating procedure for new accounts",
+     "why": "An SOP for account creation covers a routine task. It does not describe how to undo this upgrade."
+    },
+    {
+     "id": "d",
+     "text": "The updated network diagram",
+     "why": "Diagrams show how the network is built. They do not contain the steps to reverse a failed upgrade."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Backout planning prepares, before approval, the steps needed to reverse a change if it fails. The CAB usually expects a tested backout plan, and the maintenance window should leave enough time to run it."
+  },
+  {
+   "id": "S8-1.2-0003",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A database schema change has been deployed, and new records have already been written in the new format. A bug is found in one report. Rolling back would lose the new records, so the team decides to deploy a small corrective change instead. Which approach is the team using?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Backout planning",
+     "why": "Backout means reversing to the previous state. The team chose not to reverse because it would lose data."
+    },
+    {
+     "id": "b",
+     "text": "Fail forward",
+     "why": "Correct. Fail forward fixes the problem by moving ahead with a corrective change when going back is not practical."
+    },
+    {
+     "id": "c",
+     "text": "Fail-open",
+     "why": "Fail-open describes a control that allows traffic when it fails. It is not a change management decision."
+    },
+    {
+     "id": "d",
+     "text": "Extended maintenance window",
+     "why": "More time does not describe the decision to fix forward instead of rolling back."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Fail forward is the choice to correct a problem with a new change instead of rolling back. It is useful when the change cannot be cleanly reversed, such as with data migrations, but the corrective change still needs review and testing."
+  },
+  {
+   "id": "S8-1.2-0004",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A change disabled TLS 1.0 on the load balancer in front of the payroll system. The next morning, the payroll department's client software failed to connect because it supports only TLS 1.0. Which of the following was MOST likely missed during the impact analysis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The length of the approved maintenance window",
+     "why": "A longer window would not have changed the result, because the problem is the client's protocol support."
+    },
+    {
+     "id": "b",
+     "text": "A legacy client that needs the old protocol",
+     "why": "Correct. The impact analysis should have identified that a legacy client depended on the protocol being removed."
+    },
+    {
+     "id": "c",
+     "text": "An update to the application deny list",
+     "why": "Deny lists block named software. They have nothing to do with the protocol versions a client supports."
+    },
+    {
+     "id": "d",
+     "text": "A restart of the load balancer service",
+     "why": "A restart only applies the configuration. It would not make the client support a newer TLS version."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "An impact analysis must list dependencies, including legacy applications that may not support newer protocols or ciphers. Finding them early lets the team plan an exception, an upgrade or a compensating control instead of causing an outage."
+  },
+  {
+   "id": "S8-1.2-0005",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company enforces an application allow list on all servers. A change to deploy a new monitoring agent was approved and installed, but the agent never started. Which of the following should the change plan have included?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Adding the new agent to the application deny list",
+     "why": "A deny list blocks software. Adding the agent there would prevent it from running even when the allow list permits it."
+    },
+    {
+     "id": "b",
+     "text": "Turning off the allow list for the rest of the year",
+     "why": "Disabling a key preventive control for a long period creates a large security gap and is not needed."
+    },
+    {
+     "id": "c",
+     "text": "Adding the agent's signed executable to the allow list",
+     "why": "Correct. With an allow list, any new software must be added to the approved list, or it will be blocked."
+    },
+    {
+     "id": "d",
+     "text": "Scheduling an application restart right after installation",
+     "why": "A restart will not help, because the allow list will still block an executable that is not approved."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Allow lists block everything not explicitly approved, so a change that adds software, services or new paths must also update the allow list. Including this step in the plan avoids failed changes and avoids the temptation to disable the control."
+  },
+  {
+   "id": "S8-1.2-0006",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An administrator plans to replace an expiring certificate on a busy public web server. The web service loads certificates only when it starts. Which of the following should the change plan include?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A service restart during an approved maintenance window",
+     "why": "Correct. The new certificate takes effect only after the service restarts, which may cause brief downtime, so it belongs in a maintenance window."
+    },
+    {
+     "id": "b",
+     "text": "An immediate full server reboot during peak business hours",
+     "why": "Restarting at peak hours causes avoidable downtime for customers, and a full reboot is not needed when only the web service must reload the certificate."
+    },
+    {
+     "id": "c",
+     "text": "An update to the firewall allow list for the new certificate",
+     "why": "A firewall filters traffic by address and port. A new certificate does not change which ports are used."
+    },
+    {
+     "id": "d",
+     "text": "A new version of the acceptable use policy",
+     "why": "Replacing a certificate does not change the rules of acceptable use for employees."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Change plans must account for technical implications such as service or application restarts and the resulting downtime. Scheduling the restart inside a maintenance window and informing stakeholders limits the impact on users."
+  },
+  {
+   "id": "S8-1.2-0007",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A firewall was moved to a new subnet and its management address changed during an approved change. The change worked as expected. Which of the following should the team do NEXT to complete the change?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rotate the encryption keys of the site-to-site VPNs",
+     "why": "Moving the firewall does not compromise the VPN keys, so rotating them is not a required step."
+    },
+    {
+     "id": "b",
+     "text": "Update the network diagrams to show the new placement",
+     "why": "Correct. Diagrams must match the real network, or later troubleshooting, audits and changes will be based on wrong information."
+    },
+    {
+     "id": "c",
+     "text": "Reissue access badges to the network team",
+     "why": "Badges control physical access. Moving a firewall to a new subnet does not affect them."
+    },
+    {
+     "id": "d",
+     "text": "Revise the acceptable use policy",
+     "why": "The acceptable use policy covers user behavior, which is not affected by the new firewall address."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Documentation is part of change management. After a change, diagrams, policies and procedures must be updated to match reality, and the change ticket closed with the final result."
+  },
+  {
+   "id": "S8-1.2-0008",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "multiple",
+   "difficulty": 1,
+   "stem": "A change advisory board rejected a request to upgrade the email gateway. The meeting notes say: No evidence that the new version works with our configuration. No way described to return to the current version if the upgrade fails. Which of the following items were missing from the request? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Test results from a non-production environment",
+     "why": "Correct. Test results show that the change works with the company's configuration before it reaches production."
+    },
+    {
+     "id": "b",
+     "text": "The updated acceptable use policy",
+     "why": "The policy covers user behavior. The CAB's concerns were about compatibility and recovery."
+    },
+    {
+     "id": "c",
+     "text": "A backout plan",
+     "why": "Correct. A backout plan describes how to return to the current version if the upgrade fails."
+    },
+    {
+     "id": "d",
+     "text": "The list of SIEM correlation rules",
+     "why": "SIEM rules are not related to the CAB's two concerns about this upgrade."
+    },
+    {
+     "id": "e",
+     "text": "The vendor's end-of-life date for the old version",
+     "why": "This may justify the upgrade, but it does not answer the questions raised in the notes."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "c"
+    ]
+   },
+   "explanation": "A CAB expects a change request to include the impact analysis, test results, a backout plan, an owner and a proposed maintenance window. Missing test results or backout steps are common reasons for rejecting a change."
+  },
+  {
+   "id": "S8-1.2-0009",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "An operations team stores all router and firewall configurations in a version control system. Which of the following are benefits of this practice? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "It shows who changed each configuration and when",
+     "why": "Correct. Each commit records the author, time and content of the change, which supports audits and troubleshooting."
+    },
+    {
+     "id": "b",
+     "text": "It encrypts the configurations stored on the devices",
+     "why": "Version control tracks file history. It does not encrypt the configurations stored on the devices."
+    },
+    {
+     "id": "c",
+     "text": "It removes the need for CAB approval",
+     "why": "Version control records changes but does not replace the review and approval process."
+    },
+    {
+     "id": "d",
+     "text": "It allows a quick return to a known-good version",
+     "why": "Correct. Earlier versions are kept, so a configuration can be compared or restored after a bad change."
+    },
+    {
+     "id": "e",
+     "text": "It blocks changes made directly on the devices",
+     "why": "Someone with device access can still change the running configuration directly; version control helps detect the difference but cannot block it."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "d"
+    ]
+   },
+   "explanation": "Version control keeps the history of configuration files, code and documentation. It provides accountability, shows differences between versions and supports fast rollback, which makes it an important part of change management."
+  },
+  {
+   "id": "S8-1.2-0010",
+   "domain": 1,
+   "objective": "1.2",
+   "type": "order",
+   "difficulty": 2,
+   "stem": "A company follows a formal change management process. The change owner documents the request first, then analyzes the impact to decide what must be tested. The CAB reviews the request only after test results are attached. Place the steps for a change to the core switches in the correct order.",
+   "data": {
+    "prompt": "Drag the steps into the correct order, first step at the top.",
+    "items": [
+     {
+      "id": "s1",
+      "text": "Implement the change during the approved maintenance window"
+     },
+     {
+      "id": "s2",
+      "text": "Perform an impact analysis and identify stakeholders"
+     },
+     {
+      "id": "s3",
+      "text": "Obtain approval from the change advisory board"
+     },
+     {
+      "id": "s4",
+      "text": "Submit a change request with a named owner"
+     },
+     {
+      "id": "s5",
+      "text": "Verify the result and update diagrams and procedures"
+     },
+     {
+      "id": "s6",
+      "text": "Test the change in a lab and attach the results"
+     }
+    ]
+   },
+   "answer": {
+    "order": [
+     "s4",
+     "s2",
+     "s6",
+     "s3",
+     "s1",
+     "s5"
+    ]
+   },
+   "explanation": "A change starts with a documented request that has an owner. The impact analysis identifies affected systems and stakeholders and guides testing. The CAB then approves using the test results and backout plan, the change is implemented in the maintenance window, and the team verifies it and updates documentation. If the change had failed, the backout plan would be run before closing the ticket."
+  },
+  {
+   "id": "S8-1.3-0001",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A developer receives a software update that was digitally signed by the vendor. Which key does the developer's system use to verify the signature?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The developer's private key",
+     "why": "The developer's private key is used to sign the developer's own data or decrypt data sent to the developer, not to verify someone else's signature."
+    },
+    {
+     "id": "b",
+     "text": "The vendor's private key",
+     "why": "The vendor's private key creates the signature and must never leave the vendor. Anyone holding it could sign as the vendor."
+    },
+    {
+     "id": "c",
+     "text": "The vendor's public key",
+     "why": "Correct. A signature made with the vendor's private key is verified with the matching public key, usually taken from the vendor's certificate."
+    },
+    {
+     "id": "d",
+     "text": "The developer's public key",
+     "why": "The developer's public key is used by others to encrypt data for the developer. It has no link to the vendor's signature."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "In public key cryptography, the private key signs and the public key verifies; for confidentiality, the public key encrypts and the private key decrypts. A digital signature is created by signing a hash of the data with the signer's private key, so it proves integrity, authenticity and non-repudiation."
+  },
+  {
+   "id": "S8-1.3-0002",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "Employees encrypt sensitive project files with keys issued by the company. Management worries that the files will be unreadable if an employee leaves or loses a key. Which of the following BEST addresses this concern?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Salting",
+     "why": "Salting adds random data before hashing to protect stored passwords. It does not help recover encryption keys."
+    },
+    {
+     "id": "b",
+     "text": "A certificate revocation list",
+     "why": "A CRL announces that certificates are no longer trusted. It cannot recover a lost key."
+    },
+    {
+     "id": "c",
+     "text": "Key escrow",
+     "why": "Correct. Key escrow stores a copy of the keys with a trusted party so authorized staff can recover encrypted data."
+    },
+    {
+     "id": "d",
+     "text": "A wildcard certificate",
+     "why": "A wildcard certificate secures many subdomains with one certificate. It does not provide key recovery."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Key escrow keeps copies of encryption keys under strict control so that data can be recovered when a key is lost or an employee leaves. Because escrowed keys are valuable targets, access to them must be limited and logged."
+  },
+  {
+   "id": "S8-1.3-0003",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company wants its clients to check whether a server certificate has been revoked during each connection, without downloading the full list of revoked certificates from the CA. Which of the following should be used?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Certificate revocation list",
+     "why": "A CRL is a full list of revoked serial numbers that the client downloads and searches, which is what the company wants to avoid."
+    },
+    {
+     "id": "b",
+     "text": "Online Certificate Status Protocol",
+     "why": "Correct. OCSP lets the client ask a responder about the status of one specific certificate and get a signed answer."
+    },
+    {
+     "id": "c",
+     "text": "Certificate signing request",
+     "why": "A CSR is used to request a new certificate from a CA. It does not report revocation status."
+    },
+    {
+     "id": "d",
+     "text": "Certificate pinning in the client",
+     "why": "Pinning ties an application to a specific certificate or key. It does not tell a client whether a certificate was revoked."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "OCSP gives near real-time status for one certificate per query, while a CRL is a larger, periodically published list. OCSP stapling goes further by letting the server attach a recent signed OCSP response to the TLS handshake."
+  },
+  {
+   "id": "S8-1.3-0004",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company hosts the sites shop.example.com, mail.example.com and portal.example.com and wants to secure all of them with a single certificate. Which type of certificate BEST meets this need?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Self-signed certificate",
+     "why": "A self-signed certificate is not trusted by browsers, so visitors would see warnings. Being self-signed says nothing about how many names it covers."
+    },
+    {
+     "id": "b",
+     "text": "Wildcard certificate",
+     "why": "Correct. A certificate for *.example.com covers any first-level subdomain of example.com with one certificate."
+    },
+    {
+     "id": "c",
+     "text": "Root certificate",
+     "why": "A root certificate belongs to a CA and is used to sign other certificates. It is not installed on web servers to secure sites."
+    },
+    {
+     "id": "d",
+     "text": "Code-signing certificate",
+     "why": "A code-signing certificate signs software. It is not used to secure web server connections."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A wildcard certificate uses an asterisk in the leftmost label to cover all subdomains at one level. It simplifies management, but if its private key is stolen, every site it covers is exposed, so the key must be well protected."
+  },
+  {
+   "id": "S8-1.3-0005",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An administrator generates a key pair on a web server and creates a certificate signing request (CSR) to send to a public certificate authority. Which of the following does the CSR contain?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The server's private key and the CA's public key",
+     "why": "The private key must never leave the server, so it is never placed in a CSR."
+    },
+    {
+     "id": "b",
+     "text": "The server's public key and the subject information",
+     "why": "Correct. The CSR holds the public key and identity details such as the domain name, signed with the matching private key."
+    },
+    {
+     "id": "c",
+     "text": "The CA's signature over the server's public key",
+     "why": "The CA's signature appears in the issued certificate, which comes after the CSR is approved."
+    },
+    {
+     "id": "d",
+     "text": "A list of revoked certificates from the same CA",
+     "why": "Revoked certificates are published in a CRL by the CA, not included in a CSR."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "CSR generation creates a request that contains the public key and subject details (such as the common name and subject alternative names). The CA validates the request and returns a signed certificate, while the private key stays on the server."
+  },
+  {
+   "id": "S8-1.3-0006",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Customers report a browser warning on a new public online store. The administrator finds that the site uses a self-signed certificate. Which of the following is the BEST fix?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Install a certificate issued by a trusted third-party CA",
+     "why": "Correct. Browsers already trust well-known public CAs, so a certificate they issue is accepted without warnings."
+    },
+    {
+     "id": "b",
+     "text": "Ask customers to add the certificate to their browsers",
+     "why": "Asking the public to trust a certificate manually is not practical and teaches users to ignore warnings."
+    },
+    {
+     "id": "c",
+     "text": "Replace HTTPS with HTTP to remove the warning",
+     "why": "Removing encryption exposes customer data in transit. It trades a warning for a real vulnerability."
+    },
+    {
+     "id": "d",
+     "text": "Issue a new self-signed certificate with a longer key",
+     "why": "A longer key does not create trust. The new certificate would still not chain to a trusted root."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A self-signed certificate is signed by its own key, so no trusted party vouches for it. Self-signed or internal CA certificates are fine for labs and internal systems that trust them, but public sites need a certificate from a third-party CA that browsers trust."
+  },
+  {
+   "id": "S8-1.3-0007",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "After a certificate renewal, desktop browsers open a company website without errors, but some mobile apps report an untrusted certificate error. The certificate is within its validity dates and matches the host name. Which of the following is the MOST likely cause?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The certificate was added to the CA's revocation list",
+     "why": "A revoked certificate would also fail on desktop browsers that check revocation, and nothing indicates revocation."
+    },
+    {
+     "id": "b",
+     "text": "The server does not send the intermediate CA certificate",
+     "why": "Correct. Without the intermediate, some clients cannot build the chain to a trusted root; desktop browsers often fill the gap from cache."
+    },
+    {
+     "id": "c",
+     "text": "The certificate uses a wildcard in the subject name",
+     "why": "Wildcard certificates are widely supported, and the scenario says the name matches the host."
+    },
+    {
+     "id": "d",
+     "text": "The server's private key is too long for mobile devices",
+     "why": "Common RSA and ECC key sizes are supported by mobile devices. Key length does not cause a trust error."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Trust is based on a chain that ends at a root of trust stored in the client's trust store. The server must present its own certificate and the intermediate certificates; some clients cannot download missing intermediates, so an incomplete chain causes trust errors on some devices only."
+  },
+  {
+   "id": "S8-1.3-0008",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "During a TLS 1.3 handshake, a client and a server must agree on a shared session key over an untrusted network without ever sending that key across the network. Which of the following provides this capability?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ephemeral elliptic-curve Diffie-Hellman",
+     "why": "Correct. ECDHE lets both sides compute the same secret from exchanged public values, and new values for each session give forward secrecy."
+    },
+    {
+     "id": "b",
+     "text": "SHA-384 hashing of the handshake messages",
+     "why": "Hashing protects the integrity of the handshake transcript, but it does not create a shared key by itself."
+    },
+    {
+     "id": "c",
+     "text": "AES-256 in Galois/Counter Mode",
+     "why": "AES-GCM is the symmetric cipher that encrypts the session data after the key is agreed. It does not exchange keys."
+    },
+    {
+     "id": "d",
+     "text": "A code-signing certificate on the server",
+     "why": "Code-signing certificates sign software. They play no role in TLS key agreement."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Key exchange solves the problem of sharing a symmetric key safely. TLS uses asymmetric methods such as ECDHE to agree on the key, then fast symmetric encryption such as AES-GCM for the bulk data. Ephemeral keys provide perfect forward secrecy."
+  },
+  {
+   "id": "S8-1.3-0009",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A sales team's laptops are often left in hotels and taxis. The company wants all data on a lost laptop, including the operating system, temporary files and the swap file, to remain unreadable. Which of the following BEST meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "File-level encryption of the Documents folder",
+     "why": "File encryption protects only the selected files. Temporary files, swap and other folders stay readable."
+    },
+    {
+     "id": "b",
+     "text": "Record-level encryption in the CRM database",
+     "why": "Record-level encryption protects specific database entries. It does not cover the rest of the laptop's disk."
+    },
+    {
+     "id": "c",
+     "text": "Full disk encryption with pre-boot authentication",
+     "why": "Correct. Full disk encryption protects every sector of the drive, including the OS, temporary files and swap."
+    },
+    {
+     "id": "d",
+     "text": "A secure transport protocol for the VPN connection",
+     "why": "Transport encryption protects data while it crosses the network. It does nothing for data stored on a lost laptop."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Encryption can be applied at different levels: full disk, partition, volume, file, database and record. For lost or stolen devices, full disk encryption is the best fit because it protects all data at rest without relying on users to choose what to encrypt."
+  },
+  {
+   "id": "S8-1.3-0010",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "An HR application stores employee records in a database. Policy requires that national ID numbers remain unreadable even to database administrators, while other fields stay available for normal queries. Which of the following BEST meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Full disk encryption on the database server's drives",
+     "why": "Full disk encryption protects data only when the server is powered off or the disk is stolen. Administrators see decrypted data."
+    },
+    {
+     "id": "b",
+     "text": "Transparent encryption of the database files",
+     "why": "Database file encryption protects data at rest, but the database decrypts it automatically for any authorized user, including DBAs."
+    },
+    {
+     "id": "c",
+     "text": "Volume encryption on the storage array",
+     "why": "Volume encryption protects the stored volume, but data is decrypted for every process that reads it, including DBA queries."
+    },
+    {
+     "id": "d",
+     "text": "Record-level encryption managed by the application",
+     "why": "Correct. The application encrypts the sensitive fields with a key that DBAs do not hold, so they see only ciphertext."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Disk, volume and database-level encryption are transparent to anyone with legitimate access to the system, so they protect against stolen media but not against privileged insiders. Record-level or field-level encryption keeps specific values encrypted inside the database, with keys controlled by the application."
+  },
+  {
+   "id": "S8-1.3-0011",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A password database shows that many users have the same password hash value, which makes them easy targets for precomputed hash tables. Which of the following BEST prevents this problem?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Encode each hash with Base64 before storing it",
+     "why": "Base64 is reversible encoding. Equal hashes would still produce equal encoded values."
+    },
+    {
+     "id": "b",
+     "text": "Add a unique random salt to each password before hashing",
+     "why": "Correct. A unique salt makes the hash of the same password different for each user and defeats precomputed tables."
+    },
+    {
+     "id": "c",
+     "text": "Encrypt all the stored hashes with one shared AES key",
+     "why": "Equal hashes encrypted with the same key give equal ciphertext, and the key becomes a single point of failure."
+    },
+    {
+     "id": "d",
+     "text": "Switch the hashing algorithm to MD5 to save storage",
+     "why": "MD5 is broken for security use, and changing the algorithm alone still gives equal hashes for equal passwords."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A salt is a random value stored with each password hash and combined with the password before hashing. It makes identical passwords hash differently and makes precomputed rainbow tables useless. It should be combined with a slow password hashing algorithm."
+  },
+  {
+   "id": "S8-1.3-0012",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A web developer renames variables to meaningless characters and removes all comments from client-side JavaScript so that competitors have difficulty understanding the code. Which technique is the developer using?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hashing",
+     "why": "Hashing produces a fixed-length digest that cannot be run as code. The browser still needs to execute the script."
+    },
+    {
+     "id": "b",
+     "text": "Obfuscation",
+     "why": "Correct. Obfuscation makes code or data harder for people to understand while it still works."
+    },
+    {
+     "id": "c",
+     "text": "Encryption",
+     "why": "Encrypted code would need to be decrypted with a key before the browser could run it. Renaming variables is not encryption."
+    },
+    {
+     "id": "d",
+     "text": "Salting",
+     "why": "Salting adds random data before hashing passwords. It has nothing to do with making code harder to read."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Obfuscation hides meaning without real cryptographic protection. It slows down analysis but can be reversed with enough effort, so it must never replace encryption for protecting secrets such as keys or passwords."
+  },
+  {
+   "id": "S8-1.3-0013",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "An audit finds that several internal servers still use certificates with 1024-bit RSA keys. Which of the following is the BEST action?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Keep the keys but renew the certificates every month",
+     "why": "Frequent renewal with the same weak key does not make the key stronger. A 1024-bit RSA key is considered too short."
+    },
+    {
+     "id": "b",
+     "text": "Generate new key pairs of at least 2048 bits and reissue",
+     "why": "Correct. Current guidance requires RSA keys of at least 2048 bits, with 3072 bits for longer-term protection."
+    },
+    {
+     "id": "c",
+     "text": "Replace the RSA keys with 128-bit AES keys",
+     "why": "AES is a symmetric algorithm. Certificates need an asymmetric key pair, such as RSA or ECC."
+    },
+    {
+     "id": "d",
+     "text": "Change the certificate signature hash from SHA-256 to SHA-512",
+     "why": "A stronger hash does not fix a weak public key. The RSA key length remains the weakness."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Key length determines how hard a key is to break by brute force or mathematical attack. Asymmetric keys must be much longer than symmetric keys for similar strength: RSA 2048 or 3072 bits, or ECC keys of 256 bits or more, compared with AES 128 or 256 bits."
+  },
+  {
+   "id": "S8-1.3-0014",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company is setting up an internal certificate authority. The CA's private signing key must be generated and stored in tamper-resistant hardware and must never be exportable. Which of the following tools BEST meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A Trusted Platform Module in an administrator's laptop",
+     "why": "A TPM protects keys for its own device. It is not designed to serve as a dedicated, highly available CA key store."
+    },
+    {
+     "id": "b",
+     "text": "A hardware security module",
+     "why": "Correct. An HSM is a tamper-resistant device built to generate, store and use keys without exporting them."
+    },
+    {
+     "id": "c",
+     "text": "An encrypted USB flash drive",
+     "why": "A key stored as a file on a USB drive can be copied, so it is exportable by design."
+    },
+    {
+     "id": "d",
+     "text": "A password manager vault",
+     "why": "A password manager stores secrets that users can view and copy. It does not perform signing inside protected hardware."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Hardware security modules generate, store and use cryptographic keys inside tamper-resistant hardware, so the private key never leaves the device. They are the usual tool for protecting CA signing keys and other high-value keys."
+  },
+  {
+   "id": "S8-1.3-0015",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "multiple",
+   "difficulty": 1,
+   "stem": "A legal team requires that signed contracts prove they are unchanged and that the signer cannot deny signing. Which of the following properties does a digital signature provide? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Confidentiality",
+     "why": "A signature does not hide the content. The contract would need to be encrypted for confidentiality."
+    },
+    {
+     "id": "b",
+     "text": "Integrity",
+     "why": "Correct. Any change to the signed content makes the signature check fail."
+    },
+    {
+     "id": "c",
+     "text": "Availability",
+     "why": "Availability keeps systems and data accessible. A signature does not affect uptime."
+    },
+    {
+     "id": "d",
+     "text": "Non-repudiation",
+     "why": "Correct. Only the holder of the private key could have created the signature, so the signer cannot credibly deny it."
+    },
+    {
+     "id": "e",
+     "text": "Obfuscation",
+     "why": "Obfuscation makes content harder to understand. A signature leaves the content readable."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "b",
+     "d"
+    ]
+   },
+   "explanation": "A digital signature is created by signing a hash of the data with the signer's private key. Verifying it with the public key proves that the data is unchanged (integrity) and that it came from the key holder (authentication and non-repudiation). It does not encrypt the content."
+  },
+  {
+   "id": "S8-1.3-0016",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "multiple",
+   "difficulty": 1,
+   "stem": "After a web server's private key was stolen, the company revoked its certificate. Which of the following can clients use to learn that the certificate is no longer trusted? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A certificate revocation list",
+     "why": "Correct. The CA publishes the revoked certificate's serial number in its CRL, which clients can download and check."
+    },
+    {
+     "id": "b",
+     "text": "A certificate signing request",
+     "why": "A CSR requests a new certificate. It does not report the status of an existing one."
+    },
+    {
+     "id": "c",
+     "text": "The Online Certificate Status Protocol",
+     "why": "Correct. An OCSP responder answers queries about the status of a specific certificate."
+    },
+    {
+     "id": "d",
+     "text": "Key escrow",
+     "why": "Key escrow stores keys for recovery. It does not publish revocation information."
+    },
+    {
+     "id": "e",
+     "text": "A wildcard certificate",
+     "why": "A wildcard certificate covers many subdomains. It is not a way to check revocation."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "c"
+    ]
+   },
+   "explanation": "Revocation is checked with a CRL (a signed list published by the CA) or with OCSP (a query about one certificate). A replacement certificate with a new key pair must then be issued, because the stolen key can no longer be trusted."
+  },
+  {
+   "id": "S8-1.3-0017",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "A developer is redesigning how a web application stores user passwords. Which of the following should the developer implement? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A unique random salt for each password",
+     "why": "Correct. Per-user salts make equal passwords hash differently and defeat precomputed tables."
+    },
+    {
+     "id": "b",
+     "text": "Reversible AES encryption of each password",
+     "why": "Passwords should not be recoverable. If the key is stolen, every password can be decrypted at once."
+    },
+    {
+     "id": "c",
+     "text": "A slow password hashing algorithm such as Argon2id",
+     "why": "Correct. Purpose-built password hashing algorithms are deliberately slow and memory-hard, which makes guessing attacks much more expensive."
+    },
+    {
+     "id": "d",
+     "text": "A single round of MD5 for faster logins",
+     "why": "MD5 is fast and broken, which helps attackers test billions of guesses."
+    },
+    {
+     "id": "e",
+     "text": "A Base64 encoding of each password",
+     "why": "Base64 is reversible encoding with no key, so it gives no protection."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "c"
+    ]
+   },
+   "explanation": "Passwords should be stored as salted hashes produced by an algorithm designed for passwords, such as Argon2id, bcrypt or PBKDF2. General-purpose hashing algorithms like SHA-256 are fast, and MD5 is broken, so neither should be used alone for password storage."
+  },
+  {
+   "id": "S8-1.3-0018",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A security analyst must replace legacy management protocols that send data in cleartext. Which of the following provide encryption for data in transit? (Choose three.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Telnet",
+     "why": "Telnet sends commands and passwords in cleartext. It is one of the protocols that must be replaced."
+    },
+    {
+     "id": "b",
+     "text": "SSH",
+     "why": "Correct. SSH encrypts remote management sessions, including credentials and commands."
+    },
+    {
+     "id": "c",
+     "text": "FTP",
+     "why": "Plain FTP sends credentials and files in cleartext."
+    },
+    {
+     "id": "d",
+     "text": "SFTP",
+     "why": "Correct. SFTP transfers files inside an encrypted SSH session."
+    },
+    {
+     "id": "e",
+     "text": "HTTPS",
+     "why": "Correct. HTTPS protects web traffic, including web management interfaces, with TLS."
+    },
+    {
+     "id": "f",
+     "text": "SNMPv2c",
+     "why": "SNMPv2c sends community strings in cleartext. SNMPv3 is the version that adds encryption."
+    }
+   ],
+   "selectCount": 3,
+   "answer": {
+    "correct": [
+     "b",
+     "d",
+     "e"
+    ]
+   },
+   "explanation": "Transport encryption protects data in motion. Secure protocols such as SSH, SFTP, HTTPS (TLS) and SNMPv3 replace Telnet, FTP, HTTP and older SNMP versions, which expose credentials and data to anyone who can capture the traffic."
+  },
+  {
+   "id": "S8-1.1-0500",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the triad of goals: keeping data secret, unaltered, and reachable by authorized users when they need it.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SOP",
+     "why": "SOP (Standard Operating Procedure) is a documented step-by-step instruction set that staff follow to perform a routine task the same way every time."
+    },
+    {
+     "id": "b",
+     "text": "CAB",
+     "why": "CAB (Change Advisory Board) is the group that reviews proposed modifications, weighs their risk and impact, and approves or rejects them."
+    },
+    {
+     "id": "c",
+     "text": "AAA",
+     "why": "AAA (Authentication, Authorization, and Accounting) is the framework that verifies who a user is, decides what they may do, and logs what they did."
+    },
+    {
+     "id": "d",
+     "text": "CIA",
+     "why": "Correct. CIA stands for Confidentiality, Integrity, and Availability."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "CIA stands for Confidentiality, Integrity, and Availability. It is the triad of goals: keeping data secret, unaltered, and reachable by authorized users when they need it."
+  },
+  {
+   "id": "S8-1.1-0501",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the framework that verifies who a user is, decides what they may do, and logs what they did.",
+   "options": [
+    {
+     "id": "a",
+     "text": "CAB",
+     "why": "CAB (Change Advisory Board) is the group that reviews proposed modifications, weighs their risk and impact, and approves or rejects them."
+    },
+    {
+     "id": "b",
+     "text": "AAA",
+     "why": "Correct. AAA stands for Authentication, Authorization, and Accounting."
+    },
+    {
+     "id": "c",
+     "text": "SOP",
+     "why": "SOP (Standard Operating Procedure) is a documented step-by-step instruction set that staff follow to perform a routine task the same way every time."
+    },
+    {
+     "id": "d",
+     "text": "CIA",
+     "why": "CIA (Confidentiality, Integrity, and Availability) is the triad of goals: keeping data secret, unaltered, and reachable by authorized users when they need it."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "AAA stands for Authentication, Authorization, and Accounting. It is the framework that verifies who a user is, decides what they may do, and logs what they did."
+  },
+  {
+   "id": "S8-1.1-0502",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the group that reviews proposed modifications, weighs their risk and impact, and approves or rejects them.",
+   "options": [
+    {
+     "id": "a",
+     "text": "AAA",
+     "why": "AAA (Authentication, Authorization, and Accounting) is the framework that verifies who a user is, decides what they may do, and logs what they did."
+    },
+    {
+     "id": "b",
+     "text": "SOP",
+     "why": "SOP (Standard Operating Procedure) is a documented step-by-step instruction set that staff follow to perform a routine task the same way every time."
+    },
+    {
+     "id": "c",
+     "text": "CAB",
+     "why": "Correct. CAB stands for Change Advisory Board."
+    },
+    {
+     "id": "d",
+     "text": "CIA",
+     "why": "CIA (Confidentiality, Integrity, and Availability) is the triad of goals: keeping data secret, unaltered, and reachable by authorized users when they need it."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "CAB stands for Change Advisory Board. It is the group that reviews proposed modifications, weighs their risk and impact, and approves or rejects them."
+  },
+  {
+   "id": "S8-1.1-0503",
+   "domain": 1,
+   "objective": "1.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is a documented step-by-step instruction set that staff follow to perform a routine task the same way every time.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SOP",
+     "why": "Correct. SOP stands for Standard Operating Procedure."
+    },
+    {
+     "id": "b",
+     "text": "CAB",
+     "why": "CAB (Change Advisory Board) is the group that reviews proposed modifications, weighs their risk and impact, and approves or rejects them."
+    },
+    {
+     "id": "c",
+     "text": "AAA",
+     "why": "AAA (Authentication, Authorization, and Accounting) is the framework that verifies who a user is, decides what they may do, and logs what they did."
+    },
+    {
+     "id": "d",
+     "text": "CIA",
+     "why": "CIA (Confidentiality, Integrity, and Availability) is the triad of goals: keeping data secret, unaltered, and reachable by authorized users when they need it."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "SOP stands for Standard Operating Procedure. It is a documented step-by-step instruction set that staff follow to perform a routine task the same way every time."
+  },
+  {
+   "id": "S8-1.3-0500",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the whole framework of certificate authorities, issued certificates, and trust chains that binds identities to asymmetric credentials.",
+   "options": [
+    {
+     "id": "a",
+     "text": "CSR",
+     "why": "CSR (Certificate Signing Request) is the file a server owner generates with its identity details and public half of a key pair, then sends to a CA for issuance."
+    },
+    {
+     "id": "b",
+     "text": "OCSP",
+     "why": "OCSP (Online Certificate Status Protocol) lets a client query a responder in real time about whether one single issued credential has been withdrawn."
+    },
+    {
+     "id": "c",
+     "text": "PKI",
+     "why": "Correct. PKI stands for Public Key Infrastructure."
+    },
+    {
+     "id": "d",
+     "text": "TLS",
+     "why": "TLS (Transport Layer Security) encrypts traffic between a browser and a server, as in HTTPS, after a handshake that authenticates the server."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "PKI stands for Public Key Infrastructure. It is the whole framework of certificate authorities, issued certificates, and trust chains that binds identities to asymmetric credentials."
+  },
+  {
+   "id": "S8-1.3-0501",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is a periodically published file from a CA naming the serial numbers of credentials withdrawn before their expiry date.",
+   "options": [
+    {
+     "id": "a",
+     "text": "OCSP",
+     "why": "OCSP (Online Certificate Status Protocol) lets a client query a responder in real time about whether one single issued credential has been withdrawn."
+    },
+    {
+     "id": "b",
+     "text": "PKI",
+     "why": "PKI (Public Key Infrastructure) is the whole framework of certificate authorities, issued certificates, and trust chains that binds identities to asymmetric credentials."
+    },
+    {
+     "id": "c",
+     "text": "CRL",
+     "why": "Correct. CRL stands for Certificate Revocation List."
+    },
+    {
+     "id": "d",
+     "text": "TLS",
+     "why": "TLS (Transport Layer Security) encrypts traffic between a browser and a server, as in HTTPS, after a handshake that authenticates the server."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "CRL stands for Certificate Revocation List. It is a periodically published file from a CA naming the serial numbers of credentials withdrawn before their expiry date."
+  },
+  {
+   "id": "S8-1.3-0502",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It lets a client query a responder in real time about whether one single issued credential has been withdrawn.",
+   "options": [
+    {
+     "id": "a",
+     "text": "CRL",
+     "why": "CRL (Certificate Revocation List) is a periodically published file from a CA naming the serial numbers of credentials withdrawn before their expiry date."
+    },
+    {
+     "id": "b",
+     "text": "PKI",
+     "why": "PKI (Public Key Infrastructure) is the whole framework of certificate authorities, issued certificates, and trust chains that binds identities to asymmetric credentials."
+    },
+    {
+     "id": "c",
+     "text": "CSR",
+     "why": "CSR (Certificate Signing Request) is the file a server owner generates with its identity details and public half of a key pair, then sends to a CA for issuance."
+    },
+    {
+     "id": "d",
+     "text": "OCSP",
+     "why": "Correct. OCSP stands for Online Certificate Status Protocol."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "OCSP stands for Online Certificate Status Protocol. It lets a client query a responder in real time about whether one single issued credential has been withdrawn."
+  },
+  {
+   "id": "S8-1.3-0503",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the file a server owner generates with its identity details and public half of a key pair, then sends to a CA for issuance.",
+   "options": [
+    {
+     "id": "a",
+     "text": "OCSP",
+     "why": "OCSP (Online Certificate Status Protocol) lets a client query a responder in real time about whether one single issued credential has been withdrawn."
+    },
+    {
+     "id": "b",
+     "text": "CSR",
+     "why": "Correct. CSR stands for Certificate Signing Request."
+    },
+    {
+     "id": "c",
+     "text": "IPSec",
+     "why": "IPSec (Internet Protocol Security) authenticates and encrypts packets at the network layer, often to build site-to-site tunnels between offices."
+    },
+    {
+     "id": "d",
+     "text": "CRL",
+     "why": "CRL (Certificate Revocation List) is a periodically published file from a CA naming the serial numbers of credentials withdrawn before their expiry date."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "CSR stands for Certificate Signing Request. It is the file a server owner generates with its identity details and public half of a key pair, then sends to a CA for issuance."
+  },
+  {
+   "id": "S8-1.3-0504",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It encrypts traffic between a browser and a server, as in HTTPS, after a handshake that authenticates the server.",
+   "options": [
+    {
+     "id": "a",
+     "text": "PKI",
+     "why": "PKI (Public Key Infrastructure) is the whole framework of certificate authorities, issued certificates, and trust chains that binds identities to asymmetric credentials."
+    },
+    {
+     "id": "b",
+     "text": "CRL",
+     "why": "CRL (Certificate Revocation List) is a periodically published file from a CA naming the serial numbers of credentials withdrawn before their expiry date."
+    },
+    {
+     "id": "c",
+     "text": "TLS",
+     "why": "Correct. TLS stands for Transport Layer Security."
+    },
+    {
+     "id": "d",
+     "text": "CSR",
+     "why": "CSR (Certificate Signing Request) is the file a server owner generates with its identity details and public half of a key pair, then sends to a CA for issuance."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "TLS stands for Transport Layer Security. It encrypts traffic between a browser and a server, as in HTTPS, after a handshake that authenticates the server."
+  },
+  {
+   "id": "S8-1.3-0505",
+   "domain": 1,
+   "objective": "1.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It authenticates and encrypts packets at the network layer, often to build site-to-site tunnels between offices.",
+   "options": [
+    {
+     "id": "a",
+     "text": "PKI",
+     "why": "PKI (Public Key Infrastructure) is the whole framework of certificate authorities, issued certificates, and trust chains that binds identities to asymmetric credentials."
+    },
+    {
+     "id": "b",
+     "text": "IPSec",
+     "why": "Correct. IPSec stands for Internet Protocol Security."
+    },
+    {
+     "id": "c",
+     "text": "CSR",
+     "why": "CSR (Certificate Signing Request) is the file a server owner generates with its identity details and public half of a key pair, then sends to a CA for issuance."
+    },
+    {
+     "id": "d",
+     "text": "CRL",
+     "why": "CRL (Certificate Revocation List) is a periodically published file from a CA naming the serial numbers of credentials withdrawn before their expiry date."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "IPSec stands for Internet Protocol Security. It authenticates and encrypts packets at the network layer, often to build site-to-site tunnels between offices."
+  }
+ ]
+}
