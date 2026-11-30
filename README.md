@@ -5,18 +5,21 @@
 </p>
 
 <h3 align="center">
-  <a href="https://bazeeza.github.io/Comptia-Exam-Practice/Network+-Exam-Practice/">Start practicing now</a>
+  Start practicing now:
+  <a href="https://bazeeza.github.io/Comptia-Exam-Practice/Network+-Exam-Practice/">Network+ (N10-009)</a> ·
+  <a href="https://bazeeza.github.io/Comptia-Exam-Practice/Security+-Exam-Practice/">Security+ (SY0-801)</a>
 </h3>
 
 <p align="center">
   Free. No account. Nothing to install. Works on a phone.<br>
   <a href="https://bazeeza.github.io/Comptia-Exam-Practice/Network+-Exam-Practice/">Network+ simulator</a> ·
+  <a href="https://bazeeza.github.io/Comptia-Exam-Practice/Security+-Exam-Practice/">Security+ simulator</a> ·
   <a href="https://bazeeza.github.io/Comptia-Exam-Practice/">All exams</a> ·
   <a href="https://github.com/Bazeeza/Comptia-Exam-Practice/issues/new">Report a question</a>
 </p>
 
 > Independent practice tool. Not affiliated with or endorsed by CompTIA. CompTIA and Network+ are
-> trademarks of CompTIA, Inc. All questions are original.
+> trademarks of CompTIA, Inc. Security+ is also a trademark of CompTIA, Inc. All questions are original.
 
 ---
 
@@ -51,7 +54,9 @@ simulator lets you practice **under those conditions**, so exam day holds no sur
 
 ## What is covered
 
-All five N10-009 domains, every objective:
+### Network+ (N10-009)
+
+All five domains, every objective:
 
 | Domain | Exam weight | Questions |
 |---|:---:|:---:|
@@ -64,6 +69,24 @@ All five N10-009 domains, every objective:
 
 Plus **143 quick drills** (all 20 ports of objective 1.4 in both directions, and about 100 acronyms
 across the five domains). Pick "Quick drills: ports and acronyms" under Question types in Practice mode.
+
+### Security+ (SY0-801, V8, launched November 2026)
+
+Same simulator, same features: 90 questions in 90 minutes, PBQs first, pass at 750.
+
+| Domain | Exam weight | Questions |
+|---|:---:|:---:|
+| 1.0 General Security Concepts | 16 % | 45 |
+| 2.0 Threats, Vulnerabilities, and Attacks | 24 % | 71 |
+| 3.0 Security Architecture | 19 % | 55 |
+| 4.0 Security Operations | 27 % | 80 |
+| 5.0 Security Program Management and Oversight | 14 % | 45 |
+| **Total** | | **296** (281 multiple choice, 15 PBQs) |
+
+Plus **110 quick drills** on the official acronym list, in Practice mode only.
+
+Both simulators have a **Practice a whole domain** button: one click runs every question of a
+domain, with the explanation after each answer.
 
 Every question was written from the public exam objectives, then reviewed a second time for
 technical accuracy. Nothing comes from a real exam, a "brain dump", a book, a course or another
