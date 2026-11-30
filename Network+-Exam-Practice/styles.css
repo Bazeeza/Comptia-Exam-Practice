@@ -424,3 +424,10 @@ input[type="number"] { width: 6rem; }
 .gh-star:hover { background: #2e7d6b; color: #ffffff; }
 .site-footer .credit { padding-bottom: 0; }
 @media (max-width: 560px) { .gh-star span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+/* ---------- practice a whole domain ---------- */
+
+.domain-quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.6rem; }
+.domain-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; text-align: left; margin: 0; height: 100%; }
+.domain-btn-title { font-weight: 600; }
+.domain-btn-count { font-size: 0.85rem; color: var(--muted); }

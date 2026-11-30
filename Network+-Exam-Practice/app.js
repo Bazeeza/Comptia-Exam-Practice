@@ -797,7 +797,7 @@
     try {
       if (!isObj(raw) || raw.v !== 1) { return null; }
       if (raw.mode !== "exam" && raw.mode !== "practice") { return null; }
-      if (!Array.isArray(raw.ids) || raw.ids.length < 1 || raw.ids.length > 200) { return null; }
+      if (!Array.isArray(raw.ids) || raw.ids.length < 1 || raw.ids.length > 300) { return null; }
       var seen = new Set(), i;
       for (i = 0; i < raw.ids.length; i++) {
         var id = raw.ids[i];
@@ -1004,6 +1004,39 @@
     });
     $("practice-types").addEventListener("change", updatePracticeAvail);
     $("practice-count").addEventListener("input", updatePracticeAvail);
+    buildDomainQuick();
+  }
+
+  /* "Practice a whole domain": every exam-style question of one domain, plus one button for all quick drills. */
+  function buildDomainQuick() {
+    var box = clear($("domain-quick"));
+    bank.domains.forEach(function (d) {
+      var list = examPool().filter(function (it) { return it.domain === d.id; });
+      if (!list.length) { return; }
+      var b = el("button", { type: "button", class: "btn domain-btn" }, [
+        el("span", { class: "domain-btn-title", text: d.id + ".0 " + d.title }),
+        el("span", { class: "domain-btn-count", text: list.length + " questions" })
+      ]);
+      b.addEventListener("click", function () { startWhole(list, d.id + ".0 " + d.title); });
+      box.appendChild(b);
+    });
+    var drills = bank.items.filter(isDrill);
+    if (drills.length) {
+      var q = el("button", { type: "button", class: "btn domain-btn" }, [
+        el("span", { class: "domain-btn-title", text: "Quick drills: ports and acronyms" }),
+        el("span", { class: "domain-btn-count", text: drills.length + " questions" })
+      ]);
+      q.addEventListener("click", function () { startWhole(drills, "Quick drills"); });
+      box.appendChild(q);
+    }
+  }
+
+  function startWhole(list, label) {
+    confirmReplaceSaved().then(function (ok) {
+      if (!ok || !list.length) { return; }
+      begin(newSession("practice", ids(shuffle(list.slice())), 4 * 3600, false,
+        label + ": all " + list.length + " questions, in random order."));
+    });
   }
 
   function practicePool() {
