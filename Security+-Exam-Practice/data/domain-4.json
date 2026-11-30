@@ -1,0 +1,4579 @@
+{
+ "schemaVersion": 1,
+ "exam": "SY0-801",
+ "domain": 4,
+ "items": [
+  {
+   "id": "S8-4.1-0001",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A security engineer places a fake cloud API key inside a configuration file on an internal file server. The key has no real permissions, and any attempt to use it against the provider raises an alert. Which of the following deception techniques is the engineer using?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Honeypot",
+     "why": "A honeypot is a decoy system that attracts attackers. Here the decoy is a single credential, not a whole host."
+    },
+    {
+     "id": "b",
+     "text": "Honeynet",
+     "why": "A honeynet is a network of several decoy systems. Nothing in the scenario involves fake hosts or subnets."
+    },
+    {
+     "id": "c",
+     "text": "Honeytoken",
+     "why": "Correct. A honeytoken is a fake piece of data, such as a credential or key, whose use signals that someone has stolen and tried it."
+    },
+    {
+     "id": "d",
+     "text": "Honeyfile",
+     "why": "A honeyfile is a bait document that alerts when it is opened. The alert here fires when the key is used, not when the file is read."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "A honeytoken is planted data that has no legitimate use, so any use of it is a reliable sign of compromise. A honeyfile would be the bait document itself, and honeypots or honeynets are decoy systems rather than decoy credentials."
+  },
+  {
+   "id": "S8-4.1-0002",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A public API receives bursts of thousands of requests per second from a small number of client addresses. Legitimate clients send only a few requests per minute, and the bursts make the service slow for everyone. Which of the following should the administrator configure FIRST to reduce the impact?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Per-client request rate limiting at the API gateway",
+     "why": "Correct. Rate limiting caps how many requests one client may send in a period, so the heavy clients are throttled while normal clients are unaffected."
+    },
+    {
+     "id": "b",
+     "text": "A network-based intrusion detection sensor on a mirrored port",
+     "why": "A NIDS only raises alerts on copied traffic. It cannot slow down or drop the excess requests."
+    },
+    {
+     "id": "c",
+     "text": "An application block list on the API servers",
+     "why": "An application block list stops named programs from running on a host. It has no effect on incoming network requests."
+    },
+    {
+     "id": "d",
+     "text": "A captive portal in front of the API endpoint",
+     "why": "A captive portal asks a person to accept terms or log in through a web page. API clients are programs and would simply break."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Rate-limiting requests is the direct control for clients that send far more requests than normal. It keeps the API available for legitimate users. Detection-only tools, application control and captive portals address other problems."
+  },
+  {
+   "id": "S8-4.1-0003",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "Customers report phishing messages that appear to come from the company's domain. The messages fail SPF and DKIM checks but are still delivered to recipients' inboxes. Based on the exhibit, which of the following changes would BEST address this issue?",
+   "exhibit": {
+    "title": "DNS TXT records for example.com",
+    "lines": [
+     "example.com.                  TXT  \"v=spf1 ip4:203.0.113.25 include:_spf.mailhost.example -all\"",
+     "sel1._domainkey.example.com.  TXT  \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCg...\"",
+     "_dmarc.example.com.           TXT  \"v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com\""
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "Change the DMARC policy from p=none to p=reject",
+     "why": "Correct. With p=none, receivers only report failures. A reject (or quarantine) policy tells them to refuse messages that fail alignment."
+    },
+    {
+     "id": "b",
+     "text": "Publish a BIMI record that displays the company logo",
+     "why": "BIMI shows a brand logo next to authenticated mail. It gives receivers no instruction to block spoofed messages."
+    },
+    {
+     "id": "c",
+     "text": "Change the SPF qualifier from -all to ~all",
+     "why": "The ~all qualifier is a soft fail, which is weaker than -all. It would make spoofed mail more likely to be accepted."
+    },
+    {
+     "id": "d",
+     "text": "Add a second DKIM selector with a longer key",
+     "why": "A second selector helps with key rotation. Spoofed messages carry no valid signature for any selector, so delivery is unchanged."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "SPF and DKIM already detect the forged messages, but DMARC decides what receivers do with failures. A p=none policy is monitoring only, so moving to quarantine or reject is what stops delivery. BIMI is a branding feature that depends on DMARC enforcement, not a replacement for it."
+  },
+  {
+   "id": "S8-4.1-0004",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "A company wants only company-owned laptops that have current patches and a running EDR agent to receive access when they are plugged into a wired office port. Other devices must stay on a restricted network. Which of the following should the security team implement? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "802.1X port-based authentication with device certificates",
+     "why": "Correct. 802.1X keeps the switch port closed until the device authenticates, so unknown devices never reach the internal network."
+    },
+    {
+     "id": "b",
+     "text": "An endpoint posture and compliance check before access",
+     "why": "Correct. A posture check verifies patch level and the EDR agent, and places failing devices in a restricted network."
+    },
+    {
+     "id": "c",
+     "text": "A captive portal that asks users to accept the use policy",
+     "why": "A captive portal confirms that a person accepted terms. It cannot prove the device is company-owned or patched."
+    },
+    {
+     "id": "d",
+     "text": "Port mirroring of all office ports to a packet analyzer",
+     "why": "Port mirroring copies traffic for analysis. It grants or denies access to no one."
+    },
+    {
+     "id": "e",
+     "text": "A honeynet on a separate VLAN for unknown devices",
+     "why": "A honeynet is a set of decoy systems for studying attackers. It is not an access control for employee devices."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Network access control combines authentication of the device (802.1X) with a check of its security state (posture or compliance). Together they let healthy company laptops in and send everything else to a remediation or guest segment."
+  },
+  {
+   "id": "S8-4.1-0005",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Self-service kiosks in a library run a fixed set of approved programs. The IT team wants any other executable, including new malware never seen before, to be unable to run. Which of the following controls BEST meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Antivirus with daily signature updates",
+     "why": "Signature-based antivirus blocks known malware. Malware that is new and has no signature can still run."
+    },
+    {
+     "id": "b",
+     "text": "An application allow list",
+     "why": "Correct. An allow list permits only the approved programs, so anything else, known or unknown, is blocked by default."
+    },
+    {
+     "id": "c",
+     "text": "An application block list",
+     "why": "A block list stops only the programs that are listed. A new program that is missing from the list runs freely."
+    },
+    {
+     "id": "d",
+     "text": "A host-based intrusion detection system",
+     "why": "A HIDS reports suspicious activity on the host. In detection mode it does not stop programs from starting."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Allow listing is a default-deny model: only named, approved executables can run. It suits fixed-purpose systems like kiosks, where the list of needed programs rarely changes. Block lists and signatures are default-allow and miss new threats."
+  },
+  {
+   "id": "S8-4.1-0006",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "Logs show repeated SQL injection attempts inside HTTP POST bodies sent to a public web application. The development team cannot change the application code for several weeks. Which of the following would BEST protect the application in the meantime?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deploy a web application firewall in front of the application",
+     "why": "Correct. A WAF inspects HTTP requests at Layer 7 and can block injection patterns without any change to the code."
+    },
+    {
+     "id": "b",
+     "text": "Add a Layer 4 firewall rule that blocks TCP port 443",
+     "why": "Blocking port 443 stops the attack only by taking the whole public application offline."
+    },
+    {
+     "id": "c",
+     "text": "Add input validation to every form in the application",
+     "why": "Input validation is the right long-term fix, but it requires the code change that the team cannot make yet."
+    },
+    {
+     "id": "d",
+     "text": "Install a NIDS sensor on a mirrored switch port",
+     "why": "A NIDS can alert on the attempts, but it is out of band and cannot block the malicious requests."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A WAF understands HTTP and can filter malicious parameters, which makes it a good compensating control until the code is fixed. A Layer 4 firewall only sees addresses and ports, so it cannot tell a malicious POST from a normal one."
+  },
+  {
+   "id": "S8-4.1-0007",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A security operations team has separate consoles for endpoint alerts, email filtering, cloud sign-in events and firewall logs. Analysts want one platform that correlates telemetry from all of these layers and can launch a response across them. Which of the following solutions BEST fits this need?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Endpoint detection and response (EDR)",
+     "why": "EDR collects and responds on endpoints only. It would not correlate email, identity and network data on its own."
+    },
+    {
+     "id": "b",
+     "text": "Extended detection and response (XDR)",
+     "why": "Correct. XDR extends detection and response beyond endpoints to email, identity, cloud and network sources in one platform."
+    },
+    {
+     "id": "c",
+     "text": "Traditional signature-based antivirus",
+     "why": "Antivirus scans files on a host for known malware. It offers no cross-source correlation or coordinated response."
+    },
+    {
+     "id": "d",
+     "text": "Unified threat management (UTM) appliance",
+     "why": "A UTM combines firewall, IPS and filtering at the network edge. It does not collect endpoint or cloud identity telemetry."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "XDR is designed to unify detection and response across several security layers, while EDR focuses on endpoint behavior. Antivirus and UTM are single-layer protections."
+  },
+  {
+   "id": "S8-4.1-0008",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A developer accidentally commits a database password and a cloud access key to a shared code repository. The company wants to detect this kind of mistake automatically whenever code is pushed. Which of the following should be enabled?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Code signing for every release build",
+     "why": "Code signing proves who published a build and that it was not altered. It does not look for credentials inside the source."
+    },
+    {
+     "id": "b",
+     "text": "Static code analysis for logic flaws",
+     "why": "Static analysis looks for coding errors such as injection risks. Its main purpose is to find vulnerable code, not exposed credentials."
+    },
+    {
+     "id": "c",
+     "text": "Secrets scanning on the repository",
+     "why": "Correct. Secrets scanning searches commits for patterns such as keys, tokens and passwords, and alerts or blocks the push."
+    },
+    {
+     "id": "d",
+     "text": "Input validation in the application",
+     "why": "Input validation checks data that users submit at run time. It has nothing to do with what developers commit."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Secrets scanning is the repository control aimed at leaked credentials. Once a secret is found, it must also be revoked and rotated, because removing it from the latest commit leaves it in the history."
+  },
+  {
+   "id": "S8-4.1-0009",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A penetration tester shows that a malicious script injected into a forum page can read users' session cookies, and that the same cookies are also sent over plain HTTP when users follow an old link. Which of the following changes to the session cookie would BEST address both findings?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set the SameSite=Strict attribute on the cookie",
+     "why": "SameSite limits when the cookie is sent on cross-site requests, which mainly helps against CSRF. Scripts on the page can still read it."
+    },
+    {
+     "id": "b",
+     "text": "Set the HttpOnly and Secure attributes on the cookie",
+     "why": "Correct. HttpOnly hides the cookie from client-side scripts, and Secure means the browser sends it only over HTTPS."
+    },
+    {
+     "id": "c",
+     "text": "Increase the length of the session identifier",
+     "why": "A longer identifier is harder to guess, but a stolen identifier works just as well no matter its length."
+    },
+    {
+     "id": "d",
+     "text": "Sign the forum application's code before deployment",
+     "why": "Code signing proves the origin of the code. It does not change how the browser handles cookies."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "The two weaknesses map to two cookie attributes: HttpOnly blocks script access (limiting theft through cross-site scripting), and Secure prevents transmission over unencrypted HTTP. Fixing the injection flaw itself is still needed, but these secure cookie settings reduce the damage."
+  },
+  {
+   "id": "S8-4.1-0010",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "An email gateway opens suspicious attachments in an isolated virtual environment, watches what they do for a few minutes, and delivers the message only if no malicious behavior is seen. Which of the following techniques does the gateway use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sandboxing",
+     "why": "Correct. A sandbox runs untrusted code in an isolated environment so its behavior can be observed without risk to real systems."
+    },
+    {
+     "id": "b",
+     "text": "Honeypot",
+     "why": "A honeypot is a decoy system meant to attract attackers. It does not inspect files before delivery."
+    },
+    {
+     "id": "c",
+     "text": "Segmentation",
+     "why": "Segmentation separates networks into zones. It does not execute attachments to observe them."
+    },
+    {
+     "id": "d",
+     "text": "Code signing",
+     "why": "Code signing verifies the publisher of software. Most malicious attachments are unsigned, and a signature says nothing about behavior."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Sandboxing (sometimes called detonation) lets a security tool run a file safely and judge it by behavior, which catches threats that have no known signature. The isolation keeps any damage inside the sandbox."
+  },
+  {
+   "id": "S8-4.1-0011",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "During a walk-through, an administrator finds an unauthorized wireless access point connected to a network jack in a conference room. Management wants such devices to be detected and contained automatically in the future. Which of the following should be deployed?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A network-based intrusion detection system",
+     "why": "A NIDS analyzes wired traffic for attack patterns. It does not survey radio frequencies for rogue access points."
+    },
+    {
+     "id": "b",
+     "text": "A wireless intrusion prevention system",
+     "why": "Correct. A WIPS monitors the radio environment, identifies rogue or unauthorized access points and can take action to contain them."
+    },
+    {
+     "id": "c",
+     "text": "A host-based intrusion prevention system",
+     "why": "A HIPS protects one host from malicious activity. It has no view of wireless devices in the building."
+    },
+    {
+     "id": "d",
+     "text": "A captive portal on the guest wireless network",
+     "why": "A captive portal controls guest logins on an approved network. It cannot find access points that were never authorized."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A WIPS is the wireless counterpart of an IPS: its sensors watch the airwaves, compare access points with an authorized list and can contain rogue devices. Wired IDS/IPS tools and captive portals do not see rogue radios."
+  },
+  {
+   "id": "S8-4.1-0012",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "An administrator is preparing a new Linux web server before it goes into production. Which of the following actions are hardening steps for this server? (Choose three.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Disable services and close ports the server does not need",
+     "why": "Correct. Every unused service is extra attack surface, so removing it is a basic hardening step."
+    },
+    {
+     "id": "b",
+     "text": "Run SELinux in enforcing mode",
+     "why": "Correct. SELinux enforces mandatory access control, which limits what a compromised process can reach."
+    },
+    {
+     "id": "c",
+     "text": "Change default passwords and remove default accounts",
+     "why": "Correct. Default credentials are widely known and are among the first things attackers try."
+    },
+    {
+     "id": "d",
+     "text": "Allow direct root login over SSH with a password",
+     "why": "Direct root login with a password makes brute-force attacks easier and removes individual accountability."
+    },
+    {
+     "id": "e",
+     "text": "Keep the vendor's sample web pages for later testing",
+     "why": "Sample content and scripts often contain known weaknesses and should be removed before production."
+    },
+    {
+     "id": "f",
+     "text": "Install a full desktop environment for troubleshooting",
+     "why": "Extra software packages enlarge the attack surface and need patching, with no benefit for a web server."
+    }
+   ],
+   "selectCount": 3,
+   "answer": {
+    "correct": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "explanation": "Hardening reduces attack surface and tightens configuration: remove what is not needed, replace defaults and enforce strict access controls such as SELinux. The wrong options all add attack surface or weaken authentication."
+  },
+  {
+   "id": "S8-4.1-0013",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company with an Active Directory domain must make every Windows workstation lock the screen after 10 minutes of inactivity. Which of the following is the MOST efficient way to apply and enforce this setting?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Group Policy linked to the workstations",
+     "why": "Correct. Group Policy pushes and reapplies settings centrally to every domain-joined Windows computer."
+    },
+    {
+     "id": "b",
+     "text": "An SELinux policy module on each workstation",
+     "why": "SELinux is a mandatory access control system for Linux. It does not apply to Windows workstations."
+    },
+    {
+     "id": "c",
+     "text": "A captive portal on the office network",
+     "why": "A captive portal controls network access through a web page. It cannot change local screen lock settings."
+    },
+    {
+     "id": "d",
+     "text": "A manual change by technicians at each desk",
+     "why": "Manual changes are slow, error-prone and not enforced if a user later changes the setting."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Group Policy is the native way to configure and enforce operating system security settings on domain-joined Windows systems. It reapplies the setting at each refresh, so local changes are corrected."
+  },
+  {
+   "id": "S8-4.1-0014",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A company must stop employees from uploading files that contain payment card numbers to personal cloud storage. Many employees work from home without a VPN and their laptops browse the internet directly. Which of the following solutions BEST meets the requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "DLP inspection on the centralized web proxy",
+     "why": "A centralized proxy inspects only the traffic that passes through it. Laptops that browse directly from home bypass it."
+    },
+    {
+     "id": "b",
+     "text": "Agent-based DLP installed on the laptops",
+     "why": "Correct. An endpoint DLP agent inspects files and uploads on the device itself, wherever the laptop is connected."
+    },
+    {
+     "id": "c",
+     "text": "A URL category block list on the office firewall",
+     "why": "Category blocking at the office edge has no effect on home traffic and does not inspect file contents."
+    },
+    {
+     "id": "d",
+     "text": "A host-based intrusion detection system",
+     "why": "A HIDS looks for signs of attack on the host. It does not classify data or block uploads of sensitive content."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Content filtering can be done at a central proxy or by an agent on each endpoint. When devices often leave the corporate network, only the agent-based approach sees their traffic, so it is the BEST fit for DLP here."
+  },
+  {
+   "id": "S8-4.1-0015",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A building's HVAC controllers and badge readers sit on the same flat network as staff workstations. The controllers cannot run security software. Which of the following would BEST reduce the risk that a compromised workstation could reach them?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Install antivirus software on every controller",
+     "why": "The scenario states that the controllers cannot run security software, so this option is not possible."
+    },
+    {
+     "id": "b",
+     "text": "Deploy a honeynet next to the controllers",
+     "why": "A honeynet attracts and observes attackers. It does nothing to stop a workstation from reaching the real controllers."
+    },
+    {
+     "id": "c",
+     "text": "Configure a captive portal for the controllers",
+     "why": "Controllers are unattended devices and cannot click through a captive portal page."
+    },
+    {
+     "id": "d",
+     "text": "Segment the controllers and filter traffic to them",
+     "why": "Correct. Placing the controllers in their own segment, with firewall rules that allow only needed management traffic, isolates them from workstations."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Segmentation is the standard mitigation for devices that cannot protect themselves. A separate VLAN or zone with strict access rules limits lateral movement from compromised user systems."
+  },
+  {
+   "id": "S8-4.1-0016",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An analyst sees remote desktop brute-force attempts from many internet addresses against the internal server 10.0.5.20. The perimeter firewall processes rules from top to bottom. Based on the exhibit, which rule should be removed or restricted to stop this traffic?",
+   "exhibit": {
+    "title": "Perimeter firewall rule list (inbound and outbound)",
+    "lines": [
+     "#  Action  Proto  Source          Destination     Port",
+     "1  ALLOW   TCP    any             10.0.5.10       443",
+     "2  ALLOW   UDP    10.0.1.53       any             53",
+     "3  ALLOW   TCP    any             any             3389",
+     "4  DENY    any    any             any             any"
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "Rule 1",
+     "why": "Rule 1 allows HTTPS to the web server 10.0.5.10. It does not involve the remote desktop port or the targeted server."
+    },
+    {
+     "id": "b",
+     "text": "Rule 2",
+     "why": "Rule 2 allows DNS queries from the internal resolver outbound. It does not permit inbound connections to 10.0.5.20."
+    },
+    {
+     "id": "c",
+     "text": "Rule 3",
+     "why": "Correct. Rule 3 permits TCP 3389 from any source to any destination, which exposes remote desktop to the whole internet."
+    },
+    {
+     "id": "d",
+     "text": "Rule 4",
+     "why": "Rule 4 is the final deny-all rule. It blocks traffic that no earlier rule allowed, so it is not the cause."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Rule 3 is overly permissive: any source may reach TCP 3389 on any internal host. It should be removed, or limited to a VPN or jump host address range. Rule order matters because the first matching rule wins."
+  },
+  {
+   "id": "S8-4.1-0017",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "An employee loses a company smartphone that holds corporate email. The security team wants to erase the corporate data remotely and require a screen lock on all such phones. Which of the following solutions provides these capabilities?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mobile device management (MDM)",
+     "why": "Correct. MDM enforces policies such as screen lock and encryption on mobile devices and can wipe them remotely."
+    },
+    {
+     "id": "b",
+     "text": "Network access control (NAC)",
+     "why": "NAC decides whether a device may join a network. It cannot wipe a phone that is already lost."
+    },
+    {
+     "id": "c",
+     "text": "Data loss prevention (DLP)",
+     "why": "DLP watches data flows for sensitive content. It does not enforce device screen locks or remote wipe."
+    },
+    {
+     "id": "d",
+     "text": "Wireless intrusion prevention (WIPS)",
+     "why": "A WIPS detects rogue wireless devices in a building. It has no control over lost phones."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "MDM provides central configuration, compliance enforcement and remote actions such as lock or wipe for mobile devices. It is the standard control for lost or stolen corporate phones."
+  },
+  {
+   "id": "S8-4.1-0018",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A team is choosing between a network-based intrusion prevention system (NIPS) and a network-based intrusion detection system (NIDS). Which of the following statements about these systems are correct? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A NIPS is placed inline and can drop malicious packets",
+     "why": "Correct. Because traffic flows through it, a NIPS can block or drop packets that match an attack."
+    },
+    {
+     "id": "b",
+     "text": "A NIDS usually receives a copy of traffic and only alerts",
+     "why": "Correct. A NIDS is out of band, typically fed by a mirrored port or tap, so it can detect but not block."
+    },
+    {
+     "id": "c",
+     "text": "A NIDS can read encrypted TLS payloads without any keys",
+     "why": "Neither system can inspect encrypted payloads without decryption or access to the keys."
+    },
+    {
+     "id": "d",
+     "text": "A NIPS is usually connected out of band to a mirrored port",
+     "why": "Out-of-band placement on a mirrored port describes a NIDS. A NIPS must sit inline to block traffic, which also means its failure or a false positive can interrupt legitimate traffic."
+    },
+    {
+     "id": "e",
+     "text": "A NIDS protects one host by watching its local processes",
+     "why": "Watching local processes describes a host-based system (HIDS), not a network-based one."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "The key difference is placement: a NIPS sits inline and can take action, while a NIDS sees a copy of the traffic and alerts. The inline position gives the NIPS its blocking power but also makes it a possible point of failure."
+  },
+  {
+   "id": "S8-4.2-0001",
+   "domain": 4,
+   "objective": "4.2",
+   "type": "order",
+   "difficulty": 1,
+   "stem": "A company is formalizing how it manages hardware from the first business need until the device leaves the organization. Place the asset management life cycle stages in the correct order.",
+   "data": {
+    "prompt": "Drag the stages into the correct order, from first to last.",
+    "items": [
+     {
+      "id": "s1",
+      "text": "Assignment and accounting: record the owner and custodian of the asset"
+     },
+     {
+      "id": "s2",
+      "text": "Disposal and decommissioning: sanitize or destroy the asset and update records"
+     },
+     {
+      "id": "s3",
+      "text": "Planning and scoping: define the need, requirements and budget"
+     },
+     {
+      "id": "s4",
+      "text": "Monitoring and asset tracking: keep inventory, location and status current"
+     },
+     {
+      "id": "s5",
+      "text": "Acquisition and procurement: buy the asset from an approved source"
+     }
+    ]
+   },
+   "answer": {
+    "order": [
+     "s3",
+     "s5",
+     "s1",
+     "s4",
+     "s2"
+    ]
+   },
+   "explanation": "An asset is first planned, then acquired through a controlled procurement process, then assigned to an accountable owner, then tracked while it is in use, and finally decommissioned and disposed of securely. Each stage feeds the inventory that security depends on."
+  },
+  {
+   "id": "S8-4.2-0002",
+   "domain": 4,
+   "objective": "4.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company is retiring several database servers whose solid-state drives held customer records. The drives will leave the company's premises. Which of the following is the BEST approach?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Run a quick format on each drive before it leaves",
+     "why": "A quick format only rebuilds the file system tables. Most of the data remains recoverable."
+    },
+    {
+     "id": "b",
+     "text": "Delete the database files and empty the recycle bin",
+     "why": "Deleting files removes references to the data, not the data itself, which tools can still recover."
+    },
+    {
+     "id": "c",
+     "text": "Sanitize or destroy the drives and keep certificates",
+     "why": "Correct. Proper sanitization or physical destruction makes data unrecoverable, and a certificate documents it for audit."
+    },
+    {
+     "id": "d",
+     "text": "Reinstall the operating system and sell the servers",
+     "why": "A new OS install overwrites only part of the drive and leaves much of the old data recoverable."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Disposal and decommissioning must make the data unrecoverable and leave evidence that it was done. Simple deletion and formatting are not sufficient, especially on SSDs, whose wear leveling keeps copies in hidden areas."
+  },
+  {
+   "id": "S8-4.2-0003",
+   "domain": 4,
+   "objective": "4.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An analyst finds a laptop that connects to the VPN every night. The inventory lists the laptop's serial number, but there is no record of who holds it or which department is responsible. Which asset management stage was MOST likely handled poorly?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Planning and scoping",
+     "why": "Planning defines the need and budget before purchase. The missing information concerns who holds the laptop now."
+    },
+    {
+     "id": "b",
+     "text": "Acquisition and procurement",
+     "why": "The device was bought and entered in the inventory, so the purchase itself was recorded."
+    },
+    {
+     "id": "c",
+     "text": "Disposal and decommissioning",
+     "why": "The laptop is still in active use, so it has not reached the disposal stage."
+    },
+    {
+     "id": "d",
+     "text": "Assignment and accounting",
+     "why": "Correct. Assignment and accounting records the owner or custodian of each asset, which is exactly what is missing."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Without an accountable owner, nobody is responsible for patching the device, nobody can confirm its use is legitimate, and incident responders lose time. Assignment and accounting closes that gap."
+  },
+  {
+   "id": "S8-4.2-0004",
+   "domain": 4,
+   "objective": "4.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A purchasing clerk buys network switches from an unknown online reseller because the price is far below the usual vendor price. Security later finds that the switches run unsigned, modified firmware. Which asset management process should be improved to prevent this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Acquisition and procurement",
+     "why": "Correct. Procurement controls, such as approved vendor lists and authorized resellers, reduce the risk of counterfeit or tampered hardware."
+    },
+    {
+     "id": "b",
+     "text": "Monitoring and asset tracking",
+     "why": "Tracking keeps the inventory current after purchase. It would not stop a tampered device from being bought."
+    },
+    {
+     "id": "c",
+     "text": "Disposal and decommissioning",
+     "why": "Disposal deals with the end of an asset's life, not with where it was bought."
+    },
+    {
+     "id": "d",
+     "text": "Assignment and accounting",
+     "why": "Assignment records the owner of the switch. The owner has no influence on the source of the device."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Supply chain risk is managed at acquisition: buying only from approved suppliers, checking authenticity and validating firmware before deployment. A low price from an unknown source is a common sign of gray-market or counterfeit equipment."
+  },
+  {
+   "id": "S8-4.2-0005",
+   "domain": 4,
+   "objective": "4.2",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "An audit finds that the hardware and software inventory is more than a year out of date and many devices on the network are missing from it. Which of the following are security implications of this situation? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Unlisted devices can be missed by patching and scans",
+     "why": "Correct. Vulnerability scans and patch jobs are usually scoped from the inventory, so unknown devices stay unpatched."
+    },
+    {
+     "id": "b",
+     "text": "Responders may struggle to find an affected device's owner",
+     "why": "Correct. During an incident, missing ownership data slows containment and decision making."
+    },
+    {
+     "id": "c",
+     "text": "Multifactor authentication stops working for all users",
+     "why": "MFA depends on identity systems, not on the hardware inventory. It keeps working."
+    },
+    {
+     "id": "d",
+     "text": "Encryption keys on the devices expire immediately",
+     "why": "Key expiry is set by the certificate or key policy and is unrelated to inventory accuracy."
+    },
+    {
+     "id": "e",
+     "text": "The SIEM deletes logs from devices without a record",
+     "why": "A SIEM processes the logs it receives. It does not delete data because an asset is missing from the inventory."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "You cannot protect what you do not know you have. An inaccurate inventory leaves devices outside patching, scanning and monitoring, and makes incident response slower because nobody knows who owns or depends on an affected device."
+  },
+  {
+   "id": "S8-4.3-0001",
+   "domain": 4,
+   "objective": "4.3",
+   "type": "order",
+   "difficulty": 1,
+   "stem": "A new security analyst must follow the company's vulnerability management process for a monthly cycle. Place the tasks in the order they should be performed.",
+   "data": {
+    "prompt": "Drag the tasks into the correct order, from first to last.",
+    "items": [
+     {
+      "id": "s1",
+      "text": "Remediate: apply patches or configuration changes to the selected findings"
+     },
+     {
+      "id": "s2",
+      "text": "Report: share results and trends with system owners and management"
+     },
+     {
+      "id": "s3",
+      "text": "Identify: scan the in-scope assets and collect findings"
+     },
+     {
+      "id": "s4",
+      "text": "Verify: rescan to confirm that the fixes removed the vulnerabilities"
+     },
+     {
+      "id": "s5",
+      "text": "Prioritize: assess severity and exposure to decide what to fix first"
+     }
+    ]
+   },
+   "answer": {
+    "order": [
+     "s3",
+     "s5",
+     "s1",
+     "s4",
+     "s2"
+    ]
+   },
+   "explanation": "Vulnerabilities are first identified, then prioritized by severity and context, then remediated. A rescan verifies that the fix worked, and reporting closes the cycle and feeds the next one. Reporting after verification shows real, confirmed progress."
+  },
+  {
+   "id": "S8-4.3-0002",
+   "domain": 4,
+   "objective": "4.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A vulnerability scan produced the findings in the exhibit. The team can fix only one system today. Which system should be remediated FIRST?",
+   "exhibit": {
+    "title": "Vulnerability scan summary",
+    "lines": [
+     "Host        Exposure      Finding                                   CVSS  Public exploit",
+     "web01       Internet      Remote code execution in web server       9.8   Yes",
+     "hr-db01     Internal      Database privilege escalation             7.8   No",
+     "print02     Internal      SNMP default community string             5.3   Yes",
+     "dev-test03  Isolated lab  TLS 1.0 still enabled                     4.3   No"
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "web01",
+     "why": "Correct. web01 combines the highest severity, exposure to the internet and a public exploit, so it is the most likely to be attacked soon."
+    },
+    {
+     "id": "b",
+     "text": "hr-db01",
+     "why": "hr-db01 has a high score, but it is internal and has no public exploit, so the immediate likelihood of attack is lower."
+    },
+    {
+     "id": "c",
+     "text": "print02",
+     "why": "print02 has a public weakness, but its severity is medium and it is reachable only from the internal network."
+    },
+    {
+     "id": "d",
+     "text": "dev-test03",
+     "why": "dev-test03 has the lowest score and sits in an isolated lab, which makes it the lowest priority."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Prioritization weighs severity (such as the CVSS score) together with context: exposure, exploit availability and asset value. An internet-facing remote code execution flaw with a public exploit is the most urgent item here."
+  },
+  {
+   "id": "S8-4.3-0003",
+   "domain": 4,
+   "objective": "4.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "Vulnerability scans are scoped from a spreadsheet of subnets that was last updated two years ago. The network team has since added several new subnets that were never scanned. Which of the following would BEST help the security team identify every subnet in use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cloud security posture management",
+     "why": "CSPM reviews cloud account settings. It does not track on-premises subnets and address assignments."
+    },
+    {
+     "id": "b",
+     "text": "A responsible disclosure policy",
+     "why": "A disclosure policy tells outside researchers how to report flaws. It does not inventory internal address space."
+    },
+    {
+     "id": "c",
+     "text": "IP address management (IPAM) data",
+     "why": "Correct. IPAM tracks subnets, DHCP scopes and address assignments, so it gives an accurate scope for scanning."
+    },
+    {
+     "id": "d",
+     "text": "Source code review of in-house tools",
+     "why": "Source code review finds flaws in software. It gives no information about which subnets exist."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "IPAM is an identification aid in vulnerability management: it shows which address ranges are actually in use, so scans can cover all of them. A stale manual list leaves new networks unscanned."
+  },
+  {
+   "id": "S8-4.3-0004",
+   "domain": 4,
+   "objective": "4.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company runs workloads in three cloud accounts. Engineers often create storage buckets with public access and security groups that allow inbound traffic from any address. Which of the following tools would BEST detect these misconfigurations continuously?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Network-based intrusion detection system",
+     "why": "A NIDS looks for attack patterns in network traffic. It does not review cloud resource settings."
+    },
+    {
+     "id": "b",
+     "text": "Cloud security posture management (CSPM)",
+     "why": "Correct. CSPM continuously checks cloud configurations against policies and flags issues such as public buckets and open security groups."
+    },
+    {
+     "id": "c",
+     "text": "Static code analysis of the applications",
+     "why": "Static analysis reviews application source code, not the configuration of the cloud accounts."
+    },
+    {
+     "id": "d",
+     "text": "IP address management (IPAM)",
+     "why": "IPAM tracks address assignments. It has no view of storage permissions or security group rules."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "CSPM tools connect to cloud provider APIs and evaluate settings across accounts, which makes them the main way to identify cloud misconfigurations at scale."
+  },
+  {
+   "id": "S8-4.3-0005",
+   "domain": 4,
+   "objective": "4.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "An administrator reports that a critical patch was installed on a file server, and the related ticket is waiting to be closed. Which of the following should the security team do to verify the remediation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Close the ticket based on the administrator's report",
+     "why": "A statement alone does not prove the vulnerability is gone. The patch may have failed or need a reboot."
+    },
+    {
+     "id": "b",
+     "text": "Rescan the server and confirm the finding is gone",
+     "why": "Correct. A rescan provides evidence that the vulnerability is no longer detected after the change."
+    },
+    {
+     "id": "c",
+     "text": "Wait for next year's penetration test to confirm it",
+     "why": "Waiting a year leaves a possible critical exposure unconfirmed for far too long."
+    },
+    {
+     "id": "d",
+     "text": "Raise the CVSS score so the finding is tracked again",
+     "why": "The severity score describes the vulnerability. Changing it does not prove whether the patch worked."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Verification is a separate step of vulnerability management: after remediation, a new scan (or another test) confirms that the issue is truly fixed before the finding is closed."
+  },
+  {
+   "id": "S8-4.3-0006",
+   "domain": 4,
+   "objective": "4.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A software company wants to encourage outside security researchers to find flaws in its products and to pay them for each valid, previously unknown finding. Which of the following should the company create?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An internal vulnerability report",
+     "why": "An internal report shares results inside the organization. It does not invite or reward outside researchers."
+    },
+    {
+     "id": "b",
+     "text": "A penetration test contract",
+     "why": "A penetration test hires one team for a defined period and scope, not an open program for many researchers."
+    },
+    {
+     "id": "c",
+     "text": "A bug bounty program",
+     "why": "Correct. A bug bounty program publishes rules and a scope and pays rewards for valid vulnerability reports."
+    },
+    {
+     "id": "d",
+     "text": "A tabletop exercise",
+     "why": "A tabletop exercise is a discussion-based incident response drill, unrelated to external vulnerability reporting."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Bug bounty programs are a form of external reporting: they give researchers a legal path to report flaws and a financial reward, which brings more testers than one paid assessment can."
+  },
+  {
+   "id": "S8-4.3-0007",
+   "domain": 4,
+   "objective": "4.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An independent researcher finds a flaw in a company's web portal. The company has no reward program, and the researcher is unsure how to report the issue without legal risk. Which of the following documents would BEST address this situation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A responsible disclosure policy",
+     "why": "Correct. It explains how to report vulnerabilities, what testing is allowed and how the company will respond, giving researchers a safe path."
+    },
+    {
+     "id": "b",
+     "text": "An acceptable use policy for employees",
+     "why": "An acceptable use policy governs staff use of company systems. It does not cover outside researchers."
+    },
+    {
+     "id": "c",
+     "text": "A non-disclosure agreement with vendors",
+     "why": "An NDA protects confidential information shared with suppliers. It does not set up a public reporting channel."
+    },
+    {
+     "id": "d",
+     "text": "A service level agreement with customers",
+     "why": "An SLA defines service levels such as uptime. It does not explain how to report security flaws."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A responsible disclosure (or vulnerability disclosure) policy sets the rules for external reporting even when no bounty is paid. It reduces legal uncertainty and helps findings reach the right team quickly."
+  },
+  {
+   "id": "S8-4.3-0008",
+   "domain": 4,
+   "objective": "4.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A penetration test report lists no critical findings. However, the testers reached domain administrator rights by chaining three medium and low findings: an exposed file share, a script holding a service account password, and that account's excessive privileges. How should the team prioritize remediation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Fix only findings with a CVSS score of 9.0 or higher",
+     "why": "No single finding reaches 9.0, so this rule would leave the proven path to domain admin open."
+    },
+    {
+     "id": "b",
+     "text": "Prioritize the findings that form the proven attack chain",
+     "why": "Correct. Breaking any link in a demonstrated path to domain admin removes a real, tested risk, whatever the individual scores."
+    },
+    {
+     "id": "c",
+     "text": "Accept all the findings because none is rated critical",
+     "why": "Accepting the findings ignores the fact that, together, they gave full control of the domain."
+    },
+    {
+     "id": "d",
+     "text": "Run a scan with a different tool before deciding anything",
+     "why": "Another scan would rate each finding alone again and add delay. The pentest already proved the risk."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Penetration test report review adds context that scores alone miss. Findings that combine into a working path to high privileges should be prioritized above isolated findings with higher individual scores."
+  },
+  {
+   "id": "S8-4.3-0009",
+   "domain": 4,
+   "objective": "4.3",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A scan shows a critical vulnerability on a legacy controller that runs a production line. The vendor no longer provides patches, and the system must stay in service for another year. Which of the following actions would BEST reduce the risk until it is replaced? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Move the controller to an isolated, tightly filtered segment",
+     "why": "Correct. Segmentation limits which systems can reach the controller, reducing the chance of exploitation."
+    },
+    {
+     "id": "b",
+     "text": "Add an IPS signature that blocks the known exploit traffic",
+     "why": "Correct. An IPS rule acts as a virtual patch by stopping traffic that matches the exploit."
+    },
+    {
+     "id": "c",
+     "text": "Mark the finding as a false positive to clear the report",
+     "why": "The finding is real. Marking it as a false positive hides the risk without reducing it."
+    },
+    {
+     "id": "d",
+     "text": "Remove the controller from all future scan schedules",
+     "why": "Excluding it from scans removes visibility while the vulnerability remains."
+    },
+    {
+     "id": "e",
+     "text": "Lower the severity rating because the device is old",
+     "why": "The age of a device does not reduce how easily the flaw can be exploited."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "When a patch is not possible, remediation uses compensating controls such as segmentation and virtual patching, and the residual risk should be documented and accepted by the owner. Hiding the finding is not remediation."
+  },
+  {
+   "id": "S8-4.4-0001",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "match",
+   "difficulty": 2,
+   "stem": "A security team is documenting which tool or protocol it uses for each monitoring task. Match each task to the BEST tool or protocol. Not every option is used.",
+   "data": {
+    "prompt": "Drag each tool or protocol onto the task it BEST supports.",
+    "left": [
+     {
+      "id": "l1",
+      "text": "Correlate events from firewalls, servers and identity systems into alerts"
+     },
+     {
+      "id": "l2",
+      "text": "Record who talked to whom, when and how much data, without payloads"
+     },
+     {
+      "id": "l3",
+      "text": "Poll routers for interface counters and receive traps on failures"
+     },
+     {
+      "id": "l4",
+      "text": "Forward log messages from network devices to a central collector"
+     },
+     {
+      "id": "l5",
+      "text": "Check server settings against a benchmark using standard formats"
+     },
+     {
+      "id": "l6",
+      "text": "Inspect the full contents of individual packets during an investigation"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "text": "SIEM"
+     },
+     {
+      "id": "r2",
+      "text": "NetFlow"
+     },
+     {
+      "id": "r3",
+      "text": "SNMP"
+     },
+     {
+      "id": "r4",
+      "text": "syslog"
+     },
+     {
+      "id": "r5",
+      "text": "SCAP"
+     },
+     {
+      "id": "r6",
+      "text": "Packet analyzer"
+     },
+     {
+      "id": "r7",
+      "text": "DLP"
+     },
+     {
+      "id": "r8",
+      "text": "Orchestration"
+     }
+    ]
+   },
+   "answer": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4",
+     "l5": "r5",
+     "l6": "r6"
+    }
+   },
+   "explanation": "A SIEM aggregates and correlates logs; NetFlow summarizes conversations as flow records; SNMP polls device metrics and sends traps; syslog carries log messages to a collector; SCAP standardizes automated configuration and vulnerability checks; a packet analyzer shows full packet contents. DLP protects sensitive data and orchestration automates workflows, so neither fits these tasks."
+  },
+  {
+   "id": "S8-4.4-0002",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Analysts receive hundreds of alerts each day from a rule that flags every login outside business hours. Almost all come from a known group of night-shift staff. Which of the following should the team do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Disable logging on the authentication servers",
+     "why": "Turning off logging removes visibility of real attacks as well as the noise."
+    },
+    {
+     "id": "b",
+     "text": "Tune the rule with an exception for the expected logins",
+     "why": "Correct. Alert tuning adjusts rules, thresholds or exceptions so alerts stay meaningful and false positives drop."
+    },
+    {
+     "id": "c",
+     "text": "Archive the alerts to long-term storage daily",
+     "why": "Archiving keeps old records for retention. It does not reduce the number of new alerts analysts must review."
+    },
+    {
+     "id": "d",
+     "text": "Increase the SIEM's log retention period",
+     "why": "Longer retention keeps data available longer but creates no fewer false positives."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Too many false positives cause alert fatigue, and real attacks get missed. Alert tuning refines the rule (for example by adding the known night-shift schedule) while keeping visibility of unusual logins by other users."
+  },
+  {
+   "id": "S8-4.4-0003",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A regulation requires the company to keep security logs for seven years. Keeping them in the SIEM's fast storage is very expensive, and logs older than 90 days are rarely searched. Which monitoring activity addresses this need?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Alert tuning",
+     "why": "Alert tuning reduces false positives in detection rules. It does not affect how long logs are kept."
+    },
+    {
+     "id": "b",
+     "text": "Port mirroring",
+     "why": "Port mirroring copies network traffic to a sensor. It has nothing to do with log retention."
+    },
+    {
+     "id": "c",
+     "text": "Archiving",
+     "why": "Correct. Archiving moves older logs to cheaper long-term storage while keeping them available for compliance and investigations."
+    },
+    {
+     "id": "d",
+     "text": "Scanning",
+     "why": "Scanning looks for vulnerabilities or configuration issues. It does not store historical logs."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Archiving keeps logs for the required retention period at a lower cost, often with integrity protection. Recent logs stay in the SIEM for fast searching."
+  },
+  {
+   "id": "S8-4.4-0004",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A team must monitor 300 switches and firewalls. The appliances block the installation of third-party software, but they support syslog, SNMP and a management API. Which monitoring approach should the team use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Agent-based monitoring on each appliance",
+     "why": "Agents require installing software on the device, which these appliances do not allow."
+    },
+    {
+     "id": "b",
+     "text": "Packet capture on every switch port",
+     "why": "Capturing all traffic on every port is costly and does not report the devices' own health or logs."
+    },
+    {
+     "id": "c",
+     "text": "Agentless collection through built-in protocols",
+     "why": "Correct. Agentless monitoring uses the device's built-in protocols such as syslog, SNMP and APIs, with no software to install."
+    },
+    {
+     "id": "d",
+     "text": "Manual review of each device console weekly",
+     "why": "Weekly manual checks are slow and miss events between reviews."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Agents give deep visibility on systems that can run them, but network appliances are usually monitored agentlessly through protocols they already support. This keeps monitoring complete without modifying vendor devices."
+  },
+  {
+   "id": "S8-4.4-0005",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An auditor asks how the company knows its servers meet an industry-accepted hardening standard. The team wants an automated, repeatable answer. Which of the following should the team use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A packet analyzer on the server network",
+     "why": "A packet analyzer shows network traffic. It does not compare server settings with a hardening standard."
+    },
+    {
+     "id": "b",
+     "text": "NetFlow records from the core switches",
+     "why": "NetFlow summarizes traffic flows and says nothing about server configuration settings."
+    },
+    {
+     "id": "c",
+     "text": "Port mirroring to a network sensor",
+     "why": "Port mirroring copies traffic for analysis. It cannot read server configurations."
+    },
+    {
+     "id": "d",
+     "text": "Benchmark-based configuration scans",
+     "why": "Correct. Scanning against a benchmark, often with SCAP-based tools, gives repeatable evidence of compliance with the standard."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Benchmarks are published secure configuration baselines. Automated tools compare each server with the benchmark and report deviations, which gives the auditor objective evidence."
+  },
+  {
+   "id": "S8-4.4-0006",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "Network devices are monitored with SNMPv2c using the community string public. A security review requires that monitoring traffic be authenticated and encrypted. Which of the following changes BEST meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Change the community string to a long random value",
+     "why": "A stronger community string helps, but SNMPv2c still sends it in cleartext and offers no encryption."
+    },
+    {
+     "id": "b",
+     "text": "Move SNMP from UDP 161 to a nonstandard port",
+     "why": "Changing the port only hides the service. Traffic is still unauthenticated and unencrypted."
+    },
+    {
+     "id": "c",
+     "text": "Replace NetFlow with SNMP traps for alerts",
+     "why": "NetFlow is unrelated to the weakness. SNMP traps in version 2c are also unencrypted."
+    },
+    {
+     "id": "d",
+     "text": "Migrate the devices and NMS to SNMPv3 with authPriv",
+     "why": "Correct. SNMPv3 in authPriv mode provides user authentication, integrity and encryption of monitoring traffic."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Earlier SNMP versions rely on cleartext community strings. SNMPv3 adds user-based security with authentication and privacy (encryption), which is why it is the secure choice for device monitoring."
+  },
+  {
+   "id": "S8-4.4-0007",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A company is moving from reviewing logs on each server to sending all logs to a central SIEM. Which of the following are benefits of this log aggregation? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Events from many sources can be correlated",
+     "why": "Correct. Correlation across firewalls, servers and identity systems reveals attacks that no single log shows."
+    },
+    {
+     "id": "b",
+     "text": "Copies stay safe if an attacker clears a host's logs",
+     "why": "Correct. Logs already forwarded to the SIEM remain available even after local logs are deleted."
+    },
+    {
+     "id": "c",
+     "text": "Malware is blocked before it can run on endpoints",
+     "why": "A SIEM analyzes and alerts; blocking malware on endpoints is the job of antivirus or EDR."
+    },
+    {
+     "id": "d",
+     "text": "Systems no longer need synchronized clocks",
+     "why": "Correlation depends on accurate timestamps, so clock synchronization becomes more important, not less."
+    },
+    {
+     "id": "e",
+     "text": "All data on the servers is encrypted at rest",
+     "why": "Log aggregation does not encrypt the data stored on the source servers."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Central aggregation gives one place to search, correlate and alert, and it protects log evidence from tampering on compromised hosts. It still relies on good time synchronization and does not replace preventive controls."
+  },
+  {
+   "id": "S8-4.4-0008",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A SIEM rule raises an automated alert when an account has five or more failed logons within ten minutes. Based on the exhibit, the rule never fired during last night's activity. Which change to the rule would BEST detect this pattern?",
+   "exhibit": {
+    "title": "SIEM authentication events (excerpt, 02:00-02:09)",
+    "lines": [
+     "02:00:11  FAIL  user=alee      src=203.0.113.50",
+     "02:00:14  FAIL  user=bnguyen   src=203.0.113.50",
+     "02:00:16  FAIL  user=cdiaz     src=203.0.113.50",
+     "02:00:19  FAIL  user=dkhan     src=203.0.113.50",
+     "...       (same pattern for 96 other accounts)",
+     "02:05:12  FAIL  user=alee      src=203.0.113.50",
+     "02:05:15  FAIL  user=bnguyen   src=203.0.113.50",
+     "02:05:18  OK    user=cdiaz     src=203.0.113.50",
+     "Rule AUTH-07: count(FAIL) by user >= 5 in 10m -> alert   (fired: 0)"
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "Raise the threshold to ten failures per account",
+     "why": "A higher per-account threshold would make the rule even less likely to fire, since each account saw only two failures."
+    },
+    {
+     "id": "b",
+     "text": "Alert on many failures across accounts from one source",
+     "why": "Correct. The source address tried a few passwords on many accounts, which is password spraying; counting failures per source detects it."
+    },
+    {
+     "id": "c",
+     "text": "Alert only when an account becomes locked out",
+     "why": "The attacker stays below the lockout limit on purpose, so lockout-based alerts would not trigger."
+    },
+    {
+     "id": "d",
+     "text": "Lower the time window from ten minutes to one",
+     "why": "A shorter window per account would catch even fewer events, because each account sees only two failures."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Password spraying avoids per-account thresholds by trying one or two passwords against many accounts. Alerting on failures grouped by source, across distinct accounts, is the tuning that exposes it."
+  },
+  {
+   "id": "S8-4.4-0009",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Network operations staff want one console that shows the availability of all routers and switches, interface utilization and device alarms across the whole infrastructure. Which of the following BEST meets this need?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A network management system",
+     "why": "Correct. An NMS discovers and monitors network devices, usually through SNMP, and shows status, performance and alarms in one place."
+    },
+    {
+     "id": "b",
+     "text": "A data loss prevention system",
+     "why": "DLP watches for sensitive data leaving the organization. It does not monitor device availability."
+    },
+    {
+     "id": "c",
+     "text": "A packet analyzer on one laptop",
+     "why": "A packet analyzer captures traffic at one point. It does not give an overview of all devices' health."
+    },
+    {
+     "id": "d",
+     "text": "A static code analysis tool",
+     "why": "Static code analysis reviews source code for flaws and has no role in infrastructure monitoring."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A network management system centralizes infrastructure monitoring and dashboards. It complements security tools such as the SIEM by showing the health and performance of devices."
+  },
+  {
+   "id": "S8-4.5-0001",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "match",
+   "difficulty": 2,
+   "stem": "A hospital's identity team is reviewing how access decisions are made in six systems. Match each scenario to the access control model it describes. Each model is used exactly once.",
+   "data": {
+    "prompt": "Drag each access control model onto the scenario it matches.",
+    "left": [
+     {
+      "id": "l1",
+      "text": "Nurses get chart access because their job title is placed in the Nursing group"
+     },
+     {
+      "id": "l2",
+      "text": "A file's owner decides which colleagues may read the file and grants them access"
+     },
+     {
+      "id": "l3",
+      "text": "The system compares a user's clearance with the document's classification label"
+     },
+     {
+      "id": "l4",
+      "text": "Contractor accounts can sign in only on weekdays between 08:00 and 18:00"
+     },
+     {
+      "id": "l5",
+      "text": "Access is allowed only when the request comes from the hospital's own IP ranges"
+     },
+     {
+      "id": "l6",
+      "text": "An administrator receives server rights for two hours after a ticket is approved"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "text": "Role-based"
+     },
+     {
+      "id": "r2",
+      "text": "Discretionary"
+     },
+     {
+      "id": "r3",
+      "text": "Mandatory"
+     },
+     {
+      "id": "r4",
+      "text": "Time-based"
+     },
+     {
+      "id": "r5",
+      "text": "Rule-based"
+     },
+     {
+      "id": "r6",
+      "text": "Just-in-time"
+     }
+    ]
+   },
+   "answer": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4",
+     "l5": "r5",
+     "l6": "r6"
+    }
+   },
+   "explanation": "Role-based access follows job function; discretionary access lets the owner decide; mandatory access compares labels and clearances set by the system; time-based access limits when access is allowed; rule-based access applies global conditions such as source network; just-in-time access grants privileges only for a short, approved period."
+  },
+  {
+   "id": "S8-4.5-0002",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Employees install an app on their phones that shows a new six-digit code every 30 seconds. They type this code after their password to sign in. Which of the following BEST describes this authentication method?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hard token",
+     "why": "A hard token is a dedicated physical device, such as a key fob. Here the code comes from an app on a general-purpose phone."
+    },
+    {
+     "id": "b",
+     "text": "Soft token",
+     "why": "Correct. A soft token is software, such as an authenticator app, that generates time-based one-time passwords."
+    },
+    {
+     "id": "c",
+     "text": "Biometrics",
+     "why": "Biometrics uses a physical trait such as a fingerprint. Typing a numeric code is not a biometric factor."
+    },
+    {
+     "id": "d",
+     "text": "Backup code",
+     "why": "Backup codes are a fixed list of single-use codes kept for emergencies. They do not change every 30 seconds."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "An authenticator app is a soft token: it produces time-based one-time passwords (OTP) and counts as something you have. A hard token produces similar codes but on dedicated hardware."
+  },
+  {
+   "id": "S8-4.5-0003",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "HR informs IT that an employee with access to financial systems will be dismissed at 15:00 today. Which of the following actions should IT take at that time? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Disable the user account in the directory",
+     "why": "Correct. Disabling stops new sign-ins immediately while keeping the account and its records for audits and data transfer."
+    },
+    {
+     "id": "b",
+     "text": "Revoke active sessions, tokens and remote access",
+     "why": "Correct. Existing sessions and tokens can stay valid after the account is disabled, so they must be ended as well."
+    },
+    {
+     "id": "c",
+     "text": "Delete the account and its mailbox right away",
+     "why": "Immediate deletion destroys data and audit history that may be needed later. Disabling first is the safer choice."
+    },
+    {
+     "id": "d",
+     "text": "Reset the password the next morning instead",
+     "why": "Waiting until the next day leaves the former employee able to sign in after leaving."
+    },
+    {
+     "id": "e",
+     "text": "Remove the user from email distribution lists only",
+     "why": "Distribution lists do not control access to financial systems. The account would stay fully usable."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Deprovisioning must be timely and complete: disable the account at the moment of separation and cut off any existing sessions, tokens and remote access. Deletion, if any, follows later according to retention rules."
+  },
+  {
+   "id": "S8-4.5-0004",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "An employee has moved between three departments in five years. A review shows the employee still holds access from every previous role. Which of the following controls would BEST prevent this from happening again?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Periodic access reviews by managers",
+     "why": "Correct. Regular access reviews (recertification) detect and remove permissions that no longer match the person's current role."
+    },
+    {
+     "id": "b",
+     "text": "Longer and more complex passwords",
+     "why": "Password strength protects against guessing. It does nothing about excess permissions."
+    },
+    {
+     "id": "c",
+     "text": "A web application firewall",
+     "why": "A WAF filters web requests to applications. It does not manage which permissions users hold."
+    },
+    {
+     "id": "d",
+     "text": "Single sign-on for all applications",
+     "why": "SSO makes signing in easier. It does not remove permissions that a user no longer needs."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Permission creep happens when access is added at each move but never removed. Periodic access reviews, along with updating access whenever a role changes, keep permissions aligned with least privilege."
+  },
+  {
+   "id": "S8-4.5-0005",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "Employees must sign in to a partner's web application with their corporate credentials. The partner's application trusts signed XML assertions that the company's identity provider issues after authenticating the user. Which of the following technologies is being used?",
+   "options": [
+    {
+     "id": "a",
+     "text": "LDAP",
+     "why": "LDAP is a protocol for querying and authenticating against a directory. It does not issue signed XML assertions between organizations."
+    },
+    {
+     "id": "b",
+     "text": "SAML",
+     "why": "Correct. SAML lets an identity provider send signed XML assertions to a service provider, enabling federated single sign-on."
+    },
+    {
+     "id": "c",
+     "text": "OAuth",
+     "why": "OAuth delegates authorization to APIs using access tokens. It is not the XML-based assertion standard described here."
+    },
+    {
+     "id": "d",
+     "text": "RADIUS",
+     "why": "RADIUS provides authentication for network access such as VPN and Wi-Fi. It does not carry assertions to web applications."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "SAML is the XML-based standard for federation: the identity provider authenticates the user and the service provider trusts its signed assertion. This gives SSO without sharing passwords between organizations."
+  },
+  {
+   "id": "S8-4.5-0006",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A scheduling app needs to read a user's calendar stored in another online service. The user must approve the access, and the scheduling app must never receive the user's password. Which of the following should be used?",
+   "options": [
+    {
+     "id": "a",
+     "text": "OAuth",
+     "why": "Correct. OAuth lets the user grant the app a scoped access token for the calendar without revealing the password."
+    },
+    {
+     "id": "b",
+     "text": "LDAP",
+     "why": "LDAP queries a directory service. It does not provide user-approved, delegated access between online services."
+    },
+    {
+     "id": "c",
+     "text": "Kerberos",
+     "why": "Kerberos issues tickets inside a trusted network realm. It is not designed for user consent between internet services."
+    },
+    {
+     "id": "d",
+     "text": "Password sharing",
+     "why": "Giving the app the password is exactly what the requirement forbids and grants far more access than needed."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "OAuth is an authorization framework: the user consents, and the app receives a limited token instead of the password. Scopes restrict what the app can do, and the token can be revoked."
+  },
+  {
+   "id": "S8-4.5-0007",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A packet capture shows that an internal application sends directory bind requests, including user passwords, in cleartext on TCP port 389. Which of the following changes BEST fixes this issue?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Move the directory service to UDP port 389",
+     "why": "Changing the transport does not add encryption. Passwords would still travel in cleartext."
+    },
+    {
+     "id": "b",
+     "text": "Use LDAPS or StartTLS for the directory connections",
+     "why": "Correct. LDAP over TLS (LDAPS on port 636, or StartTLS on port 389) encrypts the bind and protects the credentials."
+    },
+    {
+     "id": "c",
+     "text": "Enable anonymous binds so passwords are not sent",
+     "why": "Anonymous binds remove authentication and expose directory data to anyone."
+    },
+    {
+     "id": "d",
+     "text": "Lengthen the passwords of the affected users",
+     "why": "Longer passwords are still readable when sent in cleartext, so the exposure remains."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Plain LDAP simple binds expose credentials on the wire. Wrapping the connection in TLS, through LDAPS or StartTLS, protects the bind while keeping directory-based authentication."
+  },
+  {
+   "id": "S8-4.5-0008",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A nightly backup job runs under the personal account of a senior administrator who is a member of Domain Admins. The administrator is leaving the company next month. Which of the following is the BEST long-term solution?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Keep the administrator's account active after departure",
+     "why": "Leaving a departed employee's privileged account active is a serious risk and breaks accountability."
+    },
+    {
+     "id": "b",
+     "text": "Run the job under another administrator's account",
+     "why": "This moves the same problem to another person and keeps excessive privileges tied to a human user."
+    },
+    {
+     "id": "c",
+     "text": "Create a dedicated service account with least privilege",
+     "why": "Correct. A service account used only by the job, with just the rights it needs and no interactive logon, removes the dependence on a person."
+    },
+    {
+     "id": "d",
+     "text": "Grant the job local administrator rights on all servers",
+     "why": "Broad local admin rights are more privilege than a backup job needs and enlarge the attack surface."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Service accounts separate automated tasks from people. They should have only the permissions the task requires, deny interactive logon, use strong managed credentials and be reviewed like any other privileged account."
+  },
+  {
+   "id": "S8-4.5-0009",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An identity provider outage prevents all administrators from signing in, because every admin account depends on it for MFA. Which of the following should the company prepare to handle such an event in the future?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A shared administrator password posted in the server room",
+     "why": "A posted shared password breaks accountability and can be used by anyone who sees it."
+    },
+    {
+     "id": "b",
+     "text": "Disabling MFA for all administrators permanently",
+     "why": "Removing MFA for every admin to plan for a rare outage greatly weakens daily security."
+    },
+    {
+     "id": "c",
+     "text": "An emergency access account stored securely and monitored",
+     "why": "Correct. A break-glass account, with its credentials sealed in a safe place and every use alerted on, restores access during outages."
+    },
+    {
+     "id": "d",
+     "text": "A third-party account for the identity provider's vendor",
+     "why": "Vendor access depends on someone outside the company and does not guarantee internal administrators can recover."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Emergency access (break-glass) accounts are for rare situations where normal authentication fails. They are tightly protected, excluded from dependencies that could fail together, and monitored so any use is reviewed."
+  },
+  {
+   "id": "S8-4.5-0010",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company hires staff who work fully remotely and never visit an office. Before issuing credentials, HR and IT must confirm that each new hire is really the person who was offered the job. Which of the following does this describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Federation",
+     "why": "Federation lets one organization trust identities issued by another. It does not confirm a new person's real identity."
+    },
+    {
+     "id": "b",
+     "text": "Access review",
+     "why": "An access review checks existing permissions. It happens after accounts exist, not before they are issued."
+    },
+    {
+     "id": "c",
+     "text": "Just-in-time access",
+     "why": "Just-in-time access grants temporary privileges to existing accounts. It does not verify who a new person is."
+    },
+    {
+     "id": "d",
+     "text": "Identity proofing",
+     "why": "Correct. Identity proofing verifies a person's claimed identity, for example with a government ID check, before credentials are issued."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Identity proofing is the first step of provisioning: it binds a real person to the identity that will receive credentials. Weak proofing lets an impostor obtain a legitimate account."
+  },
+  {
+   "id": "S8-4.5-0011",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A company is updating the password policy for its user accounts to follow current NIST SP 800-63B guidance. Which of the following should the policy include? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Allow long passphrases and set a high minimum length",
+     "why": "Correct. Length adds the most resistance to guessing, and passphrases are easier for users to remember."
+    },
+    {
+     "id": "b",
+     "text": "Check new passwords against known compromised lists",
+     "why": "Correct. Compromised credential monitoring rejects passwords that already appear in breach data."
+    },
+    {
+     "id": "c",
+     "text": "Force every user to change the password every 30 days",
+     "why": "NIST guidance says verifiers should not force periodic changes, because they lead to predictable patterns. A change is required when compromise is suspected."
+    },
+    {
+     "id": "d",
+     "text": "Store passwords with reversible encryption for the help desk",
+     "why": "Reversible storage lets anyone with the key recover every password. Passwords should be salted and hashed."
+    },
+    {
+     "id": "e",
+     "text": "Store a password hint that users can view at sign-in",
+     "why": "NIST guidance forbids hints that an unauthenticated person can see, because hints help attackers guess the password."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Current NIST guidance focuses on length and on blocking passwords that appear in breach data, rather than forced periodic expiration or hints. Passwords must be stored as salted hashes, never in a recoverable form."
+  },
+  {
+   "id": "S8-4.5-0012",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A password policy requires a change every 90 days and blocks the last 12 passwords. Logs show users changing their password 12 times in a few minutes so they can return to their old one. Which of the following settings would stop this behavior?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A shorter maximum password age",
+     "why": "Shorter expiration forces changes more often but does not prevent rapid cycling back to the old password."
+    },
+    {
+     "id": "b",
+     "text": "A minimum password age of one day",
+     "why": "Correct. A minimum age prevents another change for a set time, which makes cycling through the history impractical."
+    },
+    {
+     "id": "c",
+     "text": "Lower complexity requirements",
+     "why": "Complexity rules affect what a password looks like. They do not stop users from cycling through history."
+    },
+    {
+     "id": "d",
+     "text": "A higher account lockout threshold",
+     "why": "Lockout settings deal with failed logons. Password changes are successful actions and are not affected."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Password history alone can be defeated by changing the password repeatedly. A minimum password age works together with history to make password reuse impractical."
+  },
+  {
+   "id": "S8-4.5-0013",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "Attackers have captured employee credentials with fake login pages, even when users had to enter a one-time code. The company wants authenticators that resist this kind of phishing. Which of the following should it adopt? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Passkeys for passwordless sign-in",
+     "why": "Correct. Passkeys use public key cryptography bound to the real site's domain, so a fake site cannot use them."
+    },
+    {
+     "id": "b",
+     "text": "FIDO2 hardware security keys",
+     "why": "Correct. These hard tokens also check the site's origin during sign-in, so they will not authenticate to a look-alike page."
+    },
+    {
+     "id": "c",
+     "text": "One-time codes sent by SMS",
+     "why": "An SMS code can be typed into a fake page and relayed to the real site by the attacker."
+    },
+    {
+     "id": "d",
+     "text": "One-time codes sent by email",
+     "why": "Like SMS codes, email codes can be entered into a phishing page and replayed in real time."
+    },
+    {
+     "id": "e",
+     "text": "Security questions about personal history",
+     "why": "Answers to security questions can be phished or researched, and they add no protection against fake pages."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Passkeys and FIDO2 security keys are passwordless, phishing-resistant authenticators: the cryptographic response is tied to the legitimate domain. Any code the user types can be relayed by an attacker in real time."
+  },
+  {
+   "id": "S8-4.5-0014",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "An account audit produced the report in the exhibit. Which of the following accounts present the MOST significant risks and should be remediated? (Choose two.)",
+   "exhibit": {
+    "title": "Account audit report",
+    "lines": [
+     "Account        Type         Groups                            Last logon                    MFA",
+     "jdoe           User         Staff                             today                         Yes",
+     "adm-jdoe       Privileged   Server Admins                     today                         Yes",
+     "svc-backup     Service      Backup Operators, Domain Admins   today (interactive, WS-114)   No",
+     "breakglass01   Emergency    Global Admins                     35 days ago (planned test)    FIDO2 key in safe",
+     "vendor-hvac    Third-party  Remote Access                     421 days ago                  No"
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "jdoe",
+     "why": "A standard user account with MFA and normal use is not a finding."
+    },
+    {
+     "id": "b",
+     "text": "adm-jdoe",
+     "why": "Using a separate privileged account for admin work, protected by MFA, is a recommended practice."
+    },
+    {
+     "id": "c",
+     "text": "svc-backup",
+     "why": "Correct. A service account in Domain Admins, used for interactive logon from a workstation without MFA, is excessive and likely misused."
+    },
+    {
+     "id": "d",
+     "text": "breakglass01",
+     "why": "An emergency access account is expected to stay unused between planned tests. Its last sign-in was a scheduled test and its key is held in a safe."
+    },
+    {
+     "id": "e",
+     "text": "vendor-hvac",
+     "why": "Correct. A third-party account still enabled after more than a year without use should be disabled or removed."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "c",
+     "e"
+    ]
+   },
+   "explanation": "Account auditing looks for privileges that exceed the account's purpose and for stale accounts. The service account has far too much privilege and is used like a person's account, and the dormant vendor account is unneeded attack surface. An emergency account that is used only for planned tests, with its credential secured, is normal."
+  },
+  {
+   "id": "S8-4.5-0015",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Users reuse the same few passwords on many websites because they cannot remember a different strong password for each one. Which of the following would BEST help them use unique, strong passwords?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A password manager",
+     "why": "Correct. A password manager generates and stores a unique, strong password for each site, so users only remember one master secret."
+    },
+    {
+     "id": "b",
+     "text": "A shorter password expiration period",
+     "why": "More frequent changes add to the memory burden and tend to cause more reuse."
+    },
+    {
+     "id": "c",
+     "text": "A written list kept under the keyboard",
+     "why": "A written list near the computer is easy for others to find and read."
+    },
+    {
+     "id": "d",
+     "text": "A single sign-on portal for public websites",
+     "why": "SSO works for applications that trust the company's identity provider, not for unrelated public websites."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Password managers remove the need to memorize many passwords, which is the root cause of reuse. Protecting the manager itself with a strong master password and MFA keeps the vault secure."
+  },
+  {
+   "id": "S8-4.5-0016",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "After compromising one workstation, an attacker used the local Administrator password hash to sign in to hundreds of other workstations. All workstations were built from the same image. Which of the following would BEST limit this attack in the future?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add every user to the local Administrators group",
+     "why": "Giving more users local admin rights increases the number of privileged credentials that can be stolen."
+    },
+    {
+     "id": "b",
+     "text": "Use unique, regularly rotated local admin passwords",
+     "why": "Correct. If each workstation has its own managed local admin password, a hash from one machine cannot be used on the others."
+    },
+    {
+     "id": "c",
+     "text": "Rename the local Administrator account on the image",
+     "why": "Renaming changes the account name on every machine in the same way, so the shared password still works everywhere."
+    },
+    {
+     "id": "d",
+     "text": "Require a longer password for domain user accounts",
+     "why": "The attack used a local account hash, so longer domain passwords do not stop it."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A shared local privileged credential turns one compromised host into many. Managing unique, rotated local admin passwords centrally (and limiting where local admin accounts can log on) breaks this lateral movement path."
+  },
+  {
+   "id": "S8-4.6-0001",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "multiple",
+   "difficulty": 1,
+   "stem": "A company connects its HR system to its identity platform so that accounts, group memberships and licenses are created automatically on a new employee's start date. Which of the following are intended outcomes of this automation? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Time saved for the IT service desk",
+     "why": "Correct. Automation removes repetitive manual account creation, which is a direct efficiency and time-saving outcome."
+    },
+    {
+     "id": "b",
+     "text": "Consistent access based on the employee's role",
+     "why": "Correct. Automated provisioning applies the same role-based baseline every time, avoiding manual mistakes."
+    },
+    {
+     "id": "c",
+     "text": "Access reviews can stop because roles are set automatically",
+     "why": "Automation does not remove the need to review access; permissions still change over time."
+    },
+    {
+     "id": "d",
+     "text": "New accounts can skip MFA because HR already verified them",
+     "why": "Provisioning automation creates accounts; it does not replace authentication controls such as MFA."
+    },
+    {
+     "id": "e",
+     "text": "Mistakes in the provisioning rules fix themselves over time",
+     "why": "Automation repeats whatever rule it is given. A wrong rule is applied at scale until a person notices and corrects it, so testing and oversight are still required."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "User provisioning is a classic automation use case. It saves time and enforces baselines consistently, but it still needs access reviews, strong authentication and careful testing of the automation logic."
+  },
+  {
+   "id": "S8-4.6-0002",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A SOAR playbook automatically disables any account that triggers an impossible-travel alert. During testing, it disabled the accounts of several executives who were using a corporate VPN in another country. Which consideration should the team address before going live?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ticket management",
+     "why": "Opening tickets would document the issue but would not prevent the playbook from taking disruptive actions."
+    },
+    {
+     "id": "b",
+     "text": "Guardrails",
+     "why": "Correct. Guardrails, such as exclusions, thresholds or analyst approval for high-impact actions, limit the damage from wrong automated decisions."
+    },
+    {
+     "id": "c",
+     "text": "Resource provisioning",
+     "why": "Resource provisioning creates servers or cloud resources. It is unrelated to how the playbook handles accounts."
+    },
+    {
+     "id": "d",
+     "text": "Continuous deployment",
+     "why": "CI/CD automates software releases. It does not decide when an account-disabling action should require review."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Automation acts fast and at scale, so mistakes spread quickly. Guardrails define limits and checkpoints, for example requiring human approval before disabling privileged or executive accounts."
+  },
+  {
+   "id": "S8-4.6-0003",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "Administrators sometimes change firewall and server settings by hand, and the systems slowly drift away from the approved configuration. The team wants a tool that detects these changes and automatically restores the approved settings. Which of the following use cases does this describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Desired state management",
+     "why": "Correct. Desired state tools define the approved configuration as code and continuously correct drift back to it."
+    },
+    {
+     "id": "b",
+     "text": "Anomaly detection",
+     "why": "Anomaly detection flags unusual behavior. It does not restore configurations to an approved state."
+    },
+    {
+     "id": "c",
+     "text": "User provisioning",
+     "why": "User provisioning creates and updates accounts, not system settings."
+    },
+    {
+     "id": "d",
+     "text": "Ticket management",
+     "why": "Ticket management tracks work items. It does not apply or correct configurations."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Desired state management enforces baselines automatically: when a setting drifts, the tool puts it back. This supports the intended outcomes of enforcing baselines and reducing downtime caused by misconfiguration."
+  },
+  {
+   "id": "S8-4.6-0004",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A development team wants every code change to be checked by static analysis and a dependency scan, and the build to stop if a critical issue is found, before anything reaches production. Where should these checks be integrated?",
+   "options": [
+    {
+     "id": "a",
+     "text": "In the CI/CD pipeline",
+     "why": "Correct. Adding security checks to continuous integration and deployment tests every change automatically and blocks risky builds."
+    },
+    {
+     "id": "b",
+     "text": "In the quarterly risk register review",
+     "why": "A quarterly review is far too infrequent to check each code change before release."
+    },
+    {
+     "id": "c",
+     "text": "In the SIEM correlation rules",
+     "why": "The SIEM monitors running systems. It does not check code before it is built and deployed."
+    },
+    {
+     "id": "d",
+     "text": "In the network management system",
+     "why": "An NMS monitors device availability and performance, not application code."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Integrating security into CI/CD (often called DevSecOps) automates checks on every commit and build. Failing the build on critical findings stops vulnerable code from being deployed."
+  },
+  {
+   "id": "S8-4.6-0005",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "A SOC is evaluating an agentic AI assistant that can query logs, open tickets and isolate hosts by itself. Which of the following should the SOC put in place before deployment? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Require analyst approval for disruptive actions",
+     "why": "Correct. A human checkpoint is a guardrail against wrong or manipulated decisions, such as isolating a critical server."
+    },
+    {
+     "id": "b",
+     "text": "Log every action the assistant takes for review",
+     "why": "Correct. A full audit trail lets the team check the assistant's decisions and investigate errors."
+    },
+    {
+     "id": "c",
+     "text": "Give the assistant global admin rights everywhere",
+     "why": "Broad rights break least privilege and increase the damage if the assistant is wrong or misused."
+    },
+    {
+     "id": "d",
+     "text": "Turn off existing detection rules it may duplicate",
+     "why": "Removing proven detections creates gaps and makes the SOC depend on an untested tool."
+    },
+    {
+     "id": "e",
+     "text": "Let it change its own permissions as it sees fit",
+     "why": "Self-granted privileges remove all control over what the assistant can do."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Agentic AI can act, not only answer, so its process risks must be managed with guardrails: least privilege, human approval for high-impact actions and complete logging. Its value comes from speed, not from removing oversight."
+  },
+  {
+   "id": "S8-4.6-0006",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A security platform learns each user's normal sign-in times, devices and data volumes, and automatically adjusts what counts as normal as work patterns change. It then flags large deviations. Which of the following capabilities does this describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A chatbot that answers analyst questions",
+     "why": "A chatbot provides conversational answers. It does not build behavior baselines for each user."
+    },
+    {
+     "id": "b",
+     "text": "A static threshold alert rule",
+     "why": "A static rule uses fixed limits set by a person and does not adapt as patterns change."
+    },
+    {
+     "id": "c",
+     "text": "AI-augmented baselines",
+     "why": "Correct. AI-augmented baselines use machine learning to model normal behavior and update it over time, supporting anomaly detection."
+    },
+    {
+     "id": "d",
+     "text": "Desired state management",
+     "why": "Desired state management enforces system configurations; it does not model user behavior."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "AI-augmented baselines adapt to changing behavior, which reduces false positives compared with static thresholds and helps detect unusual activity earlier, an outcome of increased proactivity."
+  },
+  {
+   "id": "S8-4.7-0001",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "order",
+   "difficulty": 1,
+   "stem": "A new SOC analyst is learning the company's incident response process. In this process, analysts investigate the scope of an incident before they choose containment actions, and systems are restored only after the threat has been removed. Place the core incident response phases in the order they normally occur.",
+   "data": {
+    "prompt": "Drag the phases into the correct order, from first to last.",
+    "items": [
+     {
+      "id": "s1",
+      "text": "Containment: isolate affected systems to stop the spread"
+     },
+     {
+      "id": "s2",
+      "text": "Post-incident: hold a lessons learned review and write the report"
+     },
+     {
+      "id": "s3",
+      "text": "Preparation: build the team, playbooks, tools and training"
+     },
+     {
+      "id": "s4",
+      "text": "Eradication: remove the malware and close the entry point"
+     },
+     {
+      "id": "s5",
+      "text": "Identification: detect the event and confirm it is an incident"
+     },
+     {
+      "id": "s6",
+      "text": "Recovery: restore systems and monitor them for recurrence"
+     },
+     {
+      "id": "s7",
+      "text": "Investigation: analyze scope and impact and preserve evidence"
+     }
+    ]
+   },
+   "answer": {
+    "order": [
+     "s3",
+     "s5",
+     "s7",
+     "s1",
+     "s4",
+     "s6",
+     "s2"
+    ]
+   },
+   "explanation": "Preparation comes before any incident. An event is then detected and confirmed, investigated to understand its scope, and contained to stop further damage. The threat is eradicated, systems are recovered, and the post-incident review feeds improvements back into preparation."
+  },
+  {
+   "id": "S8-4.7-0002",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "The incident response team gathers department heads in a meeting room and walks through a fictional ransomware scenario step by step. Participants discuss their roles and decisions, but no systems are touched. Which of the following activities is this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A tabletop exercise",
+     "why": "Correct. A tabletop exercise is a discussion-based walk-through of a scenario to test plans, roles and decisions."
+    },
+    {
+     "id": "b",
+     "text": "A full simulation",
+     "why": "A simulation acts out the scenario with realistic events and systems, beyond a discussion around a table."
+    },
+    {
+     "id": "c",
+     "text": "A penetration test",
+     "why": "A penetration test actively attacks real systems to find weaknesses, which is not happening here."
+    },
+    {
+     "id": "d",
+     "text": "A failover test",
+     "why": "A failover test switches real services to backup systems to prove they work."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Tabletop exercises are a low-cost preparation activity that reveal gaps in plans and in understanding of roles. Simulations and technical tests involve real or realistic system activity."
+  },
+  {
+   "id": "S8-4.7-0003",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "EDR alerts show ransomware encrypting files on three workstations, and the malware is trying to reach other hosts on the network. Which of the following should the incident response team do FIRST?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reimage the three workstations from a clean image",
+     "why": "Reimaging is an eradication and recovery step. Doing it first destroys evidence while the spread continues."
+    },
+    {
+     "id": "b",
+     "text": "Notify all customers that a breach has occurred",
+     "why": "Notification may be required later, but the scope is still unknown and the spread has not been stopped."
+    },
+    {
+     "id": "c",
+     "text": "Isolate the affected workstations from the network",
+     "why": "Correct. Quarantining the hosts contains the incident and stops the malware from reaching more systems."
+    },
+    {
+     "id": "d",
+     "text": "Hold a lessons learned meeting with the team",
+     "why": "Lessons learned belongs to the post-incident phase, after the incident is resolved."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "When an incident is actively spreading, containment comes first: isolation or quarantine limits damage and keeps evidence available for investigation. Eradication, recovery and reporting follow."
+  },
+  {
+   "id": "S8-4.7-0004",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A hard drive seized during an investigation was passed between three technicians over two days, but nobody recorded when or why it changed hands. Which of the following is the MOST likely consequence?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The drive's data is automatically encrypted",
+     "why": "Handling records have no effect on whether the drive's data is encrypted."
+    },
+    {
+     "id": "b",
+     "text": "The evidence may be challenged or ruled inadmissible",
+     "why": "Correct. A broken chain of custody means nobody can prove the drive was not altered, which weakens it as evidence."
+    },
+    {
+     "id": "c",
+     "text": "The incident must be reclassified as low severity",
+     "why": "Severity depends on impact, not on how evidence was documented."
+    },
+    {
+     "id": "d",
+     "text": "The legal hold on the drive ends immediately",
+     "why": "A legal hold is lifted by legal counsel, not by gaps in custody records."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Chain of custody documents every transfer of evidence: who had it, when and why. Gaps allow the other side to argue that the evidence could have been tampered with."
+  },
+  {
+   "id": "S8-4.7-0005",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "No alert has fired, but an analyst suspects that attackers may be using a newly reported technique. The analyst forms a hypothesis and searches endpoint and network logs for signs of it. Which of the following activities is the analyst performing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Threat hunting",
+     "why": "Correct. Threat hunting is a proactive, hypothesis-driven search for threats that existing detections have missed."
+    },
+    {
+     "id": "b",
+     "text": "Root cause analysis",
+     "why": "Root cause analysis explains why a known incident happened. Here no incident has been confirmed."
+    },
+    {
+     "id": "c",
+     "text": "Alert tuning",
+     "why": "Alert tuning adjusts existing rules to reduce false positives. The analyst is searching, not editing rules."
+    },
+    {
+     "id": "d",
+     "text": "Chain of custody",
+     "why": "Chain of custody documents the handling of evidence and is not a search activity."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Threat hunting assumes a compromise may already exist and looks for it actively, often using threat intelligence or advisories as a starting point. Findings can then become new detection rules."
+  },
+  {
+   "id": "S8-4.7-0006",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "After a breach is resolved, the team learns that attackers entered through a VPN appliance that missed a patch because it was missing from the patch schedule. Which post-incident activity identified this underlying cause?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Containment",
+     "why": "Containment limits the spread during the incident. It does not explain why the incident happened."
+    },
+    {
+     "id": "b",
+     "text": "E-discovery",
+     "why": "E-discovery identifies and produces electronic information for legal matters. It is not used to find technical causes."
+    },
+    {
+     "id": "c",
+     "text": "Root cause analysis",
+     "why": "Correct. Root cause analysis looks past the symptoms to find the underlying reason, here a gap in the patch schedule."
+    },
+    {
+     "id": "d",
+     "text": "Threat hunting",
+     "why": "Threat hunting searches for unknown threats. The incident here is already known and resolved."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Root cause analysis finds the fundamental cause so it can be corrected, preventing a repeat. Its results go into the post-incident report and lessons learned."
+  },
+  {
+   "id": "S8-4.7-0007",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company receives notice of a lawsuit. Legal counsel asks IT to find, preserve and hand over all emails and documents about a specific contract from the past three years. Which of the following processes does this describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "E-discovery",
+     "why": "Correct. E-discovery is the process of identifying, preserving, collecting and producing electronically stored information for legal proceedings."
+    },
+    {
+     "id": "b",
+     "text": "Threat hunting",
+     "why": "Threat hunting searches for attacker activity, not for business records requested in a lawsuit."
+    },
+    {
+     "id": "c",
+     "text": "Data loss prevention",
+     "why": "DLP stops sensitive data from leaving the organization. It does not collect records for legal production."
+    },
+    {
+     "id": "d",
+     "text": "Vulnerability scanning",
+     "why": "Vulnerability scanning looks for security weaknesses and has no role in collecting documents."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "E-discovery supports legal processes. It includes preservation (often a legal hold that suspends normal deletion) so that relevant data is not lost before it is produced."
+  },
+  {
+   "id": "S8-4.7-0008",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "An investigation confirms that attackers copied names, addresses and government ID numbers of 40,000 customers. The company operates in a jurisdiction whose breach notification law covers this type of personal data. Which notifications are MOST likely mandatory? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Notify the data protection regulator by the legal deadline",
+     "why": "Correct. Breach laws usually require notifying the regulator or authority within a set time."
+    },
+    {
+     "id": "b",
+     "text": "Notify the affected customers about the breach",
+     "why": "Correct. People whose personal data was exposed must usually be informed so they can protect themselves."
+    },
+    {
+     "id": "c",
+     "text": "Notify every supplier on the company's vendor list",
+     "why": "Suppliers that were not involved have no general legal right to be informed."
+    },
+    {
+     "id": "d",
+     "text": "Notify the attackers to negotiate deletion of the data",
+     "why": "Contacting attackers is not a legal obligation and must be decided by leadership and counsel, if at all."
+    },
+    {
+     "id": "e",
+     "text": "Notify the press before legal counsel reviews the facts",
+     "why": "Public statements should be coordinated with legal counsel, and the press is not a mandatory recipient."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Mandatory notification typically covers the regulator and the affected individuals, within deadlines set by law. Other stakeholders, such as law enforcement or partners, may be informed based on policy and advice from legal counsel."
+  },
+  {
+   "id": "S8-4.7-0009",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A national cybersecurity agency publishes a notice about an actively exploited flaw, with file hashes and IP addresses linked to the attackers. The SOC uses it to search its own logs. Which of the following BEST describes this notice?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An internal advisory",
+     "why": "An internal advisory is written by the organization for its own staff. This notice comes from an outside agency."
+    },
+    {
+     "id": "b",
+     "text": "An external advisory",
+     "why": "Correct. An external advisory comes from an outside source such as a government agency or vendor and often includes indicators of compromise."
+    },
+    {
+     "id": "c",
+     "text": "A post-incident report",
+     "why": "A post-incident report documents an incident the organization has already handled."
+    },
+    {
+     "id": "d",
+     "text": "A playbook",
+     "why": "A playbook is the organization's own step-by-step response guide, not an outside alert about a threat."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "External advisories support identification by sharing indicators and context about current threats. Analysts can use them to search logs and to start threat hunts."
+  },
+  {
+   "id": "S8-4.7-0010",
+   "domain": 4,
+   "objective": "4.7",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "The SOC handles different analysts' phishing reports in very different ways, and important steps are sometimes skipped. The manager wants every analyst to follow the same documented steps for this type of incident. Which of the following should be created?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A playbook",
+     "why": "Correct. A playbook gives step-by-step instructions for a specific incident type, so responses are consistent and complete."
+    },
+    {
+     "id": "b",
+     "text": "A chain of custody form",
+     "why": "A chain of custody form tracks evidence handling. It does not describe how to respond to phishing."
+    },
+    {
+     "id": "c",
+     "text": "A legal hold notice",
+     "why": "A legal hold preserves data for litigation. It does not guide incident handling steps."
+    },
+    {
+     "id": "d",
+     "text": "A negotiation strategy",
+     "why": "Negotiation applies to situations such as extortion, not to standard handling of phishing reports."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Playbooks are a preparation activity: they standardize the response to common incident types, reduce mistakes under pressure and can be automated in a SOAR platform."
+  },
+  {
+   "id": "S8-4.8-0001",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "order",
+   "difficulty": 2,
+   "stem": "A responder is collecting evidence from a compromised server and must follow the order of volatility. Place the evidence sources in the order they should be collected, from most volatile to least volatile.",
+   "data": {
+    "prompt": "Drag the evidence sources into collection order, most volatile first.",
+    "items": [
+     {
+      "id": "s1",
+      "text": "Bit-level copy of the local disk"
+     },
+     {
+      "id": "s2",
+      "text": "CPU registers and cache"
+     },
+     {
+      "id": "s3",
+      "text": "Archived backup media stored offsite"
+     },
+     {
+      "id": "s4",
+      "text": "Memory dump of RAM, including running processes"
+     },
+     {
+      "id": "s5",
+      "text": "Logs already sent to the remote syslog server"
+     },
+     {
+      "id": "s6",
+      "text": "Temporary file system contents"
+     }
+    ]
+   },
+   "answer": {
+    "order": [
+     "s2",
+     "s4",
+     "s6",
+     "s1",
+     "s5",
+     "s3"
+    ]
+   },
+   "explanation": "Evidence that disappears fastest is collected first: CPU registers and cache, then RAM (with processes and network state), then temporary file systems, then the disk. Remote logs and archived media change slowly and can be collected last."
+  },
+  {
+   "id": "S8-4.8-0002",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "An analyst reviews the authentication log in the exhibit from an internet-facing Linux server. Which of the following conclusions does the log support? (Choose two.)",
+   "exhibit": {
+    "title": "/var/log/auth.log (excerpt)",
+    "lines": [
+     "Nov 28 02:14:01 bastion sshd[2211]: Failed password for invalid user admin from 198.51.100.77 port 50122 ssh2",
+     "Nov 28 02:14:03 bastion sshd[2213]: Failed password for root from 198.51.100.77 port 50128 ssh2",
+     "Nov 28 02:14:06 bastion sshd[2216]: Failed password for invalid user ubuntu from 198.51.100.77 port 50134 ssh2",
+     "...         (241 similar failures for 37 usernames from 198.51.100.77)",
+     "Nov 28 02:16:44 bastion sshd[2290]: Accepted password for deploy from 198.51.100.77 port 51586 ssh2",
+     "Nov 28 02:17:02 bastion sudo: deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ;",
+     "                COMMAND=/bin/bash /tmp/.cache/x/run.sh"
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "A password-guessing attack succeeded on the deploy account",
+     "why": "Correct. Many failures across common usernames from one address are followed by an accepted password for deploy from the same address."
+    },
+    {
+     "id": "b",
+     "text": "The deploy account was used to run a script as root",
+     "why": "Correct. The sudo entry shows deploy running a script from a hidden folder in /tmp with root privileges."
+    },
+    {
+     "id": "c",
+     "text": "The attacker logged in directly as the root user",
+     "why": "The root attempts failed. Root access was gained later through sudo by the deploy account."
+    },
+    {
+     "id": "d",
+     "text": "The activity came from another internal server",
+     "why": "The source address is not one of the internal ranges, and the same address made all the attempts."
+    },
+    {
+     "id": "e",
+     "text": "The log shows a distributed denial-of-service attack",
+     "why": "The events show authentication attempts from one source, not a flood of traffic from many sources."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "The pattern of failed logons for many usernames, then a successful one from the same source, indicates a successful brute-force or guessing attack. The following sudo command shows privilege use to run a suspicious script, so the server should be treated as compromised."
+  },
+  {
+   "id": "S8-4.8-0003",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An analyst reviews the flow records in the exhibit for the workstation 10.0.4.37. The company's backup server is 10.0.9.20. Which of the following is MOST likely occurring?",
+   "exhibit": {
+    "title": "NetFlow records for 10.0.4.37 (excerpt)",
+    "lines": [
+     "Start     Src IP      Dst IP         Proto  Dst port  Bytes",
+     "01:00:02  10.0.4.37   10.0.9.20      TCP    445       38 MB",
+     "02:41:10  10.0.4.37   10.0.1.53      UDP    53        2 KB",
+     "03:10:55  10.0.4.37   192.0.2.140    TCP    443       4.2 GB",
+     "03:11:20  10.0.4.37   10.0.1.53      UDP    53        1 KB"
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "A normal nightly backup of the workstation",
+     "why": "The backup flow goes to 10.0.9.20 and is small. The large transfer goes to an unknown external address."
+    },
+    {
+     "id": "b",
+     "text": "Possible data exfiltration to an external host",
+     "why": "Correct. A workstation sending about 4.2 GB to an unfamiliar external address in the middle of the night is a strong sign of exfiltration."
+    },
+    {
+     "id": "c",
+     "text": "A denial-of-service attack against the workstation",
+     "why": "The large flow leaves the workstation; nothing shows a flood of incoming traffic."
+    },
+    {
+     "id": "d",
+     "text": "Routine DNS queries to the internal resolver",
+     "why": "The DNS flows are small and normal. They do not explain a 4.2 GB outbound transfer."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "NetFlow or IPFIX data shows volumes, times and endpoints without payloads, which is enough to spot unusual outbound transfers. The next step is to examine the endpoint and other sources to learn what data left."
+  },
+  {
+   "id": "S8-4.8-0004",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A forensic analyst creates a copy of a suspect's drive. Later, in court, the analyst must show that the copy is identical to the original and has remained unaltered. Which of the following BEST supports this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hashes of the original and the copy that match",
+     "why": "Correct. Matching cryptographic hashes, recorded at acquisition and checked later, prove the integrity of the copy."
+    },
+    {
+     "id": "b",
+     "text": "The file sizes shown in a directory listing",
+     "why": "Files can be changed without changing their size, so sizes do not prove integrity."
+    },
+    {
+     "id": "c",
+     "text": "A screenshot of the copy's folder structure",
+     "why": "A screenshot shows only names and folders, not whether the contents were altered."
+    },
+    {
+     "id": "d",
+     "text": "The timestamp when the copy was started",
+     "why": "A timestamp records when copying began. It does not prove that the contents are unchanged."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "File and image integrity is shown with cryptographic hashes such as SHA-256. Any change to the data produces a different hash, so matching values support the evidence in court together with the chain of custody."
+  },
+  {
+   "id": "S8-4.8-0005",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A virtual machine in a public IaaS cloud is suspected of being compromised. The team has no physical access to the provider's hardware and wants to preserve the disk state quickly before taking further action. Which of the following should the team use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A bit-level copy of the physical hard drive",
+     "why": "The team has no access to the provider's physical drives, so this method is not possible in IaaS."
+    },
+    {
+     "id": "b",
+     "text": "A reboot of the VM into a forensic boot disk",
+     "why": "Rebooting destroys volatile data and changes the system before anything is preserved."
+    },
+    {
+     "id": "c",
+     "text": "A snapshot of the VM's disk volume",
+     "why": "Correct. A snapshot captures the virtual disk at a point in time through the provider's tools, without physical access."
+    },
+    {
+     "id": "d",
+     "text": "A packet capture on the VM's network interface",
+     "why": "A packet capture records network traffic. It does not preserve the disk contents."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "In cloud environments, snapshots are the practical way to preserve a system image. A memory dump should be taken first when possible, since a snapshot of the disk does not include the contents of RAM."
+  },
+  {
+   "id": "S8-4.8-0006",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "Evidence shows that an employee who has resigned copied the customer list to a personal storage account before leaving. Before the company interviews the employee or takes action, which stakeholders should be involved? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Human Resources",
+     "why": "Correct. HR handles employment matters such as interviews, disciplinary steps and policy enforcement."
+    },
+    {
+     "id": "b",
+     "text": "Legal",
+     "why": "Correct. Legal counsel advises on evidence, employee rights, possible legal action and any notification duties."
+    },
+    {
+     "id": "c",
+     "text": "The accounts team",
+     "why": "The accounts (finance) team is involved in financial fraud cases. It has no clear role in this data theft matter."
+    },
+    {
+     "id": "d",
+     "text": "The employee's former teammates",
+     "why": "Informing coworkers could spread rumors, alert the employee and damage the investigation."
+    },
+    {
+     "id": "e",
+     "text": "An outside marketing agency",
+     "why": "A marketing agency has no role in an internal investigation and should not receive its details."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Investigations involving employees need HR and Legal early, to protect evidence, respect employee rights and keep the process defensible. Other stakeholders are involved only when the case touches their area."
+  },
+  {
+   "id": "S8-4.8-0007",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "An analyst parses web server logs for SQL injection attempts against a product page. Based on the exhibit, which request MOST likely succeeded in extracting data?",
+   "exhibit": {
+    "title": "Web access log (excerpt, URL-decoded; fields: time, status, bytes, request)",
+    "lines": [
+     "10:01:58  200   5120  GET /product.php?id=12",
+     "10:02:11  500    310  GET /product.php?id=12'",
+     "10:02:40  403    199  GET /product.php?id=12 OR 1=1--",
+     "10:03:05  200  98304  GET /product.php?id=12 UNION SELECT user,pass FROM accounts--",
+     "10:03:30  200   5118  GET /product.php?id=12"
+    ]
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "The request at 10:02:11",
+     "why": "The single quote caused a server error (500) with a small response, which suggests a failed probe rather than data returned."
+    },
+    {
+     "id": "b",
+     "text": "The request at 10:02:40",
+     "why": "This request was blocked with a 403 status and a tiny response, so no data was returned."
+    },
+    {
+     "id": "c",
+     "text": "The request at 10:03:05",
+     "why": "Correct. The UNION SELECT request returned 200 with a response many times larger than the normal page, which suggests extra data was returned."
+    },
+    {
+     "id": "d",
+     "text": "The request at 10:03:30",
+     "why": "This is a normal request for product 12 with a typical response size."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Log parsing combines the request pattern with the status code and response size. A UNION-based injection that returns 200 and an unusually large body points to successful data extraction, while 403 and 500 responses indicate blocked or failed attempts."
+  },
+  {
+   "id": "S8-4.1-0500",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It enrolls company phones and tablets so policies can be pushed, encryption required, and lost units wiped remotely.",
+   "options": [
+    {
+     "id": "a",
+     "text": "UTM",
+     "why": "UTM (Unified Threat Management) combines firewall, antivirus, content filtering, VPN, and intrusion prevention in one appliance, often for small offices."
+    },
+    {
+     "id": "b",
+     "text": "SELinux",
+     "why": "SELinux (Security-Enhanced Linux) adds mandatory access control labels to processes and files at the kernel level, confining what each daemon can touch."
+    },
+    {
+     "id": "c",
+     "text": "WAF",
+     "why": "WAF (Web Application Firewall) inspects HTTP requests sent to a site and blocks attacks such as SQL injection and cross-site scripting."
+    },
+    {
+     "id": "d",
+     "text": "MDM",
+     "why": "Correct. MDM stands for Mobile Device Management."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "MDM stands for Mobile Device Management. It enrolls company phones and tablets so policies can be pushed, encryption required, and lost units wiped remotely."
+  },
+  {
+   "id": "S8-4.1-0501",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It watches mirrored traffic for a whole subnet from a SPAN port and alerts on attack signatures without blocking.",
+   "options": [
+    {
+     "id": "a",
+     "text": "NIDS",
+     "why": "Correct. NIDS stands for Network-based Intrusion Detection System."
+    },
+    {
+     "id": "b",
+     "text": "NIPS",
+     "why": "NIPS (Network-based Intrusion Prevention System) sits inline at a subnet boundary and drops malicious packets for every host behind it."
+    },
+    {
+     "id": "c",
+     "text": "WIPS",
+     "why": "WIPS (Wireless Intrusion Prevention System) detects rogue access points and Wi-Fi attacks such as evil twins and can contain them over the air."
+    },
+    {
+     "id": "d",
+     "text": "DMARC",
+     "why": "DMARC (Domain-based Message Authentication, Reporting, and Conformance) tells receiving servers whether to accept, quarantine, or reject mail that fails SPF or DKIM alignment, and sends back aggregate summaries."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "NIDS stands for Network-based Intrusion Detection System. It watches mirrored traffic for a whole subnet from a SPAN port and alerts on attack signatures without blocking."
+  },
+  {
+   "id": "S8-4.1-0502",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It sits inline at a subnet boundary and drops malicious packets for every host behind it.",
+   "options": [
+    {
+     "id": "a",
+     "text": "NIPS",
+     "why": "Correct. NIPS stands for Network-based Intrusion Prevention System."
+    },
+    {
+     "id": "b",
+     "text": "UTM",
+     "why": "UTM (Unified Threat Management) combines firewall, antivirus, content filtering, VPN, and intrusion prevention in one appliance, often for small offices."
+    },
+    {
+     "id": "c",
+     "text": "NIDS",
+     "why": "NIDS (Network-based Intrusion Detection System) watches mirrored traffic for a whole subnet from a SPAN port and alerts on attack signatures without blocking."
+    },
+    {
+     "id": "d",
+     "text": "HIPS",
+     "why": "HIPS (Host-based Intrusion Prevention System) runs as an agent on one computer and actively blocks malicious actions such as unauthorized registry or process changes."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "NIPS stands for Network-based Intrusion Prevention System. It sits inline at a subnet boundary and drops malicious packets for every host behind it."
+  },
+  {
+   "id": "S8-4.1-0503",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It runs as an agent on one server and alerts on suspicious changes to its own files, logs, and processes.",
+   "options": [
+    {
+     "id": "a",
+     "text": "HIDS",
+     "why": "Correct. HIDS stands for Host-based Intrusion Detection System."
+    },
+    {
+     "id": "b",
+     "text": "WIPS",
+     "why": "WIPS (Wireless Intrusion Prevention System) detects rogue access points and Wi-Fi attacks such as evil twins and can contain them over the air."
+    },
+    {
+     "id": "c",
+     "text": "DKIM",
+     "why": "DKIM (DomainKeys Identified Mail) adds a cryptographic signature to each outgoing message that receivers verify against a record published in DNS."
+    },
+    {
+     "id": "d",
+     "text": "DLP",
+     "why": "DLP (Data Loss Prevention) inspects outgoing content and blocks sensitive information such as card numbers from leaving the organization."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "HIDS stands for Host-based Intrusion Detection System. It runs as an agent on one server and alerts on suspicious changes to its own files, logs, and processes."
+  },
+  {
+   "id": "S8-4.1-0504",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It runs as an agent on one computer and actively blocks malicious actions such as unauthorized registry or process changes.",
+   "options": [
+    {
+     "id": "a",
+     "text": "HIPS",
+     "why": "Correct. HIPS stands for Host-based Intrusion Prevention System."
+    },
+    {
+     "id": "b",
+     "text": "MDM",
+     "why": "MDM (Mobile Device Management) enrolls company phones and tablets so policies can be pushed, encryption required, and lost units wiped remotely."
+    },
+    {
+     "id": "c",
+     "text": "DKIM",
+     "why": "DKIM (DomainKeys Identified Mail) adds a cryptographic signature to each outgoing message that receivers verify against a record published in DNS."
+    },
+    {
+     "id": "d",
+     "text": "SPF",
+     "why": "SPF (Sender Policy Framework) lists in a DNS TXT record which mail servers are allowed to send email for a domain."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "HIPS stands for Host-based Intrusion Prevention System. It runs as an agent on one computer and actively blocks malicious actions such as unauthorized registry or process changes."
+  },
+  {
+   "id": "S8-4.1-0505",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It detects rogue access points and Wi-Fi attacks such as evil twins and can contain them over the air.",
+   "options": [
+    {
+     "id": "a",
+     "text": "UTM",
+     "why": "UTM (Unified Threat Management) combines firewall, antivirus, content filtering, VPN, and intrusion prevention in one appliance, often for small offices."
+    },
+    {
+     "id": "b",
+     "text": "WIPS",
+     "why": "Correct. WIPS stands for Wireless Intrusion Prevention System."
+    },
+    {
+     "id": "c",
+     "text": "HIPS",
+     "why": "HIPS (Host-based Intrusion Prevention System) runs as an agent on one computer and actively blocks malicious actions such as unauthorized registry or process changes."
+    },
+    {
+     "id": "d",
+     "text": "XDR",
+     "why": "XDR (Extended Detection and Response) correlates telemetry from endpoints, network, email, identity, and cloud in one platform for unified investigation."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "WIPS stands for Wireless Intrusion Prevention System. It detects rogue access points and Wi-Fi attacks such as evil twins and can contain them over the air."
+  },
+  {
+   "id": "S8-4.1-0506",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It inspects HTTP requests sent to a site and blocks attacks such as SQL injection and cross-site scripting.",
+   "options": [
+    {
+     "id": "a",
+     "text": "HIPS",
+     "why": "HIPS (Host-based Intrusion Prevention System) runs as an agent on one computer and actively blocks malicious actions such as unauthorized registry or process changes."
+    },
+    {
+     "id": "b",
+     "text": "MDM",
+     "why": "MDM (Mobile Device Management) enrolls company phones and tablets so policies can be pushed, encryption required, and lost units wiped remotely."
+    },
+    {
+     "id": "c",
+     "text": "WAF",
+     "why": "Correct. WAF stands for Web Application Firewall."
+    },
+    {
+     "id": "d",
+     "text": "NIDS",
+     "why": "NIDS (Network-based Intrusion Detection System) watches mirrored traffic for a whole subnet from a SPAN port and alerts on attack signatures without blocking."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "WAF stands for Web Application Firewall. It inspects HTTP requests sent to a site and blocks attacks such as SQL injection and cross-site scripting."
+  },
+  {
+   "id": "S8-4.1-0507",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It combines firewall, antivirus, content filtering, VPN, and intrusion prevention in one appliance, often for small offices.",
+   "options": [
+    {
+     "id": "a",
+     "text": "UTM",
+     "why": "Correct. UTM stands for Unified Threat Management."
+    },
+    {
+     "id": "b",
+     "text": "WIPS",
+     "why": "WIPS (Wireless Intrusion Prevention System) detects rogue access points and Wi-Fi attacks such as evil twins and can contain them over the air."
+    },
+    {
+     "id": "c",
+     "text": "DLP",
+     "why": "DLP (Data Loss Prevention) inspects outgoing content and blocks sensitive information such as card numbers from leaving the organization."
+    },
+    {
+     "id": "d",
+     "text": "EDR",
+     "why": "EDR (Endpoint Detection and Response) continuously records activity on laptops and servers so analysts can hunt, investigate, and remotely isolate a compromised machine."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "UTM stands for Unified Threat Management. It combines firewall, antivirus, content filtering, VPN, and intrusion prevention in one appliance, often for small offices."
+  },
+  {
+   "id": "S8-4.1-0508",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It inspects outgoing content and blocks sensitive information such as card numbers from leaving the organization.",
+   "options": [
+    {
+     "id": "a",
+     "text": "DLP",
+     "why": "Correct. DLP stands for Data Loss Prevention."
+    },
+    {
+     "id": "b",
+     "text": "DKIM",
+     "why": "DKIM (DomainKeys Identified Mail) adds a cryptographic signature to each outgoing message that receivers verify against a record published in DNS."
+    },
+    {
+     "id": "c",
+     "text": "XDR",
+     "why": "XDR (Extended Detection and Response) correlates telemetry from endpoints, network, email, identity, and cloud in one platform for unified investigation."
+    },
+    {
+     "id": "d",
+     "text": "SPF",
+     "why": "SPF (Sender Policy Framework) lists in a DNS TXT record which mail servers are allowed to send email for a domain."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "DLP stands for Data Loss Prevention. It inspects outgoing content and blocks sensitive information such as card numbers from leaving the organization."
+  },
+  {
+   "id": "S8-4.1-0509",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It continuously records activity on laptops and servers so analysts can hunt, investigate, and remotely isolate a compromised machine.",
+   "options": [
+    {
+     "id": "a",
+     "text": "EDR",
+     "why": "Correct. EDR stands for Endpoint Detection and Response."
+    },
+    {
+     "id": "b",
+     "text": "WIPS",
+     "why": "WIPS (Wireless Intrusion Prevention System) detects rogue access points and Wi-Fi attacks such as evil twins and can contain them over the air."
+    },
+    {
+     "id": "c",
+     "text": "DMARC",
+     "why": "DMARC (Domain-based Message Authentication, Reporting, and Conformance) tells receiving servers whether to accept, quarantine, or reject mail that fails SPF or DKIM alignment, and sends back aggregate summaries."
+    },
+    {
+     "id": "d",
+     "text": "HIPS",
+     "why": "HIPS (Host-based Intrusion Prevention System) runs as an agent on one computer and actively blocks malicious actions such as unauthorized registry or process changes."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "EDR stands for Endpoint Detection and Response. It continuously records activity on laptops and servers so analysts can hunt, investigate, and remotely isolate a compromised machine."
+  },
+  {
+   "id": "S8-4.1-0510",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It correlates telemetry from endpoints, network, email, identity, and cloud in one platform for unified investigation.",
+   "options": [
+    {
+     "id": "a",
+     "text": "XDR",
+     "why": "Correct. XDR stands for Extended Detection and Response."
+    },
+    {
+     "id": "b",
+     "text": "EDR",
+     "why": "EDR (Endpoint Detection and Response) continuously records activity on laptops and servers so analysts can hunt, investigate, and remotely isolate a compromised machine."
+    },
+    {
+     "id": "c",
+     "text": "SPF",
+     "why": "SPF (Sender Policy Framework) lists in a DNS TXT record which mail servers are allowed to send email for a domain."
+    },
+    {
+     "id": "d",
+     "text": "MDM",
+     "why": "MDM (Mobile Device Management) enrolls company phones and tablets so policies can be pushed, encryption required, and lost units wiped remotely."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "XDR stands for Extended Detection and Response. It correlates telemetry from endpoints, network, email, identity, and cloud in one platform for unified investigation."
+  },
+  {
+   "id": "S8-4.1-0511",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It tells receiving servers whether to accept, quarantine, or reject mail that fails SPF or DKIM alignment, and sends back aggregate summaries.",
+   "options": [
+    {
+     "id": "a",
+     "text": "DMARC",
+     "why": "Correct. DMARC stands for Domain-based Message Authentication, Reporting, and Conformance."
+    },
+    {
+     "id": "b",
+     "text": "WAF",
+     "why": "WAF (Web Application Firewall) inspects HTTP requests sent to a site and blocks attacks such as SQL injection and cross-site scripting."
+    },
+    {
+     "id": "c",
+     "text": "EDR",
+     "why": "EDR (Endpoint Detection and Response) continuously records activity on laptops and servers so analysts can hunt, investigate, and remotely isolate a compromised machine."
+    },
+    {
+     "id": "d",
+     "text": "DKIM",
+     "why": "DKIM (DomainKeys Identified Mail) adds a cryptographic signature to each outgoing message that receivers verify against a record published in DNS."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "DMARC stands for Domain-based Message Authentication, Reporting, and Conformance. It tells receiving servers whether to accept, quarantine, or reject mail that fails SPF or DKIM alignment, and sends back aggregate summaries."
+  },
+  {
+   "id": "S8-4.1-0512",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It lists in a DNS TXT record which mail servers are allowed to send email for a domain.",
+   "options": [
+    {
+     "id": "a",
+     "text": "BIMI",
+     "why": "BIMI (Brand Indicators for Message Identification) displays a company's verified logo beside emails that pass DMARC in supporting inboxes."
+    },
+    {
+     "id": "b",
+     "text": "DMARC",
+     "why": "DMARC (Domain-based Message Authentication, Reporting, and Conformance) tells receiving servers whether to accept, quarantine, or reject mail that fails SPF or DKIM alignment, and sends back aggregate summaries."
+    },
+    {
+     "id": "c",
+     "text": "SPF",
+     "why": "Correct. SPF stands for Sender Policy Framework."
+    },
+    {
+     "id": "d",
+     "text": "WAF",
+     "why": "WAF (Web Application Firewall) inspects HTTP requests sent to a site and blocks attacks such as SQL injection and cross-site scripting."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "SPF stands for Sender Policy Framework. It lists in a DNS TXT record which mail servers are allowed to send email for a domain."
+  },
+  {
+   "id": "S8-4.1-0513",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It adds a cryptographic signature to each outgoing message that receivers verify against a record published in DNS.",
+   "options": [
+    {
+     "id": "a",
+     "text": "WIPS",
+     "why": "WIPS (Wireless Intrusion Prevention System) detects rogue access points and Wi-Fi attacks such as evil twins and can contain them over the air."
+    },
+    {
+     "id": "b",
+     "text": "UTM",
+     "why": "UTM (Unified Threat Management) combines firewall, antivirus, content filtering, VPN, and intrusion prevention in one appliance, often for small offices."
+    },
+    {
+     "id": "c",
+     "text": "DKIM",
+     "why": "Correct. DKIM stands for DomainKeys Identified Mail."
+    },
+    {
+     "id": "d",
+     "text": "MDM",
+     "why": "MDM (Mobile Device Management) enrolls company phones and tablets so policies can be pushed, encryption required, and lost units wiped remotely."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "DKIM stands for DomainKeys Identified Mail. It adds a cryptographic signature to each outgoing message that receivers verify against a record published in DNS."
+  },
+  {
+   "id": "S8-4.1-0514",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It displays a company's verified logo beside emails that pass DMARC in supporting inboxes.",
+   "options": [
+    {
+     "id": "a",
+     "text": "MDM",
+     "why": "MDM (Mobile Device Management) enrolls company phones and tablets so policies can be pushed, encryption required, and lost units wiped remotely."
+    },
+    {
+     "id": "b",
+     "text": "DLP",
+     "why": "DLP (Data Loss Prevention) inspects outgoing content and blocks sensitive information such as card numbers from leaving the organization."
+    },
+    {
+     "id": "c",
+     "text": "BIMI",
+     "why": "Correct. BIMI stands for Brand Indicators for Message Identification."
+    },
+    {
+     "id": "d",
+     "text": "HIDS",
+     "why": "HIDS (Host-based Intrusion Detection System) runs as an agent on one server and alerts on suspicious changes to its own files, logs, and processes."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "BIMI stands for Brand Indicators for Message Identification. It displays a company's verified logo beside emails that pass DMARC in supporting inboxes."
+  },
+  {
+   "id": "S8-4.1-0515",
+   "domain": 4,
+   "objective": "4.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It adds mandatory access control labels to processes and files at the kernel level, confining what each daemon can touch.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SELinux",
+     "why": "Correct. SELinux stands for Security-Enhanced Linux."
+    },
+    {
+     "id": "b",
+     "text": "WAF",
+     "why": "WAF (Web Application Firewall) inspects HTTP requests sent to a site and blocks attacks such as SQL injection and cross-site scripting."
+    },
+    {
+     "id": "c",
+     "text": "NIDS",
+     "why": "NIDS (Network-based Intrusion Detection System) watches mirrored traffic for a whole subnet from a SPAN port and alerts on attack signatures without blocking."
+    },
+    {
+     "id": "d",
+     "text": "UTM",
+     "why": "UTM (Unified Threat Management) combines firewall, antivirus, content filtering, VPN, and intrusion prevention in one appliance, often for small offices."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "SELinux stands for Security-Enhanced Linux. It adds mandatory access control labels to processes and files at the kernel level, confining what each daemon can touch."
+  },
+  {
+   "id": "S8-4.4-0500",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It collects and correlates logs from many sources in near real time to raise alerts and support investigations.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SCAP",
+     "why": "SCAP (Security Content Automation Protocol) is a suite of specifications that lets tools check configurations and patch levels against benchmarks automatically."
+    },
+    {
+     "id": "b",
+     "text": "SNMP",
+     "why": "SNMP (Simple Network Management Protocol) polls routers and switches and receives traps from them to monitor status; version 3 adds authentication and encryption."
+    },
+    {
+     "id": "c",
+     "text": "IPAM",
+     "why": "IPAM (Internet Protocol Address Management) tracks and plans subnets, allocations, and DHCP and DNS records so unknown devices stand out."
+    },
+    {
+     "id": "d",
+     "text": "SIEM",
+     "why": "Correct. SIEM stands for Security Information and Event Management."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "SIEM stands for Security Information and Event Management. It collects and correlates logs from many sources in near real time to raise alerts and support investigations."
+  },
+  {
+   "id": "S8-4.4-0501",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It polls routers and switches and receives traps from them to monitor status; version 3 adds authentication and encryption.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SNMP",
+     "why": "Correct. SNMP stands for Simple Network Management Protocol."
+    },
+    {
+     "id": "b",
+     "text": "IPAM",
+     "why": "IPAM (Internet Protocol Address Management) tracks and plans subnets, allocations, and DHCP and DNS records so unknown devices stand out."
+    },
+    {
+     "id": "c",
+     "text": "IDS",
+     "why": "IDS (Intrusion Detection System) inspects traffic or activity and raises an alert on suspicious patterns, without stopping anything itself."
+    },
+    {
+     "id": "d",
+     "text": "CSPM",
+     "why": "CSPM (Cloud Security Posture Management) continuously checks hosted provider accounts such as AWS or Azure for misconfigurations like public storage buckets."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "SNMP stands for Simple Network Management Protocol. It polls routers and switches and receives traps from them to monitor status; version 3 adds authentication and encryption."
+  },
+  {
+   "id": "S8-4.4-0502",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is a suite of specifications that lets tools check configurations and patch levels against benchmarks automatically.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SIEM",
+     "why": "SIEM (Security Information and Event Management) collects and correlates logs from many sources in near real time to raise alerts and support investigations."
+    },
+    {
+     "id": "b",
+     "text": "IPS",
+     "why": "IPS (Intrusion Prevention System) sits inline and automatically drops or blocks malicious traffic as soon as it is recognized."
+    },
+    {
+     "id": "c",
+     "text": "SCAP",
+     "why": "Correct. SCAP stands for Security Content Automation Protocol."
+    },
+    {
+     "id": "d",
+     "text": "SNMP",
+     "why": "SNMP (Simple Network Management Protocol) polls routers and switches and receives traps from them to monitor status; version 3 adds authentication and encryption."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "SCAP stands for Security Content Automation Protocol. It is a suite of specifications that lets tools check configurations and patch levels against benchmarks automatically."
+  },
+  {
+   "id": "S8-4.4-0503",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It inspects traffic or activity and raises an alert on suspicious patterns, without stopping anything itself.",
+   "options": [
+    {
+     "id": "a",
+     "text": "IPS",
+     "why": "IPS (Intrusion Prevention System) sits inline and automatically drops or blocks malicious traffic as soon as it is recognized."
+    },
+    {
+     "id": "b",
+     "text": "SIEM",
+     "why": "SIEM (Security Information and Event Management) collects and correlates logs from many sources in near real time to raise alerts and support investigations."
+    },
+    {
+     "id": "c",
+     "text": "IDS",
+     "why": "Correct. IDS stands for Intrusion Detection System."
+    },
+    {
+     "id": "d",
+     "text": "SCAP",
+     "why": "SCAP (Security Content Automation Protocol) is a suite of specifications that lets tools check configurations and patch levels against benchmarks automatically."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "IDS stands for Intrusion Detection System. It inspects traffic or activity and raises an alert on suspicious patterns, without stopping anything itself."
+  },
+  {
+   "id": "S8-4.4-0504",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It sits inline and automatically drops or blocks malicious traffic as soon as it is recognized.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SCAP",
+     "why": "SCAP (Security Content Automation Protocol) is a suite of specifications that lets tools check configurations and patch levels against benchmarks automatically."
+    },
+    {
+     "id": "b",
+     "text": "IPS",
+     "why": "Correct. IPS stands for Intrusion Prevention System."
+    },
+    {
+     "id": "c",
+     "text": "IDS",
+     "why": "IDS (Intrusion Detection System) inspects traffic or activity and raises an alert on suspicious patterns, without stopping anything itself."
+    },
+    {
+     "id": "d",
+     "text": "CSPM",
+     "why": "CSPM (Cloud Security Posture Management) continuously checks hosted provider accounts such as AWS or Azure for misconfigurations like public storage buckets."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "IPS stands for Intrusion Prevention System. It sits inline and automatically drops or blocks malicious traffic as soon as it is recognized."
+  },
+  {
+   "id": "S8-4.4-0505",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It continuously checks hosted provider accounts such as AWS or Azure for misconfigurations like public storage buckets.",
+   "options": [
+    {
+     "id": "a",
+     "text": "CSPM",
+     "why": "Correct. CSPM stands for Cloud Security Posture Management."
+    },
+    {
+     "id": "b",
+     "text": "SCAP",
+     "why": "SCAP (Security Content Automation Protocol) is a suite of specifications that lets tools check configurations and patch levels against benchmarks automatically."
+    },
+    {
+     "id": "c",
+     "text": "IDS",
+     "why": "IDS (Intrusion Detection System) inspects traffic or activity and raises an alert on suspicious patterns, without stopping anything itself."
+    },
+    {
+     "id": "d",
+     "text": "IPS",
+     "why": "IPS (Intrusion Prevention System) sits inline and automatically drops or blocks malicious traffic as soon as it is recognized."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "CSPM stands for Cloud Security Posture Management. It continuously checks hosted provider accounts such as AWS or Azure for misconfigurations like public storage buckets."
+  },
+  {
+   "id": "S8-4.4-0506",
+   "domain": 4,
+   "objective": "4.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It tracks and plans subnets, allocations, and DHCP and DNS records so unknown devices stand out.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SNMP",
+     "why": "SNMP (Simple Network Management Protocol) polls routers and switches and receives traps from them to monitor status; version 3 adds authentication and encryption."
+    },
+    {
+     "id": "b",
+     "text": "IDS",
+     "why": "IDS (Intrusion Detection System) inspects traffic or activity and raises an alert on suspicious patterns, without stopping anything itself."
+    },
+    {
+     "id": "c",
+     "text": "IPAM",
+     "why": "Correct. IPAM stands for Internet Protocol Address Management."
+    },
+    {
+     "id": "d",
+     "text": "SIEM",
+     "why": "SIEM (Security Information and Event Management) collects and correlates logs from many sources in near real time to raise alerts and support investigations."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "IPAM stands for Internet Protocol Address Management. It tracks and plans subnets, allocations, and DHCP and DNS records so unknown devices stand out."
+  },
+  {
+   "id": "S8-4.5-0500",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It lets a user authenticate once and then reach many applications without logging in again.",
+   "options": [
+    {
+     "id": "a",
+     "text": "OAuth",
+     "why": "OAuth (Open Authorization) lets a user grant an app limited, delegated permission to their data on another site through tokens, without sharing the password."
+    },
+    {
+     "id": "b",
+     "text": "SSO",
+     "why": "Correct. SSO stands for Single Sign-on."
+    },
+    {
+     "id": "c",
+     "text": "SAML",
+     "why": "SAML (Security Assertion Markup Language) exchanges signed XML statements between an identity provider and a service provider to enable browser-based federated login."
+    },
+    {
+     "id": "d",
+     "text": "LDAP",
+     "why": "LDAP (Lightweight Directory Access Protocol) queries and modifies identity stores such as Microsoft AD, on port 389, or 636 when wrapped in TLS."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "SSO stands for Single Sign-on. It lets a user authenticate once and then reach many applications without logging in again."
+  },
+  {
+   "id": "S8-4.5-0501",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It exchanges signed XML statements between an identity provider and a service provider to enable browser-based federated login.",
+   "options": [
+    {
+     "id": "a",
+     "text": "OTP",
+     "why": "OTP (One-time Password) is a code valid for a single login or a short window, generated by a hardware token or an authenticator app."
+    },
+    {
+     "id": "b",
+     "text": "OAuth",
+     "why": "OAuth (Open Authorization) lets a user grant an app limited, delegated permission to their data on another site through tokens, without sharing the password."
+    },
+    {
+     "id": "c",
+     "text": "SAML",
+     "why": "Correct. SAML stands for Security Assertion Markup Language."
+    },
+    {
+     "id": "d",
+     "text": "SSO",
+     "why": "SSO (Single Sign-on) lets a user authenticate once and then reach many applications without logging in again."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "SAML stands for Security Assertion Markup Language. It exchanges signed XML statements between an identity provider and a service provider to enable browser-based federated login."
+  },
+  {
+   "id": "S8-4.5-0502",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It queries and modifies identity stores such as Microsoft AD, on port 389, or 636 when wrapped in TLS.",
+   "options": [
+    {
+     "id": "a",
+     "text": "LDAP",
+     "why": "Correct. LDAP stands for Lightweight Directory Access Protocol."
+    },
+    {
+     "id": "b",
+     "text": "SAML",
+     "why": "SAML (Security Assertion Markup Language) exchanges signed XML statements between an identity provider and a service provider to enable browser-based federated login."
+    },
+    {
+     "id": "c",
+     "text": "SSO",
+     "why": "SSO (Single Sign-on) lets a user authenticate once and then reach many applications without logging in again."
+    },
+    {
+     "id": "d",
+     "text": "MFA",
+     "why": "MFA (Multifactor Authentication) requires two or more different kinds of proof, such as something you know plus something you have."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "LDAP stands for Lightweight Directory Access Protocol. It queries and modifies identity stores such as Microsoft AD, on port 389, or 636 when wrapped in TLS."
+  },
+  {
+   "id": "S8-4.5-0503",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It lets a user grant an app limited, delegated permission to their data on another site through tokens, without sharing the password.",
+   "options": [
+    {
+     "id": "a",
+     "text": "LDAP",
+     "why": "LDAP (Lightweight Directory Access Protocol) queries and modifies identity stores such as Microsoft AD, on port 389, or 636 when wrapped in TLS."
+    },
+    {
+     "id": "b",
+     "text": "MFA",
+     "why": "MFA (Multifactor Authentication) requires two or more different kinds of proof, such as something you know plus something you have."
+    },
+    {
+     "id": "c",
+     "text": "OAuth",
+     "why": "Correct. OAuth stands for Open Authorization."
+    },
+    {
+     "id": "d",
+     "text": "SAML",
+     "why": "SAML (Security Assertion Markup Language) exchanges signed XML statements between an identity provider and a service provider to enable browser-based federated login."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "OAuth stands for Open Authorization. It lets a user grant an app limited, delegated permission to their data on another site through tokens, without sharing the password."
+  },
+  {
+   "id": "S8-4.5-0504",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It requires two or more different kinds of proof, such as something you know plus something you have.",
+   "options": [
+    {
+     "id": "a",
+     "text": "OAuth",
+     "why": "OAuth (Open Authorization) lets a user grant an app limited, delegated permission to their data on another site through tokens, without sharing the password."
+    },
+    {
+     "id": "b",
+     "text": "MFA",
+     "why": "Correct. MFA stands for Multifactor Authentication."
+    },
+    {
+     "id": "c",
+     "text": "OTP",
+     "why": "OTP (One-time Password) is a code valid for a single login or a short window, generated by a hardware token or an authenticator app."
+    },
+    {
+     "id": "d",
+     "text": "LDAP",
+     "why": "LDAP (Lightweight Directory Access Protocol) queries and modifies identity stores such as Microsoft AD, on port 389, or 636 when wrapped in TLS."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "MFA stands for Multifactor Authentication. It requires two or more different kinds of proof, such as something you know plus something you have."
+  },
+  {
+   "id": "S8-4.5-0505",
+   "domain": 4,
+   "objective": "4.5",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is a code valid for a single login or a short window, generated by a hardware token or an authenticator app.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SAML",
+     "why": "SAML (Security Assertion Markup Language) exchanges signed XML statements between an identity provider and a service provider to enable browser-based federated login."
+    },
+    {
+     "id": "b",
+     "text": "LDAP",
+     "why": "LDAP (Lightweight Directory Access Protocol) queries and modifies identity stores such as Microsoft AD, on port 389, or 636 when wrapped in TLS."
+    },
+    {
+     "id": "c",
+     "text": "SSO",
+     "why": "SSO (Single Sign-on) lets a user authenticate once and then reach many applications without logging in again."
+    },
+    {
+     "id": "d",
+     "text": "OTP",
+     "why": "Correct. OTP stands for One-time Password."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "OTP stands for One-time Password. It is a code valid for a single login or a short window, generated by a hardware token or an authenticator app."
+  },
+  {
+   "id": "S8-4.6-0500",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It automatically builds, tests, and ships code changes through a pipeline where security scans can be inserted.",
+   "options": [
+    {
+     "id": "a",
+     "text": "IaC",
+     "why": "IaC (Infrastructure as Code) defines servers and networks in version-controlled templates or scripts so environments are built the same way every time."
+    },
+    {
+     "id": "b",
+     "text": "AI",
+     "why": "AI (Artificial Intelligence) performs tasks that normally need human judgment, such as predicting threats or powering chatbots and agentic workflows."
+    },
+    {
+     "id": "c",
+     "text": "SOAR",
+     "why": "SOAR (Security Orchestration, Automation, and Response) runs playbooks that automatically enrich alerts and take action across many defensive tools."
+    },
+    {
+     "id": "d",
+     "text": "CI/CD",
+     "why": "Correct. CI/CD stands for Continuous Integration and Continuous Deployment."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "CI/CD stands for Continuous Integration and Continuous Deployment. It automatically builds, tests, and ships code changes through a pipeline where security scans can be inserted."
+  },
+  {
+   "id": "S8-4.6-0501",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It runs playbooks that automatically enrich alerts and take action across many defensive tools.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SOAR",
+     "why": "Correct. SOAR stands for Security Orchestration, Automation, and Response."
+    },
+    {
+     "id": "b",
+     "text": "AI",
+     "why": "AI (Artificial Intelligence) performs tasks that normally need human judgment, such as predicting threats or powering chatbots and agentic workflows."
+    },
+    {
+     "id": "c",
+     "text": "CI/CD",
+     "why": "CI/CD (Continuous Integration and Continuous Deployment) automatically builds, tests, and ships code changes through a pipeline where security scans can be inserted."
+    },
+    {
+     "id": "d",
+     "text": "IaC",
+     "why": "IaC (Infrastructure as Code) defines servers and networks in version-controlled templates or scripts so environments are built the same way every time."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "SOAR stands for Security Orchestration, Automation, and Response. It runs playbooks that automatically enrich alerts and take action across many defensive tools."
+  },
+  {
+   "id": "S8-4.6-0502",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It defines servers and networks in version-controlled templates or scripts so environments are built the same way every time.",
+   "options": [
+    {
+     "id": "a",
+     "text": "IaC",
+     "why": "Correct. IaC stands for Infrastructure as Code."
+    },
+    {
+     "id": "b",
+     "text": "AI",
+     "why": "AI (Artificial Intelligence) performs tasks that normally need human judgment, such as predicting threats or powering chatbots and agentic workflows."
+    },
+    {
+     "id": "c",
+     "text": "CI/CD",
+     "why": "CI/CD (Continuous Integration and Continuous Deployment) automatically builds, tests, and ships code changes through a pipeline where security scans can be inserted."
+    },
+    {
+     "id": "d",
+     "text": "SOAR",
+     "why": "SOAR (Security Orchestration, Automation, and Response) runs playbooks that automatically enrich alerts and take action across many defensive tools."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "IaC stands for Infrastructure as Code. It defines servers and networks in version-controlled templates or scripts so environments are built the same way every time."
+  },
+  {
+   "id": "S8-4.6-0503",
+   "domain": 4,
+   "objective": "4.6",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It performs tasks that normally need human judgment, such as predicting threats or powering chatbots and agentic workflows.",
+   "options": [
+    {
+     "id": "a",
+     "text": "AI",
+     "why": "Correct. AI stands for Artificial Intelligence."
+    },
+    {
+     "id": "b",
+     "text": "SOAR",
+     "why": "SOAR (Security Orchestration, Automation, and Response) runs playbooks that automatically enrich alerts and take action across many defensive tools."
+    },
+    {
+     "id": "c",
+     "text": "IaC",
+     "why": "IaC (Infrastructure as Code) defines servers and networks in version-controlled templates or scripts so environments are built the same way every time."
+    },
+    {
+     "id": "d",
+     "text": "CI/CD",
+     "why": "CI/CD (Continuous Integration and Continuous Deployment) automatically builds, tests, and ships code changes through a pipeline where security scans can be inserted."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "AI stands for Artificial Intelligence. It performs tasks that normally need human judgment, such as predicting threats or powering chatbots and agentic workflows."
+  },
+  {
+   "id": "S8-4.8-0500",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the IETF standard, derived from Cisco's version 9 records, for sending conversation metadata such as addresses, ports, and byte counts to a collector.",
+   "options": [
+    {
+     "id": "a",
+     "text": "PIR",
+     "why": "PIR (Post-incident Reporting) is the document written after a security event is closed that records the timeline, root cause, and lessons learned."
+    },
+    {
+     "id": "b",
+     "text": "IPFIX",
+     "why": "Correct. IPFIX stands for Internet Protocol Flow Information Export."
+    },
+    {
+     "id": "c",
+     "text": "HR",
+     "why": "HR (Human Resources) is the department involved in investigations of employee misconduct and in onboarding and offboarding staff."
+    },
+    {
+     "id": "d",
+     "text": "SOC",
+     "why": "SOC (Security Operations Center) is the team and facility that monitors alerts around the clock and handles first-line triage."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "IPFIX stands for Internet Protocol Flow Information Export. It is the IETF standard, derived from Cisco's version 9 records, for sending conversation metadata such as addresses, ports, and byte counts to a collector."
+  },
+  {
+   "id": "S8-4.8-0501",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the department involved in investigations of employee misconduct and in onboarding and offboarding staff.",
+   "options": [
+    {
+     "id": "a",
+     "text": "HR",
+     "why": "Correct. HR stands for Human Resources."
+    },
+    {
+     "id": "b",
+     "text": "IPFIX",
+     "why": "IPFIX (Internet Protocol Flow Information Export) is the IETF standard, derived from Cisco's version 9 records, for sending conversation metadata such as addresses, ports, and byte counts to a collector."
+    },
+    {
+     "id": "c",
+     "text": "PIR",
+     "why": "PIR (Post-incident Reporting) is the document written after a security event is closed that records the timeline, root cause, and lessons learned."
+    },
+    {
+     "id": "d",
+     "text": "SOC",
+     "why": "SOC (Security Operations Center) is the team and facility that monitors alerts around the clock and handles first-line triage."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "HR stands for Human Resources. It is the department involved in investigations of employee misconduct and in onboarding and offboarding staff."
+  },
+  {
+   "id": "S8-4.8-0502",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the document written after a security event is closed that records the timeline, root cause, and lessons learned.",
+   "options": [
+    {
+     "id": "a",
+     "text": "IPFIX",
+     "why": "IPFIX (Internet Protocol Flow Information Export) is the IETF standard, derived from Cisco's version 9 records, for sending conversation metadata such as addresses, ports, and byte counts to a collector."
+    },
+    {
+     "id": "b",
+     "text": "PIR",
+     "why": "Correct. PIR stands for Post-incident Reporting."
+    },
+    {
+     "id": "c",
+     "text": "HR",
+     "why": "HR (Human Resources) is the department involved in investigations of employee misconduct and in onboarding and offboarding staff."
+    },
+    {
+     "id": "d",
+     "text": "SOC",
+     "why": "SOC (Security Operations Center) is the team and facility that monitors alerts around the clock and handles first-line triage."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "PIR stands for Post-incident Reporting. It is the document written after a security event is closed that records the timeline, root cause, and lessons learned."
+  },
+  {
+   "id": "S8-4.8-0503",
+   "domain": 4,
+   "objective": "4.8",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the team and facility that monitors alerts around the clock and handles first-line triage.",
+   "options": [
+    {
+     "id": "a",
+     "text": "HR",
+     "why": "HR (Human Resources) is the department involved in investigations of employee misconduct and in onboarding and offboarding staff."
+    },
+    {
+     "id": "b",
+     "text": "PIR",
+     "why": "PIR (Post-incident Reporting) is the document written after a security event is closed that records the timeline, root cause, and lessons learned."
+    },
+    {
+     "id": "c",
+     "text": "IPFIX",
+     "why": "IPFIX (Internet Protocol Flow Information Export) is the IETF standard, derived from Cisco's version 9 records, for sending conversation metadata such as addresses, ports, and byte counts to a collector."
+    },
+    {
+     "id": "d",
+     "text": "SOC",
+     "why": "Correct. SOC stands for Security Operations Center."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "SOC stands for Security Operations Center. It is the team and facility that monitors alerts around the clock and handles first-line triage."
+  }
+ ]
+}
