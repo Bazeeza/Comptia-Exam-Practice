@@ -1,0 +1,2705 @@
+{
+ "schemaVersion": 1,
+ "exam": "SY0-801",
+ "domain": 3,
+ "items": [
+  {
+   "id": "S8-3.1-0001",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A development team moves an order-processing job to a serverless platform from a public cloud provider. The team no longer manages any servers. Which of the following remains the team's security responsibility?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Patching the operating system that runs the functions",
+     "why": "The provider manages and patches the underlying hosts and runtime in a serverless model; the customer never sees that operating system."
+    },
+    {
+     "id": "b",
+     "text": "The function code and the permissions granted to it",
+     "why": "Correct. In serverless, the customer still owns its code, its dependencies and the identity permissions each function uses."
+    },
+    {
+     "id": "c",
+     "text": "Physical security of the provider's data centers",
+     "why": "Physical security is always the provider's part of the shared responsibility model, whatever the service type."
+    },
+    {
+     "id": "d",
+     "text": "Capacity planning for the hosts that run the functions",
+     "why": "Scaling the hosts is handled automatically by the provider; that is a core benefit of serverless."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Serverless moves infrastructure and runtime management to the provider, but the shared responsibility model still leaves the customer in charge of application code, third-party libraries, secrets and the access rights given to each function. An over-privileged function is a common serverless weakness."
+  },
+  {
+   "id": "S8-3.1-0002",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Several regional hospitals agree to share one cloud environment that was built to meet the same health-care compliance requirements. Only these hospitals can use it, and they share its cost. Which of the following cloud deployment models does this describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Community cloud",
+     "why": "Correct. A community cloud is shared by several organizations with common needs, such as the same compliance rules."
+    },
+    {
+     "id": "b",
+     "text": "Public cloud",
+     "why": "A public cloud is open to any paying customer, not limited to a group with shared requirements."
+    },
+    {
+     "id": "c",
+     "text": "Private cloud",
+     "why": "A private cloud serves a single organization, not several separate hospitals."
+    },
+    {
+     "id": "d",
+     "text": "Hybrid cloud",
+     "why": "A hybrid cloud combines two or more models, such as on-premises and public cloud; nothing here is combined."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A community cloud is used by a defined group of organizations that share concerns such as regulation or mission, and the cost is spread among them. Public clouds serve anyone, private clouds serve one organization, and hybrid clouds mix models."
+  },
+  {
+   "id": "S8-3.1-0003",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company replaces manually built cloud servers with Infrastructure as Code (IaC) templates stored in a version control system. Which of the following is the PRIMARY security benefit of this change?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Workloads no longer need any network segmentation between them",
+     "why": "IaC defines segmentation; it does not make segmentation unnecessary."
+    },
+    {
+     "id": "b",
+     "text": "Secrets can be stored safely in the templates in cleartext",
+     "why": "Secrets in IaC templates are a well-known risk; they belong in a secrets manager, not in the repository."
+    },
+    {
+     "id": "c",
+     "text": "The cloud provider becomes responsible for all of the settings",
+     "why": "The customer still writes and owns the templates, so misconfigurations remain the customer's responsibility."
+    },
+    {
+     "id": "d",
+     "text": "Builds are consistent, reviewed and scannable before deployment",
+     "why": "Correct. Templates make every build identical, changes go through review, and the files can be checked for misconfigurations before anything is deployed."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "IaC turns infrastructure into reviewed, versioned code. This reduces configuration drift and human error, provides an audit trail, and allows security scanning of templates before deployment. It does not remove the need for segmentation, and secrets must never be hard-coded in templates."
+  },
+  {
+   "id": "S8-3.1-0004",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A water treatment plant runs programmable logic controllers (PLCs) that have run the same firmware for several years. Which of the following is the MOST likely reason that operational technology (OT) systems like these are often left unpatched?",
+   "options": [
+    {
+     "id": "a",
+     "text": "OT devices do not run any software that could contain flaws",
+     "why": "PLCs run firmware and often embedded operating systems, which can contain vulnerabilities like any other software."
+    },
+    {
+     "id": "b",
+     "text": "Industrial protocols encrypt their traffic by default",
+     "why": "Many industrial protocols were designed without encryption or authentication, so this is false and unrelated to patching."
+    },
+    {
+     "id": "c",
+     "text": "Uptime demands and vendor certification make patching difficult",
+     "why": "Correct. OT processes often must run without interruption, and patches may need vendor testing before installation."
+    },
+    {
+     "id": "d",
+     "text": "OT networks need a direct internet connection to receive updates",
+     "why": "OT networks should be isolated from the internet; direct exposure is a risk, not a reason that patching is hard."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "In OT, availability and safety usually come first. Stopping a process to patch can be costly or dangerous, and vendors may only support certified versions. Because of this, OT is commonly protected with compensating controls such as strict segmentation and monitoring."
+  },
+  {
+   "id": "S8-3.1-0005",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A research lab keeps its design workstations on an air-gapped network with no connection to any other network. Which of the following threats is the MOST significant remaining risk to this network?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Distributed denial-of-service attacks from the internet",
+     "why": "With no external connection, internet-based floods cannot reach the network."
+    },
+    {
+     "id": "b",
+     "text": "Malware brought in on removable media",
+     "why": "Correct. Files must still be carried in by USB drives or similar media, which can introduce malware across the gap."
+    },
+    {
+     "id": "c",
+     "text": "Remote exploitation of an exposed VPN concentrator",
+     "why": "An air-gapped network has no VPN or other remote access path to exploit."
+    },
+    {
+     "id": "d",
+     "text": "Phishing emails delivered to the workstations",
+     "why": "The isolated workstations have no email connection, so phishing cannot reach them directly."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "An air gap removes network paths, but data still has to move in and out, usually on removable media. That media can carry malware across the gap, so air-gapped sites need media scanning, strict media policies and physical security."
+  },
+  {
+   "id": "S8-3.1-0006",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An online retailer splits its single large application into dozens of microservices that call each other through APIs. Which of the following security implications should the architects plan for FIRST?",
+   "options": [
+    {
+     "id": "a",
+     "text": "More internal API endpoints that need authentication",
+     "why": "Correct. Each service exposes an API, so service-to-service calls must be authenticated, authorized and encrypted."
+    },
+    {
+     "id": "b",
+     "text": "The application will no longer need input validation",
+     "why": "Every service that receives data still needs input validation; splitting the application does not remove injection risks."
+    },
+    {
+     "id": "c",
+     "text": "A single failed service will stop the whole application",
+     "why": "Microservices usually improve fault isolation; one failed service does not have to stop the others."
+    },
+    {
+     "id": "d",
+     "text": "All services must run on one host to remain secure",
+     "why": "Microservices are designed to be deployed independently on many hosts; running them together is not a security requirement."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Microservices increase the number of network-facing components. Each internal API is a potential entry point, so designs typically add mutual authentication, an API gateway and per-service authorization. The benefit is better fault isolation and independent scaling."
+  },
+  {
+   "id": "S8-3.1-0007",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A payment card network must share no switches or cabling with the office network, according to the company's security standard. VLANs on the existing switches are NOT acceptable. Which of the following meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Logical segmentation",
+     "why": "Logical segmentation, such as VLANs, still shares the same hardware, which the standard forbids."
+    },
+    {
+     "id": "b",
+     "text": "Microsegmentation",
+     "why": "Microsegmentation applies fine-grained policies in software, usually on shared infrastructure."
+    },
+    {
+     "id": "c",
+     "text": "Network address translation",
+     "why": "NAT changes addresses at a boundary; it does not separate two networks onto different hardware."
+    },
+    {
+     "id": "d",
+     "text": "Physical segmentation",
+     "why": "Correct. Separate switches and cabling keep the payment network on hardware that it shares with nothing else."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Physical segmentation uses separate devices and cables, so a misconfiguration or VLAN-hopping attack on shared hardware cannot bridge the two networks. Logical segmentation is cheaper and more flexible but relies on the shared device being configured correctly."
+  },
+  {
+   "id": "S8-3.1-0008",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A company runs workloads on two public cloud providers to avoid depending on a single vendor. Which of the following are security challenges introduced by this multicloud design? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Workloads can no longer scale on demand",
+     "why": "Elastic scaling is still available at each provider; multicloud does not remove it."
+    },
+    {
+     "id": "b",
+     "text": "An outage at one provider stops every workload",
+     "why": "This describes a single-provider design. Multicloud is used to reduce exactly this dependence."
+    },
+    {
+     "id": "c",
+     "text": "Data stored in either cloud cannot be encrypted",
+     "why": "Both providers offer encryption at rest; multicloud does not prevent it."
+    },
+    {
+     "id": "d",
+     "text": "Logs and alerts are spread across separate consoles",
+     "why": "Correct. Visibility is split unless logs are collected into one SIEM, so attacks can be missed."
+    },
+    {
+     "id": "e",
+     "text": "Each provider uses a different identity and policy model",
+     "why": "Correct. Teams must manage and align two sets of identity and access controls, which raises the chance of a gap."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "d",
+     "e"
+    ]
+   },
+   "explanation": "Multicloud improves resilience and reduces vendor lock-in, but it multiplies the number of identity systems, policy languages and monitoring tools. Consistent policies and centralized logging are needed to avoid gaps."
+  },
+  {
+   "id": "S8-3.1-0009",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company headquartered in one country stores customer records in a cloud region located in another country. The legal team warns that the second country's authorities could demand access to those records under local law. Which of the following concepts does this concern describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Data classification",
+     "why": "Classification labels data by sensitivity; it does not decide which country's laws apply."
+    },
+    {
+     "id": "b",
+     "text": "Data masking",
+     "why": "Masking hides parts of data from viewers; it has nothing to do with legal jurisdiction."
+    },
+    {
+     "id": "c",
+     "text": "Data sovereignty",
+     "why": "Correct. Data sovereignty means data is subject to the laws of the country where it is physically stored."
+    },
+    {
+     "id": "d",
+     "text": "Data ownership",
+     "why": "Ownership identifies who is accountable for the data inside the company, not which laws apply to it."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Data sovereignty is a business consideration when choosing where to host data. Storing data in a foreign region can place it under that country's laws, including government access requests, so organizations often choose regions that keep data inside a specific jurisdiction."
+  },
+  {
+   "id": "S8-3.1-0010",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A small company plans to replace its commercial firewall with a free open-source firewall distribution and has no plans to buy a support contract. Which of the following security implications should the company plan for?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The source code cannot be reviewed for vulnerabilities",
+     "why": "Open-source code is public and can be reviewed by anyone; closed review is a property of proprietary software."
+    },
+    {
+     "id": "b",
+     "text": "Staff must track advisories and apply updates themselves",
+     "why": "Correct. Without a vendor contract, the company is responsible for monitoring the project and patching on time."
+    },
+    {
+     "id": "c",
+     "text": "Vulnerabilities in open-source software are not disclosed publicly",
+     "why": "Open-source projects normally publish advisories; the issue is who monitors them and acts on them."
+    },
+    {
+     "id": "d",
+     "text": "The firewall will be unable to filter traffic by port",
+     "why": "Mature open-source firewalls offer full port and protocol filtering."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Open source offers transparency and lower licensing cost, but support, patch tracking and timely upgrades fall on the user unless a support contract is bought. Proprietary products shift some of that work to the vendor but keep the code closed."
+  },
+  {
+   "id": "S8-3.1-0011",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An architect compares two designs for a web application. Design A uses servers that administrators configured by hand over several years. Design B uses identical containers rebuilt automatically from version-controlled templates. Which technical consideration MOST favors Design B?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ease of recovery",
+     "why": "Correct. A failed or compromised container can be replaced quickly with a known-good build from the templates."
+    },
+    {
+     "id": "b",
+     "text": "Power requirements",
+     "why": "Both designs could run on the same hardware; how servers are configured does not change power needs."
+    },
+    {
+     "id": "c",
+     "text": "Data sovereignty",
+     "why": "Sovereignty depends on where data is stored, not on how the servers are built."
+    },
+    {
+     "id": "d",
+     "text": "Usability",
+     "why": "Usability concerns the end user's experience, which the scenario does not show to differ between the designs."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Hand-built servers are hard to rebuild exactly, so recovering from failure or compromise takes longer. Repeatable builds from templates make systems disposable: an affected instance can be destroyed and replaced with a clean copy in minutes, which improves ease of recovery and resilience."
+  },
+  {
+   "id": "S8-3.1-0012",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "A utility must send production data from its OT network to a reporting server on the corporate IT network. Which of the following controls BEST reduce the risk of this connection? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Let the controllers download updates directly from the internet",
+     "why": "Direct internet access exposes the controllers and breaks the isolation of the OT network."
+    },
+    {
+     "id": "b",
+     "text": "Merge both networks into one subnet to simplify routing",
+     "why": "A flat network removes segmentation and lets IT threats reach OT devices directly."
+    },
+    {
+     "id": "c",
+     "text": "Join the controllers to the corporate Active Directory domain",
+     "why": "This links OT to IT identity systems and widens the attack surface of the controllers."
+    },
+    {
+     "id": "d",
+     "text": "Allow only the required data flows through a firewall between the zones",
+     "why": "Correct. Strict rules limit the connection to the specific traffic needed, reducing the paths an attacker could use."
+    },
+    {
+     "id": "e",
+     "text": "Place the historian server in a screened zone between IT and OT",
+     "why": "Correct. An intermediate zone means IT systems never talk directly to the controllers."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "d",
+     "e"
+    ]
+   },
+   "explanation": "IT and OT should be separated by a controlled boundary. A common design places shared systems such as a historian in an intermediate zone, with firewalls permitting only the required flows. Domain membership, internet access and flat networks all expand the OT attack surface."
+  },
+  {
+   "id": "S8-3.2-0001",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company will host a public web server that customers reach from the internet. The internal file servers must stay unreachable from the internet. Where should the web server be placed?",
+   "options": [
+    {
+     "id": "a",
+     "text": "In the internal server network next to the file servers",
+     "why": "Placing an internet-facing server on the internal network would let an attacker who compromises it reach the file servers directly."
+    },
+    {
+     "id": "b",
+     "text": "On the guest wireless network used by visitors",
+     "why": "A guest network is for untrusted visitor devices, not for hosting company services."
+    },
+    {
+     "id": "c",
+     "text": "On the out-of-band management network",
+     "why": "The management network should be isolated from all user and internet traffic."
+    },
+    {
+     "id": "d",
+     "text": "In a screened subnet between two firewalls",
+     "why": "Correct. A screened subnet exposes the web server while keeping a firewall between it and the internal network."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Device placement follows trust levels. Internet-facing services go in a screened subnet (formerly called a DMZ) so that a compromise of the public server does not give direct access to internal systems."
+  },
+  {
+   "id": "S8-3.2-0002",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "During a review, an analyst finds that a database server also runs Telnet, an FTP service and a print spooler, none of which are used. Which of the following actions BEST reduces the server's attack surface?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add a second network interface to the server",
+     "why": "Another interface adds a new path to the server, which increases the attack surface."
+    },
+    {
+     "id": "b",
+     "text": "Change the services to use non-standard ports",
+     "why": "Moving services to other ports hides them only from casual scans; they remain reachable and exploitable."
+    },
+    {
+     "id": "c",
+     "text": "Disable and remove the unused services",
+     "why": "Correct. Services that do not run cannot be exploited, so removing them shrinks the attack surface."
+    },
+    {
+     "id": "d",
+     "text": "Increase the logging level of all three services",
+     "why": "More logging helps detection but leaves the unneeded services exposed."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "The attack surface is the sum of all points an attacker can try to use. Removing unneeded services, ports and software is the most direct way to reduce it. Port changes and logging do not remove the exposure."
+  },
+  {
+   "id": "S8-3.2-0003",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company places a firewall from one vendor at the internet edge and a firewall from a different vendor between its screened subnet and internal network. Which of the following is the security benefit of this design?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Management is simpler because each firewall uses its own tools",
+     "why": "Two vendors usually make management harder, not simpler; diversity trades ease of administration for security."
+    },
+    {
+     "id": "b",
+     "text": "One shared vulnerability cannot bypass both layers",
+     "why": "Correct. Vendor diversity means a flaw in one product is unlikely to exist in the other, so an attacker must defeat two different systems."
+    },
+    {
+     "id": "c",
+     "text": "Traffic is processed faster by two different products",
+     "why": "Performance does not improve because of vendor diversity; traffic passes two devices either way."
+    },
+    {
+     "id": "d",
+     "text": "The edge firewall can share rules with the internal firewall",
+     "why": "Different vendors rarely share rule formats, so rules must be written separately."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Diversity is a defense-in-depth technique. Using different vendors, technologies or controls means one vulnerability or misconfiguration pattern is less likely to defeat every layer. The cost is higher training and administration effort."
+  },
+  {
+   "id": "S8-3.2-0004",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "A company is adopting a Zero Trust architecture. A user with valid credentials and MFA tries to open the finance application from a laptop. Which of the following device checks should the policy engine use before granting access? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "The laptop was granted access during the previous session",
+     "why": "Previous access does not create trust; each request is evaluated again."
+    },
+    {
+     "id": "b",
+     "text": "The laptop is listed in the company's device inventory",
+     "why": "Correct. Zero Trust grants access only to known, managed devices, so an unknown laptop should be refused even with valid credentials."
+    },
+    {
+     "id": "c",
+     "text": "The laptop is connected to the internal office network",
+     "why": "Zero Trust does not trust a device because of its network location; inside and outside are treated the same."
+    },
+    {
+     "id": "d",
+     "text": "The laptop uses the same IP address as last week",
+     "why": "An IP address is easy to change or share and is not a reliable indicator of device trust."
+    },
+    {
+     "id": "e",
+     "text": "The laptop meets health requirements such as patches and EDR status",
+     "why": "Correct. Device health is evaluated on each request; an unpatched or unprotected device is denied or restricted."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "b",
+     "e"
+    ]
+   },
+   "explanation": "Zero Trust evaluates every request using user identity, device inventory and device health, then enforces access per application. Network location and past sessions are not treated as proof of trust."
+  },
+  {
+   "id": "S8-3.2-0005",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "Contractors currently connect through a remote-access VPN that places them on the internal network, where they can scan many unrelated systems. The company wants them to reach only two internal web applications, with identity and device checks on each request. Which of the following is the BEST replacement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Zero Trust Network Access with per-application policies",
+     "why": "Correct. ZTNA connects a verified user and device to a specific application, not to the network, so other systems stay hidden."
+    },
+    {
+     "id": "b",
+     "text": "A site-to-site IPsec VPN to each contractor's office",
+     "why": "A site-to-site VPN connects whole networks, which gives even broader access than the current design."
+    },
+    {
+     "id": "c",
+     "text": "Split tunneling on the existing remote-access VPN",
+     "why": "Split tunneling only decides which traffic uses the tunnel; contractors would still reach the whole internal network."
+    },
+    {
+     "id": "d",
+     "text": "A larger address pool on the VPN concentrator",
+     "why": "Adding addresses changes capacity, not what contractors can reach."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Traditional VPNs grant network-level access, which allows lateral movement. Zero Trust Network Access applies application access control: each request is checked against identity, device posture and policy, and only the approved applications are reachable."
+  },
+  {
+   "id": "S8-3.2-0006",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Security policy requires that all internet traffic from remote employees' laptops pass through the company's web filtering and inspection systems, even when the employees browse the web. Which VPN configuration meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Split tunnel",
+     "why": "A split tunnel sends internet traffic directly from the laptop, so it would bypass the company's inspection systems."
+    },
+    {
+     "id": "b",
+     "text": "Site-to-site tunnel",
+     "why": "A site-to-site tunnel joins two networks; it is not used for individual remote laptops."
+    },
+    {
+     "id": "c",
+     "text": "Transport mode only",
+     "why": "IPsec transport mode protects host-to-host payloads; it does not decide whether internet traffic goes through the company."
+    },
+    {
+     "id": "d",
+     "text": "Full tunnel",
+     "why": "Correct. A full tunnel sends all of the laptop's traffic through the VPN, so it reaches the company's inspection systems."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "In a full tunnel, every packet from the client goes through the VPN to the corporate network, where it can be filtered and logged. A split tunnel sends only corporate-bound traffic through the VPN and lets internet traffic go out directly, which reduces load but bypasses inspection."
+  },
+  {
+   "id": "S8-3.2-0007",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "During an outage, the production network becomes unreachable and administrators cannot connect to the core switches to fix the problem. Which of the following would have allowed them to reach the switches?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A second VLAN on the production switches for administrators",
+     "why": "A VLAN on the failed production network would be affected by the same outage."
+    },
+    {
+     "id": "b",
+     "text": "A remote-access VPN that ends on the core switches",
+     "why": "The VPN would still depend on the production network that is unreachable."
+    },
+    {
+     "id": "c",
+     "text": "Out-of-band management through a separate console network",
+     "why": "Correct. A separate management path, such as a console server on its own network, works even when production is down."
+    },
+    {
+     "id": "d",
+     "text": "SNMP traps sent from the switches to a monitoring server",
+     "why": "Traps report events; they do not give administrators a way to log in and fix the switches."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Out-of-band management uses a dedicated path, such as console servers on a separate network or cellular link, that does not depend on the production network. It allows recovery during outages and keeps management traffic away from user traffic."
+  },
+  {
+   "id": "S8-3.2-0008",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company's staff work remotely and mostly use SaaS applications. Sending their traffic back to the head office for inspection causes slow performance. The company wants cloud-delivered secure web gateway, CASB and ZTNA functions close to the users. Which of the following solutions does this describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Site-to-site VPN",
+     "why": "A site-to-site VPN links networks and would still require backhauling traffic for inspection."
+    },
+    {
+     "id": "b",
+     "text": "Security Service Edge",
+     "why": "Correct. SSE delivers security functions such as SWG, CASB and ZTNA from the cloud, near the user, without backhauling traffic."
+    },
+    {
+     "id": "c",
+     "text": "Network access control",
+     "why": "NAC checks devices that connect to a local network; it does not provide cloud web filtering or CASB."
+    },
+    {
+     "id": "d",
+     "text": "Screened subnet",
+     "why": "A screened subnet is an on-premises zone for public services, not a cloud-delivered security service."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Security Service Edge (SSE) is a cloud service that combines secure web gateway, cloud access security broker and Zero Trust Network Access functions. It inspects traffic close to remote users and SaaS applications instead of sending everything back to a central office."
+  },
+  {
+   "id": "S8-3.2-0009",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An application runs as a Windows service on five servers in an Active Directory domain. The service account's password has stayed the same for six years because changing it requires updating every server by hand. Which of the following BEST addresses this issue?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Convert the account to a Group Managed Service Account",
+     "why": "Correct. A gMSA has a long, complex password that the domain changes automatically and that authorized servers retrieve on their own."
+    },
+    {
+     "id": "b",
+     "text": "Use a shared local administrator account on each server",
+     "why": "A shared administrator account gives far more privilege than needed and has the same rotation problem."
+    },
+    {
+     "id": "c",
+     "text": "Write the password in a configuration file on each server",
+     "why": "Storing the password in files exposes it and still requires manual updates."
+    },
+    {
+     "id": "d",
+     "text": "Disable password expiration on the service account",
+     "why": "This makes the problem permanent: the password would never change."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A Group Managed Service Account (gMSA) lets several servers run a service under one domain account whose password Active Directory generates and rotates automatically. No administrator needs to know or type the password, which removes stale service account credentials."
+  },
+  {
+   "id": "S8-3.2-0010",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "An employee moved from accounting to marketing two years ago and then to sales last year. An audit shows that the employee can still approve invoices and edit marketing campaigns. Which of the following does this describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Privilege escalation",
+     "why": "Privilege escalation is an attack that gains higher rights by exploiting a flaw; here, the access was granted normally and never removed."
+    },
+    {
+     "id": "b",
+     "text": "Separation of duties",
+     "why": "Separation of duties is a control that splits tasks; the scenario describes a failure of access management, not this control."
+    },
+    {
+     "id": "c",
+     "text": "Least privilege",
+     "why": "Least privilege is the goal that was violated; the employee has more access than the current job requires."
+    },
+    {
+     "id": "d",
+     "text": "Privilege creep",
+     "why": "Correct. Access built up over several job changes because old rights were not removed when new ones were added."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Privilege creep is the gradual buildup of rights as users change roles without old access being removed. Regular access reviews and role-based provisioning that removes old rights on transfer prevent it."
+  },
+  {
+   "id": "S8-3.2-0011",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A firewall protects a network segment that stores payment card data. The security team requires that if the firewall crashes, no traffic may reach the segment until the firewall is restored. Which of the following failure modes should the firewall use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Fail-open",
+     "why": "A fail-open device lets traffic pass when it fails, which would leave the payment segment unprotected."
+    },
+    {
+     "id": "b",
+     "text": "Monitor-only mode",
+     "why": "In monitor-only mode the device records traffic without blocking it, so the segment would not be protected."
+    },
+    {
+     "id": "c",
+     "text": "Fail-closed",
+     "why": "Correct. A fail-closed device blocks all traffic when it fails, keeping the segment protected at the cost of availability."
+    },
+    {
+     "id": "d",
+     "text": "Hardware bypass mode",
+     "why": "A bypass forwards traffic around the failed device, which has the same effect as failing open."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Failure modes choose between security and availability. Fail-closed (also called fail-secure) blocks traffic when the control fails, which suits sensitive data. Fail-open keeps services running but without protection, which may suit life-safety or low-risk systems."
+  },
+  {
+   "id": "S8-3.2-0012",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "Administrators currently manage Linux servers by using Telnet from home and copy files with FTP. Which of the following changes BEST secure remote access and file transfer? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Replace FTP with SFTP for moving files to the servers",
+     "why": "Correct. SFTP runs over SSH, so credentials and file contents are encrypted in transit."
+    },
+    {
+     "id": "b",
+     "text": "Publish the servers' RDP ports directly on the internet",
+     "why": "Exposing remote desktop to the internet invites brute-force and exploit attempts."
+    },
+    {
+     "id": "c",
+     "text": "Move Telnet to a non-standard high port number",
+     "why": "Telnet would still send passwords in cleartext; a new port only hides it from basic scans."
+    },
+    {
+     "id": "d",
+     "text": "Require administrators to connect through a jump server with MFA",
+     "why": "Correct. A hardened jump server with MFA creates one controlled and logged entry point for administration."
+    },
+    {
+     "id": "e",
+     "text": "Use anonymous FTP so that no passwords cross the network",
+     "why": "Anonymous FTP removes authentication entirely and still transfers files in cleartext."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "d"
+    ]
+   },
+   "explanation": "Secure remote administration funnels access through a hardened, monitored jump server and uses encrypted protocols with strong authentication. SFTP or SSH replace FTP and Telnet, which send credentials in cleartext."
+  },
+  {
+   "id": "S8-3.2-0013",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A systems administrator currently uses one account with domain administrator rights for email, web browsing and server maintenance. Which of the following changes apply the principle of least privilege? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add the account to more groups to avoid access requests",
+     "why": "Extra group memberships add rights the user does not need, the opposite of least privilege."
+    },
+    {
+     "id": "b",
+     "text": "Use a standard user account for email and web browsing",
+     "why": "Correct. Daily tasks run without administrative rights, so malware opened in email cannot use domain administrator privileges."
+    },
+    {
+     "id": "c",
+     "text": "Share the administrator account with the help desk team",
+     "why": "Shared accounts remove accountability and spread high privileges to more people."
+    },
+    {
+     "id": "d",
+     "text": "Disable MFA on the account to make maintenance faster",
+     "why": "Removing MFA weakens authentication and does nothing to reduce privilege."
+    },
+    {
+     "id": "e",
+     "text": "Use a separate privileged account only for administrative tasks",
+     "why": "Correct. Keeping privileged rights in a dedicated account limits when and where they can be stolen or misused."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "b",
+     "e"
+    ]
+   },
+   "explanation": "Least privilege access accounts give each identity only the rights it needs. Separating daily-use and administrative accounts means phishing or a malicious web page reaches only a standard account, while admin rights are used only for admin work."
+  },
+  {
+   "id": "S8-3.2-0014",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "match",
+   "difficulty": 2,
+   "stem": "A network architect is redesigning a company network with five security zones. Match each system to the zone where it BEST belongs. Options may be used more than once.",
+   "data": {
+    "prompt": "Match each system with the most appropriate security zone.",
+    "left": [
+     {
+      "id": "l1",
+      "text": "Public web server for customers"
+     },
+     {
+      "id": "l2",
+      "text": "Database server with customer records"
+     },
+     {
+      "id": "l3",
+      "text": "Employee desktop computers"
+     },
+     {
+      "id": "l4",
+      "text": "Switch and firewall management interfaces"
+     },
+     {
+      "id": "l5",
+      "text": "Visitor smartphones and laptops"
+     },
+     {
+      "id": "l6",
+      "text": "Mail relay that receives email from the internet"
+     },
+     {
+      "id": "l7",
+      "text": "Payroll application server"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "text": "Screened subnet"
+     },
+     {
+      "id": "r2",
+      "text": "Internal user zone"
+     },
+     {
+      "id": "r3",
+      "text": "Restricted server zone"
+     },
+     {
+      "id": "r4",
+      "text": "Management network"
+     },
+     {
+      "id": "r5",
+      "text": "Guest network"
+     }
+    ]
+   },
+   "answer": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r3",
+     "l3": "r2",
+     "l4": "r4",
+     "l5": "r5",
+     "l6": "r1",
+     "l7": "r3"
+    }
+   },
+   "explanation": "Systems that accept connections from the internet (the web server and inbound mail relay) go in the screened subnet. Sensitive back-end systems (customer database, payroll) go in a restricted server zone reachable only from approved sources. Employee computers stay in the internal user zone, management interfaces on an isolated management network, and untrusted visitor devices on a guest network with internet access only."
+  },
+  {
+   "id": "S8-3.3-0001",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company stores customer data in two places: rows and columns in a relational database, and thousands of scanned contracts, emails and voice recordings on a file share. How is the data on the file share classified by type?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Structured data",
+     "why": "Structured data follows a fixed schema, such as database tables; the file share does not."
+    },
+    {
+     "id": "b",
+     "text": "Unstructured data",
+     "why": "Correct. Scanned documents, emails and recordings do not follow a predefined data model."
+    },
+    {
+     "id": "c",
+     "text": "Tokenized data",
+     "why": "Tokenization is a protection method, not a data type."
+    },
+    {
+     "id": "d",
+     "text": "Public data",
+     "why": "Public is a classification level about sensitivity, not a description of how data is organized."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Structured data fits a defined model such as tables with columns, which makes it easy to search and protect field by field. Unstructured data, such as documents, images and audio, is harder to discover and classify, so tools like DLP must inspect content to protect it."
+  },
+  {
+   "id": "S8-3.3-0002",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A bank already encrypts customer data on disk and on the network. It now wants to protect the data while an analytics application is processing it in memory on a shared cloud host. Which of the following BEST meets this goal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A hardware-based secure enclave",
+     "why": "Correct. A secure enclave isolates data in use, so even the host's administrators and other tenants cannot read the memory."
+    },
+    {
+     "id": "b",
+     "text": "Full-disk encryption on the cloud virtual machine",
+     "why": "Full-disk encryption protects data at rest; data loaded into memory for processing is decrypted."
+    },
+    {
+     "id": "c",
+     "text": "TLS 1.3 between the application and its users",
+     "why": "TLS protects data in transit across the network, not while it sits in memory."
+    },
+    {
+     "id": "d",
+     "text": "Salted hashing of the customer records",
+     "why": "Hashing is one-way; the analytics application could not work with values it cannot recover."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Data in use is the hardest state to protect, because data is normally decrypted for processing. Confidential computing uses hardware-based trusted execution environments (secure enclaves) to keep that data isolated from the host operating system, hypervisor and other tenants."
+  },
+  {
+   "id": "S8-3.3-0003",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A manufacturer labels the configuration files of its production-line controllers so that they receive the strongest backup and integrity protection. Their loss would stop production but they contain nothing secret. Which data classification BEST fits these files?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Public",
+     "why": "Public data can be released without harm; losing these files would halt production."
+    },
+    {
+     "id": "b",
+     "text": "Top secret",
+     "why": "Top secret is a government level for information whose disclosure would cause exceptionally grave damage to national security."
+    },
+    {
+     "id": "c",
+     "text": "Confidential",
+     "why": "Confidential focuses on harm caused by disclosure, but these files contain nothing secret."
+    },
+    {
+     "id": "d",
+     "text": "Critical",
+     "why": "Correct. Critical data is essential to operations; the main concern is availability and integrity rather than secrecy."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Classification levels express different concerns. Confidential, secret and top secret focus on disclosure, while critical marks data whose loss or corruption would stop essential business functions. Critical data drives strong backup, integrity and recovery controls."
+  },
+  {
+   "id": "S8-3.3-0004",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "Call center agents must confirm a customer's identity by reading the last four digits of the card on file. The application should display the rest of the card number as asterisks. Which data protection method is this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hashing",
+     "why": "A hash replaces the whole value with a fixed-length digest; agents could not read the last four digits."
+    },
+    {
+     "id": "b",
+     "text": "Encryption",
+     "why": "Encryption makes the entire value unreadable without the key; it does not show part of it."
+    },
+    {
+     "id": "c",
+     "text": "Masking",
+     "why": "Correct. Masking hides part of the value on display while leaving enough visible for the task."
+    },
+    {
+     "id": "d",
+     "text": "Geofencing",
+     "why": "Geofencing restricts access based on location and does not change how a value is displayed."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Data masking replaces some characters with placeholders, such as asterisks, so that users see only what they need. It is widely used for card numbers and identification numbers on screens and printed receipts."
+  },
+  {
+   "id": "S8-3.3-0005",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An online store wants to remove real card numbers from its order database. Each card number should be replaced by a random value with no mathematical link to it, while a secured vault at the payment provider keeps the mapping. Which method does this describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Salted hashing",
+     "why": "A hash is derived mathematically from the input, and it cannot be mapped back to the card for later charges."
+    },
+    {
+     "id": "b",
+     "text": "Tokenization",
+     "why": "Correct. A token is a random substitute; only the vault can map it back to the real card number."
+    },
+    {
+     "id": "c",
+     "text": "Symmetric encryption",
+     "why": "Ciphertext is mathematically related to the card number and can be decrypted by anyone who obtains the key."
+    },
+    {
+     "id": "d",
+     "text": "Data masking",
+     "why": "Masking hides digits on display, but the real card number would still be stored in the database."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Tokenization replaces sensitive data with a random token and keeps the real value in a protected vault. Because the token has no mathematical relationship to the original, stealing the store's database does not reveal card numbers, which also reduces compliance scope."
+  },
+  {
+   "id": "S8-3.3-0006",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A developer is designing how a web application stores user passwords. The application only needs to verify a password at login and never needs to display it. Which of the following is the BEST method?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Store each password with a salt and a slow hashing algorithm",
+     "why": "Correct. The login password is hashed with the same salt and compared, and the stored values cannot be reversed."
+    },
+    {
+     "id": "b",
+     "text": "Encrypt each password with a key stored on the web server",
+     "why": "Anyone who steals the key with the database can decrypt every password."
+    },
+    {
+     "id": "c",
+     "text": "Tokenize each password through a token vault",
+     "why": "Tokenization keeps the original values recoverable in the vault, which is not needed for password checks."
+    },
+    {
+     "id": "d",
+     "text": "Mask all but the last two characters of each password",
+     "why": "Masking only changes display; the real password would still be stored."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Passwords should be hashed, not encrypted, because the system only needs to compare values. A unique salt defeats precomputed rainbow tables, and a deliberately slow algorithm makes brute-force guessing expensive."
+  },
+  {
+   "id": "S8-3.3-0007",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A hospital will share patient visit data with university researchers. Names, record numbers and exact birth dates must be removed so that individual patients cannot be identified, but the medical details must stay. Which method BEST fits this need?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Encryption",
+     "why": "Encrypted data cannot be analyzed without the key, and giving researchers the key would reveal the identifiers."
+    },
+    {
+     "id": "b",
+     "text": "Data transpose",
+     "why": "Data transpose is not a method for taking identifiers out of a dataset; names, record numbers and birth dates would still have to be removed, which is what deidentification does."
+    },
+    {
+     "id": "c",
+     "text": "Hashing the full records",
+     "why": "Hashing whole records would destroy the medical details the researchers need."
+    },
+    {
+     "id": "d",
+     "text": "Deidentification",
+     "why": "Correct. Deidentification removes or generalizes the direct and indirect identifiers while keeping the useful data."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Deidentification removes information that links records to a person, such as names and record numbers, and generalizes indirect identifiers such as birth dates. It allows analysis while protecting privacy, though combining datasets can still create a re-identification risk."
+  },
+  {
+   "id": "S8-3.3-0008",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An API returns full customer profiles, including tax identification numbers, to a mobile application that displays only names and order history. Which of the following BEST reduces data exposure without breaking the application?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Encrypt the API responses with TLS",
+     "why": "TLS protects data in transit, but the application would still receive identification numbers it does not need."
+    },
+    {
+     "id": "b",
+     "text": "Obfuscate the mobile application's code",
+     "why": "Obfuscation makes code harder to read; the API would still send the sensitive fields."
+    },
+    {
+     "id": "c",
+     "text": "Filter the responses to the required fields",
+     "why": "Correct. Filtering removes unneeded sensitive fields before data leaves the server."
+    },
+    {
+     "id": "d",
+     "text": "Hash the customer names in the responses",
+     "why": "The application must display names, so hashing them would break it, and the identification numbers would still be sent."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Filtering limits the data that is returned or shared to what the recipient actually needs. Data that is never sent cannot be intercepted or leaked by the client, which also supports data minimization requirements."
+  },
+  {
+   "id": "S8-3.3-0009",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A retail company decides which employee data is collected and why. It hires a payroll firm to process salaries, and the payroll firm stores the data with a cloud hosting provider. Which role does the cloud hosting provider have?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Data controller",
+     "why": "The retail company is the controller because it decides the purposes and means of processing."
+    },
+    {
+     "id": "b",
+     "text": "Data subprocessor",
+     "why": "Correct. The hosting provider processes the data on behalf of the payroll firm, which is itself a processor for the controller."
+    },
+    {
+     "id": "c",
+     "text": "Data owner",
+     "why": "The data owner is a senior person inside the retail company who is accountable for the data."
+    },
+    {
+     "id": "d",
+     "text": "Data steward",
+     "why": "A data steward manages data quality and metadata inside the organization; this is not an outside provider's role."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "The controller decides why and how personal data is processed. A processor acts on the controller's behalf, and a subprocessor is engaged by the processor. Contracts must pass the controller's protection requirements down this chain."
+  },
+  {
+   "id": "S8-3.3-0010",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company allows employees to read sensitive engineering documents on mobile devices. Because of export rules, the documents must be blocked when a device is outside the country. Which of the following controls BEST meets this requirement?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Geofencing",
+     "why": "Correct. Geofencing uses the device's location to allow or block access when it is outside a defined area."
+    },
+    {
+     "id": "b",
+     "text": "Marking and labeling",
+     "why": "Labels tell people and tools how data is classified, but a label alone does not use the device's location."
+    },
+    {
+     "id": "c",
+     "text": "Tokenization",
+     "why": "Tokenization replaces values with tokens; it does not restrict access by location."
+    },
+    {
+     "id": "d",
+     "text": "Data masking",
+     "why": "Masking hides part of the displayed data wherever the device is."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Geofencing defines a virtual boundary and applies policy depending on whether a device is inside it. Mobile device management and data protection tools use it to block access to sensitive data, or to wipe it, when a device leaves an approved region."
+  },
+  {
+   "id": "S8-3.3-0011",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "Company policy says that project emails are deleted after three years. A lawsuit is filed that involves a project from four years ago, and the emails still exist only because the automatic purge failed. What should the company do with these emails?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Delete them now to comply with the retention policy",
+     "why": "Destroying data relevant to a lawsuit after it is filed can be treated as destruction of evidence."
+    },
+    {
+     "id": "b",
+     "text": "Anonymize them before keeping them in the archive",
+     "why": "Altering the content could also be treated as tampering with evidence."
+    },
+    {
+     "id": "c",
+     "text": "Move them to public storage for the court to review",
+     "why": "Making the emails public would expose sensitive information; evidence is shared through formal legal channels."
+    },
+    {
+     "id": "d",
+     "text": "Place them under a legal hold and preserve them",
+     "why": "Correct. A legal hold suspends normal disposal for data related to the case, overriding the retention schedule."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Retention schedules decide when data reaches disposal in its life cycle, but a legal hold overrides them. Once litigation is expected, relevant data must be preserved in its current form, even if policy would normally delete it."
+  },
+  {
+   "id": "S8-3.3-0012",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A company names a vice president as the data owner for its customer database, while the IT team runs the database servers. Which of the following are responsibilities of the data owner? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Approving who may be granted access to the data",
+     "why": "Correct. The owner approves access rights; others carry out the technical changes."
+    },
+    {
+     "id": "b",
+     "text": "Configuring encryption settings on the storage arrays",
+     "why": "The custodian implements encryption according to the owner's requirements."
+    },
+    {
+     "id": "c",
+     "text": "Running the nightly backups of the database",
+     "why": "Running backups is a day-to-day task of the data custodian, such as the IT team."
+    },
+    {
+     "id": "d",
+     "text": "Applying operating system patches to the servers",
+     "why": "Patching is a technical task performed by custodians or system administrators."
+    },
+    {
+     "id": "e",
+     "text": "Deciding the classification level of the customer data",
+     "why": "Correct. The owner is accountable for the data and decides how sensitive it is."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "e"
+    ]
+   },
+   "explanation": "The data owner is a senior business role accountable for the data, including its classification and who may access it. The data custodian implements and operates the controls, such as backups, encryption and patching, that the owner requires."
+  },
+  {
+   "id": "S8-3.3-0013",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "multiple",
+   "difficulty": 1,
+   "stem": "A startup builds a mobile application where parents record their children's vaccinations and doctor visits. Which data compliance categories MOST directly apply to this data? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Health data",
+     "why": "Correct. Vaccination and doctor visit records are health information, which carries specific legal protections."
+    },
+    {
+     "id": "b",
+     "text": "Child/minor data",
+     "why": "Correct. The records are about children, which often requires parental consent and stricter rules."
+    },
+    {
+     "id": "c",
+     "text": "Intellectual property",
+     "why": "Intellectual property covers creations such as designs and code, not records about patients."
+    },
+    {
+     "id": "d",
+     "text": "Legal data",
+     "why": "Legal data refers to documents such as contracts and case files, which are not described here."
+    },
+    {
+     "id": "e",
+     "text": "Financial data",
+     "why": "Nothing in the scenario involves payment cards, accounts or other financial records."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Several compliance categories can apply to the same dataset. Medical records about children combine health data rules with child and minor protections, so the startup must plan for consent, minimization and strong safeguards."
+  },
+  {
+   "id": "S8-3.3-0014",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A company wants to stop employees from emailing documents classified as Confidential to addresses outside the company. Which of the following should the company implement? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hash every document before it is saved",
+     "why": "A hash checks integrity but does not prevent anyone from sending the document."
+    },
+    {
+     "id": "b",
+     "text": "Configure DLP rules that block labeled files leaving by email",
+     "why": "Correct. DLP can read the label and block or quarantine outbound messages that carry Confidential files."
+    },
+    {
+     "id": "c",
+     "text": "Apply classification labels to documents as metadata",
+     "why": "Correct. Labels record the classification in a way that people and automated tools can read."
+    },
+    {
+     "id": "d",
+     "text": "Tokenize the file names of confidential documents",
+     "why": "Changing file names does not stop the content from being sent."
+    },
+    {
+     "id": "e",
+     "text": "Turn on geofencing for the email servers",
+     "why": "Geofencing controls access by device location, not what is attached to outgoing email."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "b",
+     "c"
+    ]
+   },
+   "explanation": "Marking and labeling make the classification of data visible and machine-readable. Data loss prevention tools then enforce handling rules, such as blocking external email, based on those labels."
+  },
+  {
+   "id": "S8-3.3-0015",
+   "domain": 3,
+   "objective": "3.3",
+   "type": "match",
+   "difficulty": 2,
+   "stem": "A data protection team receives six requests from different departments. Match each request to the data protection method that BEST meets it. Each method is used once at most, and some methods are unused.",
+   "data": {
+    "prompt": "Match each request with the best data protection method.",
+    "left": [
+     {
+      "id": "l1",
+      "text": "Replace stored card numbers with random substitutes; the real numbers stay in a vault"
+     },
+     {
+      "id": "l2",
+      "text": "Show only the last four digits of an ID number on screen"
+     },
+     {
+      "id": "l3",
+      "text": "Verify login passwords without storing them"
+     },
+     {
+      "id": "l4",
+      "text": "Protect laptop files if the laptop is stolen"
+     },
+     {
+      "id": "l5",
+      "text": "Give researchers patient data that cannot identify anyone"
+     },
+     {
+      "id": "l6",
+      "text": "Make shipped script code hard for others to understand"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "text": "Tokenization"
+     },
+     {
+      "id": "r2",
+      "text": "Masking"
+     },
+     {
+      "id": "r3",
+      "text": "Salted hashing"
+     },
+     {
+      "id": "r4",
+      "text": "Full-disk encryption"
+     },
+     {
+      "id": "r5",
+      "text": "Deidentification"
+     },
+     {
+      "id": "r6",
+      "text": "Obfuscation"
+     },
+     {
+      "id": "r7",
+      "text": "Geofencing"
+     },
+     {
+      "id": "r8",
+      "text": "Data transpose"
+     }
+    ]
+   },
+   "answer": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4",
+     "l5": "r5",
+     "l6": "r6"
+    }
+   },
+   "explanation": "Tokenization swaps values for random tokens kept in a vault, masking hides part of a value on display, and salted hashing allows one-way password checks. Full-disk encryption protects data at rest on a lost device, deidentification removes identifiers for research, and obfuscation makes code harder to read. Geofencing and data transpose do not fit any of these requests."
+  },
+  {
+   "id": "S8-3.4-0001",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "An online payment company must resume operations within minutes if its primary data center fails. Cost is a secondary concern. Which type of recovery site should it use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cold site",
+     "why": "A cold site has space and power but no ready equipment or data; recovery takes days or weeks."
+    },
+    {
+     "id": "b",
+     "text": "Warm site",
+     "why": "A warm site has equipment but needs data restoration and setup, which usually takes hours or days."
+    },
+    {
+     "id": "c",
+     "text": "Hot site",
+     "why": "Correct. A hot site is fully equipped with current data and can take over almost immediately."
+    },
+    {
+     "id": "d",
+     "text": "Mobile site",
+     "why": "A mobile site must be transported and set up, so it cannot reliably meet a recovery time of minutes."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Recovery sites trade cost for speed. A hot site mirrors production with live or near-live data, so it supports very short recovery time objectives, but it is the most expensive option. Warm and cold sites are cheaper and slower."
+  },
+  {
+   "id": "S8-3.4-0002",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A regional distributor can tolerate up to two days of downtime for its warehouse systems and has a limited budget. It wants a site with hardware and network connections already in place, but it accepts restoring data from backups. Which recovery site BEST fits?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hot site",
+     "why": "A hot site would meet the need but costs far more than this budget allows for a two-day tolerance."
+    },
+    {
+     "id": "b",
+     "text": "Warm site",
+     "why": "Correct. A warm site has equipment and connectivity ready, and data is restored from backups, which fits a recovery time of about one to two days."
+    },
+    {
+     "id": "c",
+     "text": "Cold site",
+     "why": "A cold site has no hardware in place, which the distributor specifically wants."
+    },
+    {
+     "id": "d",
+     "text": "Reciprocal agreement",
+     "why": "An agreement to share another company's facility does not guarantee ready hardware for the distributor's systems."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A warm site sits between hot and cold: hardware and network links are present, but systems must be configured and data restored before use. It suits organizations with recovery time objectives measured in hours to a few days at moderate cost."
+  },
+  {
+   "id": "S8-3.4-0003",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company in a coastal city is choosing a location for its disaster recovery site. Which of the following is the MOST important environmental consideration?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The site is far enough away to avoid the same storms and floods",
+     "why": "Correct. Geographic separation keeps one regional event from disabling both the primary and recovery sites."
+    },
+    {
+     "id": "b",
+     "text": "The site is close enough that staff can walk between the two buildings",
+     "why": "Being very close means one regional disaster could affect both sites at once."
+    },
+    {
+     "id": "c",
+     "text": "The site uses the same utility grid as the primary data center",
+     "why": "A shared grid means a single power failure would take down both sites."
+    },
+    {
+     "id": "d",
+     "text": "The site is in the same building but on a different floor",
+     "why": "Both floors would share the same building risks, such as fire, flood and power."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Environmental site considerations include natural disasters, utilities and climate. A recovery site should not share the same regional hazards, power grid or flood zone as the primary site, or one event can disable both."
+  },
+  {
+   "id": "S8-3.4-0004",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A company runs all production servers on one hypervisor product. A critical vulnerability is announced that allows a guest to escape to the host, and no patch is available yet. Which resilience strategy would have MOST reduced the impact of this event?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Adding more hosts running the same hypervisor",
+     "why": "More hosts with the same product would all share the same vulnerability."
+    },
+    {
+     "id": "b",
+     "text": "Increasing the backup frequency of the virtual machines",
+     "why": "Backups help recovery but do not prevent the same flaw from affecting every host."
+    },
+    {
+     "id": "c",
+     "text": "Clustering the virtual machines on the existing hosts",
+     "why": "Clustering on the same product keeps one point of failure at the platform level."
+    },
+    {
+     "id": "d",
+     "text": "Platform diversity using a second virtualization product",
+     "why": "Correct. Critical services spread across different hypervisors would not all be exposed to one product's flaw."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Platform diversity means using more than one vendor, hardware type or virtualization platform for critical services. A single vulnerability or vendor failure then affects only part of the environment, at the cost of more complex management."
+  },
+  {
+   "id": "S8-3.4-0005",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A database must stay available if one server fails. The design uses two servers that share storage: one server handles all requests, and the other takes over automatically when the first stops responding. Which redundancy solution is this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Round-robin load balancing",
+     "why": "Load balancing spreads requests across several active servers; here only one server serves traffic at a time."
+    },
+    {
+     "id": "b",
+     "text": "Horizontal autoscaling",
+     "why": "Autoscaling adds or removes instances based on demand, not on the failure of a specific server."
+    },
+    {
+     "id": "c",
+     "text": "Active-passive clustering",
+     "why": "Correct. In an active-passive cluster, a standby node monitors the active node and takes over its workload on failure."
+    },
+    {
+     "id": "d",
+     "text": "RAID 5 disk array",
+     "why": "RAID protects against disk failures inside storage, not against the failure of a whole server."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Clustering groups servers so that they act as one service. In active-passive mode, a standby node takes over when the active node fails. Load balancing distributes traffic among active servers, and RAID protects storage, not servers."
+  },
+  {
+   "id": "S8-3.4-0006",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "An online ticket seller receives ten times its normal traffic when popular concerts go on sale, then returns to normal within hours. It wants to add and remove web servers automatically based on demand. Which solution BEST fits?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cold site",
+     "why": "A cold site is a recovery facility, not a way to handle normal traffic peaks."
+    },
+    {
+     "id": "b",
+     "text": "Autoscaling",
+     "why": "Correct. Autoscaling adds instances when load rises and removes them when it falls, matching capacity to demand."
+    },
+    {
+     "id": "c",
+     "text": "Power generator",
+     "why": "A generator protects against power loss, not against traffic surges."
+    },
+    {
+     "id": "d",
+     "text": "Restoration testing",
+     "why": "Restoration testing checks that backups work; it does not add capacity."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Autoscaling, common in cloud environments, monitors metrics such as CPU or request rate and adjusts the number of instances automatically. It keeps services available during spikes without paying for idle capacity the rest of the time."
+  },
+  {
+   "id": "S8-3.4-0007",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A data center must keep running through short power interruptions and through utility outages that can last several days. Which of the following should it deploy? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Surge protector on each rack",
+     "why": "A surge protector limits voltage spikes but supplies no power during an outage."
+    },
+    {
+     "id": "b",
+     "text": "Uninterruptible power supply",
+     "why": "Correct. A UPS supplies power instantly from batteries, covering brief interruptions and the seconds a generator needs to start."
+    },
+    {
+     "id": "c",
+     "text": "Power distribution unit with metering",
+     "why": "A metered PDU distributes and measures power but does not generate or store it."
+    },
+    {
+     "id": "d",
+     "text": "Power generator with a fuel contract",
+     "why": "Correct. A generator supplies power for long outages, as long as fuel is available."
+    },
+    {
+     "id": "e",
+     "text": "Redundant power supply in each server",
+     "why": "A redundant power supply protects against a failed power supply unit, not against loss of utility power."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "b",
+     "d"
+    ]
+   },
+   "explanation": "A UPS bridges the gap instantly but only for minutes; a generator runs for hours or days but takes time to start. Together they cover both short and long outages. Redundant power supplies and surge protectors address different power failures."
+  },
+  {
+   "id": "S8-3.4-0008",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "After a ransomware attack, a company found that the attackers had also encrypted its online backup copies by using a stolen administrator account. Which backup feature would BEST prevent this in the future?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Immutable backup storage",
+     "why": "Correct. Immutable backups cannot be changed or deleted during their lock period, even by an administrator."
+    },
+    {
+     "id": "b",
+     "text": "Shorter backup retention",
+     "why": "Keeping backups for less time reduces the number of recovery points; it gives no protection against encryption."
+    },
+    {
+     "id": "c",
+     "text": "Differential backup type",
+     "why": "The backup type changes what is copied; differential backups can still be encrypted if they are writable."
+    },
+    {
+     "id": "d",
+     "text": "Higher backup compression",
+     "why": "Compression saves space but does not stop an attacker from overwriting the files."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Ransomware groups often target backups first. Immutable storage uses write-once retention locks so that backups cannot be altered or deleted before their expiry, even by privileged accounts. Offline or air-gapped copies give similar protection."
+  },
+  {
+   "id": "S8-3.4-0009",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A company is reviewing its backup program after an audit. Which of the following practices improve the company's ability to recover? (Choose three.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Skip backup monitoring when no errors were reported last month",
+     "why": "Backup jobs can fail at any time; monitoring must continue."
+    },
+    {
+     "id": "b",
+     "text": "Set retention periods that keep enough older recovery points",
+     "why": "Correct. Retention lets the company go back to a point before slow corruption or a long-hidden infection."
+    },
+    {
+     "id": "c",
+     "text": "Store the only backup copy on the same server it protects",
+     "why": "If that server fails or is encrypted, the only backup is lost with it."
+    },
+    {
+     "id": "d",
+     "text": "Define a backup scope that includes every critical system and its data",
+     "why": "Correct. Systems left out of the scope cannot be restored, however good the backups of other systems are."
+    },
+    {
+     "id": "e",
+     "text": "Perform regular restoration tests from the backup media",
+     "why": "Correct. Only a test restore proves that backups are complete and usable."
+    }
+   ],
+   "selectCount": 3,
+   "answer": {
+    "correct": [
+     "b",
+     "d",
+     "e"
+    ]
+   },
+   "explanation": "Effective backups need the right scope, appropriate retention and proof that restoration works. Backups that were never tested, or that sit on the system they protect, frequently fail when they are needed most."
+  },
+  {
+   "id": "S8-3.4-0010",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A bank wants to prove that the loan processing systems at its recovery site produce correct results. For one week, the recovery site processes a copy of the same real transactions as production, and the outputs are compared, while production stays in charge of every transaction. Which type of testing is this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tabletop exercise",
+     "why": "A tabletop exercise is a discussion of a scenario; no systems process transactions."
+    },
+    {
+     "id": "b",
+     "text": "Failover test",
+     "why": "A failover test actually moves operations to the backup system to verify that it takes over; here production never stops handling the transactions."
+    },
+    {
+     "id": "c",
+     "text": "Simulation",
+     "why": "A simulation walks through a scenario in a controlled setting, often with test data, rather than feeding the same live transactions to both sites."
+    },
+    {
+     "id": "d",
+     "text": "Parallel processing",
+     "why": "Correct. Running the backup systems side by side with production on the same live inputs and comparing results is parallel processing."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Parallel processing runs the backup or recovery systems alongside the primary systems with the same workload. It confirms that the recovery environment produces correct results without risking operations, because production remains authoritative during the test. A failover test, by contrast, actually switches operations to the backup."
+  },
+  {
+   "id": "S8-3.4-0011",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An order database is backed up every 6 hours. After a review, management sets a recovery point objective (RPO) of 1 hour for this database. What does this mean for the current backup schedule?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The schedule meets the RPO because a full day is never lost",
+     "why": "Up to 6 hours of orders could be lost, which is more than the 1 hour allowed."
+    },
+    {
+     "id": "b",
+     "text": "The RPO means the database must be online again within 1 hour",
+     "why": "That describes the recovery time objective (RTO), not the RPO."
+    },
+    {
+     "id": "c",
+     "text": "It must change because up to 6 hours of data could be lost",
+     "why": "Correct. The RPO limits data loss to 1 hour, so backups or replication must run at least every hour."
+    },
+    {
+     "id": "d",
+     "text": "The RPO measures the average time between database failures",
+     "why": "That describes mean time between failures (MTBF), not the RPO."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "The RPO is the maximum acceptable amount of data loss, measured in time. A 6-hour backup interval can lose up to 6 hours of data, so it does not meet a 1-hour RPO. The RTO, by contrast, is how quickly service must be restored."
+  },
+  {
+   "id": "S8-3.4-0012",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "A storage vendor states that its controllers have a mean time between failures (MTBF) of 200,000 hours and a mean time to repair (MTTR) of 4 hours. Which of the following statements are correct? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A higher MTTR means the controller is more reliable",
+     "why": "A higher MTTR means repairs take longer, which reduces availability."
+    },
+    {
+     "id": "b",
+     "text": "MTTR estimates the average time needed to restore a failed component",
+     "why": "Correct. MTTR measures how quickly a failure is repaired and the component returned to service."
+    },
+    {
+     "id": "c",
+     "text": "MTBF estimates how long a repairable component runs between failures",
+     "why": "Correct. MTBF is the average operating time between failures and indicates reliability."
+    },
+    {
+     "id": "d",
+     "text": "MTTR is the maximum data loss allowed after an outage",
+     "why": "Maximum acceptable data loss is the RPO, not MTTR."
+    },
+    {
+     "id": "e",
+     "text": "MTBF guarantees that no controller fails before 200,000 hours",
+     "why": "MTBF is a statistical average; individual units can fail much earlier."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "b",
+     "c"
+    ]
+   },
+   "explanation": "MTBF describes reliability (longer is better), and MTTR describes maintainability (shorter is better). Together they influence availability. Neither is a guarantee for a single unit, and neither measures data loss."
+  },
+  {
+   "id": "S8-3.4-0013",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A flood closes a company's office and data center. Employees switch to paper order forms and phone calls to keep serving customers while IT rebuilds systems at another site. Which plan MOST directly covers the paper forms and phone process?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Disaster recovery plan",
+     "why": "Disaster recovery focuses on restoring IT systems and data, which is what the IT rebuild covers."
+    },
+    {
+     "id": "b",
+     "text": "Business continuity plan",
+     "why": "Correct. Business continuity keeps essential business functions running during a disruption, including manual workarounds."
+    },
+    {
+     "id": "c",
+     "text": "Capacity plan",
+     "why": "Capacity planning makes sure resources match expected demand; it does not define emergency workarounds."
+    },
+    {
+     "id": "d",
+     "text": "Change management plan",
+     "why": "Change management controls planned changes to systems, not operations during a disaster."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Business continuity is the broader effort to keep critical functions going during and after a disruption, by any means, including manual processes. Disaster recovery is the IT-focused part that restores systems, data and infrastructure."
+  },
+  {
+   "id": "S8-3.4-0014",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company plans to double its number of online customers next year. Before the growth, the security team reviews whether it will have enough analysts, firewall throughput and log storage. Which activity is the team performing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Capacity planning",
+     "why": "Correct. Capacity planning compares expected demand with the people, technology and infrastructure needed to meet it."
+    },
+    {
+     "id": "b",
+     "text": "Restoration testing",
+     "why": "Restoration testing checks that backups can be restored; it does not forecast future needs."
+    },
+    {
+     "id": "c",
+     "text": "Failover testing",
+     "why": "Failover testing checks that a standby system takes over correctly; it does not estimate growth."
+    },
+    {
+     "id": "d",
+     "text": "Platform diversity",
+     "why": "Platform diversity spreads systems across vendors or technologies and does not size them for growth."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "Capacity planning looks ahead at people, technology and infrastructure so that growth does not overload systems or teams. Without it, a security tool or log store may fail under load, which harms both availability and visibility."
+  },
+  {
+   "id": "S8-3.1-0500",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the cloud model where the provider runs the full application and the customer only manages users and data.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SaaS",
+     "why": "Correct. SaaS stands for Software as a Service."
+    },
+    {
+     "id": "b",
+     "text": "NIC",
+     "why": "NIC (Network Interface Card) is the hardware adapter that connects a computer to the wired or wireless medium and carries its MAC address."
+    },
+    {
+     "id": "c",
+     "text": "OT",
+     "why": "OT (Operational Technology) monitors and controls physical processes such as industrial plants and utilities through PLCs and SCADA."
+    },
+    {
+     "id": "d",
+     "text": "LAN",
+     "why": "LAN (Local Area Network) connects devices within a single building or campus, usually over Ethernet and Wi-Fi, and can be segmented with VLANs."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "SaaS stands for Software as a Service. It is the cloud model where the provider runs the full application and the customer only manages users and data."
+  },
+  {
+   "id": "S8-3.1-0501",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It monitors and controls physical processes such as industrial plants and utilities through PLCs and SCADA.",
+   "options": [
+    {
+     "id": "a",
+     "text": "LAN",
+     "why": "LAN (Local Area Network) connects devices within a single building or campus, usually over Ethernet and Wi-Fi, and can be segmented with VLANs."
+    },
+    {
+     "id": "b",
+     "text": "SaaS",
+     "why": "SaaS (Software as a Service) is the cloud model where the provider runs the full application and the customer only manages users and data."
+    },
+    {
+     "id": "c",
+     "text": "NIC",
+     "why": "NIC (Network Interface Card) is the hardware adapter that connects a computer to the wired or wireless medium and carries its MAC address."
+    },
+    {
+     "id": "d",
+     "text": "OT",
+     "why": "Correct. OT stands for Operational Technology."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "OT stands for Operational Technology. It monitors and controls physical processes such as industrial plants and utilities through PLCs and SCADA."
+  },
+  {
+   "id": "S8-3.1-0502",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It connects devices within a single building or campus, usually over Ethernet and Wi-Fi, and can be segmented with VLANs.",
+   "options": [
+    {
+     "id": "a",
+     "text": "NIC",
+     "why": "NIC (Network Interface Card) is the hardware adapter that connects a computer to the wired or wireless medium and carries its MAC address."
+    },
+    {
+     "id": "b",
+     "text": "SaaS",
+     "why": "SaaS (Software as a Service) is the cloud model where the provider runs the full application and the customer only manages users and data."
+    },
+    {
+     "id": "c",
+     "text": "OT",
+     "why": "OT (Operational Technology) monitors and controls physical processes such as industrial plants and utilities through PLCs and SCADA."
+    },
+    {
+     "id": "d",
+     "text": "LAN",
+     "why": "Correct. LAN stands for Local Area Network."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "LAN stands for Local Area Network. It connects devices within a single building or campus, usually over Ethernet and Wi-Fi, and can be segmented with VLANs."
+  },
+  {
+   "id": "S8-3.1-0503",
+   "domain": 3,
+   "objective": "3.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the hardware adapter that connects a computer to the wired or wireless medium and carries its MAC address.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SaaS",
+     "why": "SaaS (Software as a Service) is the cloud model where the provider runs the full application and the customer only manages users and data."
+    },
+    {
+     "id": "b",
+     "text": "OT",
+     "why": "OT (Operational Technology) monitors and controls physical processes such as industrial plants and utilities through PLCs and SCADA."
+    },
+    {
+     "id": "c",
+     "text": "LAN",
+     "why": "LAN (Local Area Network) connects devices within a single building or campus, usually over Ethernet and Wi-Fi, and can be segmented with VLANs."
+    },
+    {
+     "id": "d",
+     "text": "NIC",
+     "why": "Correct. NIC stands for Network Interface Card."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "NIC stands for Network Interface Card. It is the hardware adapter that connects a computer to the wired or wireless medium and carries its MAC address."
+  },
+  {
+   "id": "S8-3.2-0500",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It creates an encrypted tunnel over an untrusted public link so remote users can reach internal resources.",
+   "options": [
+    {
+     "id": "a",
+     "text": "VPN",
+     "why": "Correct. VPN stands for Virtual Private Network."
+    },
+    {
+     "id": "b",
+     "text": "GBIC",
+     "why": "GBIC (Gigabit Interface Converter) is the older, bulkier hot-swappable transceiver for 1 Gbps switch ports, largely replaced by smaller modules."
+    },
+    {
+     "id": "c",
+     "text": "gMSA",
+     "why": "gMSA (Group Managed Service Account) is an Active Directory identity used by background programs on several servers, with a long password rotated automatically."
+    },
+    {
+     "id": "d",
+     "text": "SSE",
+     "why": "SSE (Security Service Edge) is a cloud-delivered bundle of secure web gateway, CASB, and zero trust access, without the networking part of SASE."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "VPN stands for Virtual Private Network. It creates an encrypted tunnel over an untrusted public link so remote users can reach internal resources."
+  },
+  {
+   "id": "S8-3.2-0501",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is a cloud-delivered bundle of secure web gateway, CASB, and zero trust access, without the networking part of SASE.",
+   "options": [
+    {
+     "id": "a",
+     "text": "GBIC",
+     "why": "GBIC (Gigabit Interface Converter) is the older, bulkier hot-swappable transceiver for 1 Gbps switch ports, largely replaced by smaller modules."
+    },
+    {
+     "id": "b",
+     "text": "SSE",
+     "why": "Correct. SSE stands for Security Service Edge."
+    },
+    {
+     "id": "c",
+     "text": "VPN",
+     "why": "VPN (Virtual Private Network) creates an encrypted tunnel over an untrusted public link so remote users can reach internal resources."
+    },
+    {
+     "id": "d",
+     "text": "SFP",
+     "why": "SFP (Small Form-factor Pluggable) is the compact hot-swappable transceiver module inserted into a switch port to add fiber or copper links."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "SSE stands for Security Service Edge. It is a cloud-delivered bundle of secure web gateway, CASB, and zero trust access, without the networking part of SASE."
+  },
+  {
+   "id": "S8-3.2-0502",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is an Active Directory identity used by background programs on several servers, with a long password rotated automatically.",
+   "options": [
+    {
+     "id": "a",
+     "text": "gMSA",
+     "why": "Correct. gMSA stands for Group Managed Service Account."
+    },
+    {
+     "id": "b",
+     "text": "GBIC",
+     "why": "GBIC (Gigabit Interface Converter) is the older, bulkier hot-swappable transceiver for 1 Gbps switch ports, largely replaced by smaller modules."
+    },
+    {
+     "id": "c",
+     "text": "VPN",
+     "why": "VPN (Virtual Private Network) creates an encrypted tunnel over an untrusted public link so remote users can reach internal resources."
+    },
+    {
+     "id": "d",
+     "text": "SFP",
+     "why": "SFP (Small Form-factor Pluggable) is the compact hot-swappable transceiver module inserted into a switch port to add fiber or copper links."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "gMSA stands for Group Managed Service Account. It is an Active Directory identity used by background programs on several servers, with a long password rotated automatically."
+  },
+  {
+   "id": "S8-3.2-0503",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the compact hot-swappable transceiver module inserted into a switch port to add fiber or copper links.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SSE",
+     "why": "SSE (Security Service Edge) is a cloud-delivered bundle of secure web gateway, CASB, and zero trust access, without the networking part of SASE."
+    },
+    {
+     "id": "b",
+     "text": "gMSA",
+     "why": "gMSA (Group Managed Service Account) is an Active Directory identity used by background programs on several servers, with a long password rotated automatically."
+    },
+    {
+     "id": "c",
+     "text": "GBIC",
+     "why": "GBIC (Gigabit Interface Converter) is the older, bulkier hot-swappable transceiver for 1 Gbps switch ports, largely replaced by smaller modules."
+    },
+    {
+     "id": "d",
+     "text": "SFP",
+     "why": "Correct. SFP stands for Small Form-factor Pluggable."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "SFP stands for Small Form-factor Pluggable. It is the compact hot-swappable transceiver module inserted into a switch port to add fiber or copper links."
+  },
+  {
+   "id": "S8-3.2-0504",
+   "domain": 3,
+   "objective": "3.2",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the older, bulkier hot-swappable transceiver for 1 Gbps switch ports, largely replaced by smaller modules.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SFP",
+     "why": "SFP (Small Form-factor Pluggable) is the compact hot-swappable transceiver module inserted into a switch port to add fiber or copper links."
+    },
+    {
+     "id": "b",
+     "text": "GBIC",
+     "why": "Correct. GBIC stands for Gigabit Interface Converter."
+    },
+    {
+     "id": "c",
+     "text": "VPN",
+     "why": "VPN (Virtual Private Network) creates an encrypted tunnel over an untrusted public link so remote users can reach internal resources."
+    },
+    {
+     "id": "d",
+     "text": "gMSA",
+     "why": "gMSA (Group Managed Service Account) is an Active Directory identity used by background programs on several servers, with a long password rotated automatically."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "GBIC stands for Gigabit Interface Converter. It is the older, bulkier hot-swappable transceiver for 1 Gbps switch ports, largely replaced by smaller modules."
+  },
+  {
+   "id": "S8-3.4-0500",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is a battery unit that keeps equipment running for minutes during an outage so it can shut down cleanly or wait for a generator.",
+   "options": [
+    {
+     "id": "a",
+     "text": "RPS",
+     "why": "RPS (Redundant Power Supply) gives a server or switch a second built-in electrical module that takes the whole load if the first one fails."
+    },
+    {
+     "id": "b",
+     "text": "MTBF",
+     "why": "MTBF (Mean Time Between Failures) is the average operating duration a repairable component runs before it breaks, used to predict reliability."
+    },
+    {
+     "id": "c",
+     "text": "RPO",
+     "why": "RPO (Recovery Point Objective) is the maximum amount of data loss, measured back to the last good backup, that the business accepts."
+    },
+    {
+     "id": "d",
+     "text": "UPS",
+     "why": "Correct. UPS stands for Uninterruptible Power Supply."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "UPS stands for Uninterruptible Power Supply. It is a battery unit that keeps equipment running for minutes during an outage so it can shut down cleanly or wait for a generator."
+  },
+  {
+   "id": "S8-3.4-0501",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It gives a server or switch a second built-in electrical module that takes the whole load if the first one fails.",
+   "options": [
+    {
+     "id": "a",
+     "text": "RTO",
+     "why": "RTO (Recovery Time Objective) is the maximum acceptable downtime before a system must be back in operation after a disaster."
+    },
+    {
+     "id": "b",
+     "text": "MTBF",
+     "why": "MTBF (Mean Time Between Failures) is the average operating duration a repairable component runs before it breaks, used to predict reliability."
+    },
+    {
+     "id": "c",
+     "text": "UPS",
+     "why": "UPS (Uninterruptible Power Supply) is a battery unit that keeps equipment running for minutes during an outage so it can shut down cleanly or wait for a generator."
+    },
+    {
+     "id": "d",
+     "text": "RPS",
+     "why": "Correct. RPS stands for Redundant Power Supply."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "RPS stands for Redundant Power Supply. It gives a server or switch a second built-in electrical module that takes the whole load if the first one fails."
+  },
+  {
+   "id": "S8-3.4-0502",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the maximum acceptable downtime before a system must be back in operation after a disaster.",
+   "options": [
+    {
+     "id": "a",
+     "text": "RPO",
+     "why": "RPO (Recovery Point Objective) is the maximum amount of data loss, measured back to the last good backup, that the business accepts."
+    },
+    {
+     "id": "b",
+     "text": "MTBF",
+     "why": "MTBF (Mean Time Between Failures) is the average operating duration a repairable component runs before it breaks, used to predict reliability."
+    },
+    {
+     "id": "c",
+     "text": "RPS",
+     "why": "RPS (Redundant Power Supply) gives a server or switch a second built-in electrical module that takes the whole load if the first one fails."
+    },
+    {
+     "id": "d",
+     "text": "RTO",
+     "why": "Correct. RTO stands for Recovery Time Objective."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "RTO stands for Recovery Time Objective. It is the maximum acceptable downtime before a system must be back in operation after a disaster."
+  },
+  {
+   "id": "S8-3.4-0503",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the maximum amount of data loss, measured back to the last good backup, that the business accepts.",
+   "options": [
+    {
+     "id": "a",
+     "text": "MTTR",
+     "why": "MTTR (Mean Time to Repair) is the average duration needed to fix a failed component and return it to service."
+    },
+    {
+     "id": "b",
+     "text": "MTBF",
+     "why": "MTBF (Mean Time Between Failures) is the average operating duration a repairable component runs before it breaks, used to predict reliability."
+    },
+    {
+     "id": "c",
+     "text": "RPS",
+     "why": "RPS (Redundant Power Supply) gives a server or switch a second built-in electrical module that takes the whole load if the first one fails."
+    },
+    {
+     "id": "d",
+     "text": "RPO",
+     "why": "Correct. RPO stands for Recovery Point Objective."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "RPO stands for Recovery Point Objective. It is the maximum amount of data loss, measured back to the last good backup, that the business accepts."
+  },
+  {
+   "id": "S8-3.4-0504",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the average duration needed to fix a failed component and return it to service.",
+   "options": [
+    {
+     "id": "a",
+     "text": "RPS",
+     "why": "RPS (Redundant Power Supply) gives a server or switch a second built-in electrical module that takes the whole load if the first one fails."
+    },
+    {
+     "id": "b",
+     "text": "UPS",
+     "why": "UPS (Uninterruptible Power Supply) is a battery unit that keeps equipment running for minutes during an outage so it can shut down cleanly or wait for a generator."
+    },
+    {
+     "id": "c",
+     "text": "MTTR",
+     "why": "Correct. MTTR stands for Mean Time to Repair."
+    },
+    {
+     "id": "d",
+     "text": "RPO",
+     "why": "RPO (Recovery Point Objective) is the maximum amount of data loss, measured back to the last good backup, that the business accepts."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "MTTR stands for Mean Time to Repair. It is the average duration needed to fix a failed component and return it to service."
+  },
+  {
+   "id": "S8-3.4-0505",
+   "domain": 3,
+   "objective": "3.4",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the average operating duration a repairable component runs before it breaks, used to predict reliability.",
+   "options": [
+    {
+     "id": "a",
+     "text": "UPS",
+     "why": "UPS (Uninterruptible Power Supply) is a battery unit that keeps equipment running for minutes during an outage so it can shut down cleanly or wait for a generator."
+    },
+    {
+     "id": "b",
+     "text": "MTBF",
+     "why": "Correct. MTBF stands for Mean Time Between Failures."
+    },
+    {
+     "id": "c",
+     "text": "RPO",
+     "why": "RPO (Recovery Point Objective) is the maximum amount of data loss, measured back to the last good backup, that the business accepts."
+    },
+    {
+     "id": "d",
+     "text": "RPS",
+     "why": "RPS (Redundant Power Supply) gives a server or switch a second built-in electrical module that takes the whole load if the first one fails."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "MTBF stands for Mean Time Between Failures. It is the average operating duration a repairable component runs before it breaks, used to predict reliability."
+  }
+ ]
+}
