@@ -1,0 +1,2552 @@
+{
+ "schemaVersion": 1,
+ "exam": "SY0-801",
+ "domain": 5,
+ "items": [
+  {
+   "id": "S8-5.1-0001",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A new CISO writes a short document, approved by the board, stating that all company information must be protected according to its classification and that every data set must have a named owner. It gives no technical settings or steps. Which of the following GRC artifacts did the CISO write?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Information security policy",
+     "why": "Correct. A policy is a high-level, mandatory statement of management intent and responsibilities, approved by leadership, without technical detail."
+    },
+    {
+     "id": "b",
+     "text": "Encryption standard",
+     "why": "A standard sets specific mandatory requirements, such as an algorithm and key length. This document has no technical settings."
+    },
+    {
+     "id": "c",
+     "text": "Standard operating procedure",
+     "why": "A procedure gives step-by-step instructions for a task. The document describes intent and ownership, with no steps."
+    },
+    {
+     "id": "d",
+     "text": "Implementation guide",
+     "why": "An implementation guide is advisory material that explains how to deploy something. It is not a mandatory board-approved statement."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A **policy** states what the organization requires and who is responsible, at a high level, and is approved by senior management. Standards, procedures and guidelines sit below it and add the specific settings, the steps, or optional advice."
+  },
+  {
+   "id": "S8-5.1-0002",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A security team publishes a document that says every company laptop must use full-disk encryption with AES-256 and that recovery keys must be escrowed in the central key management system. Which of the following BEST describes this document?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Guideline",
+     "why": "A guideline is a recommendation that staff may adapt. This document uses mandatory wording with exact values."
+    },
+    {
+     "id": "b",
+     "text": "Standard",
+     "why": "Correct. A standard defines specific, mandatory technical requirements, such as the algorithm and key length, that support a policy."
+    },
+    {
+     "id": "c",
+     "text": "Acceptable use policy",
+     "why": "An AUP describes how users may and may not use company systems. It does not set encryption algorithms."
+    },
+    {
+     "id": "d",
+     "text": "Runbook",
+     "why": "A runbook lists the steps to perform an operational task. This document sets requirements, not steps."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A **standard** turns a policy goal (protect data at rest) into precise mandatory requirements, here AES-256 full-disk encryption and key escrow. A guideline would be optional advice, and a runbook would give the steps to carry out a task."
+  },
+  {
+   "id": "S8-5.1-0003",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "During a weekend walkthrough, a security officer finds printed customer lists on several desks, a sticky note with a password on a monitor, and an unlocked drawer full of signed contracts. Which of the following policies is being violated?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Data disposal policy",
+     "why": "Data disposal covers how media and documents are destroyed at end of life. Nothing here was thrown away."
+    },
+    {
+     "id": "b",
+     "text": "Bring your own device policy",
+     "why": "A BYOD policy covers personal devices used for work. No personal devices are involved."
+    },
+    {
+     "id": "c",
+     "text": "Clean desk policy",
+     "why": "Correct. A clean desk policy requires sensitive papers and credentials to be secured when a workspace is unattended."
+    },
+    {
+     "id": "d",
+     "text": "Vulnerability disclosure policy",
+     "why": "A vulnerability disclosure policy tells outside researchers how to report flaws. It does not apply to desks."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "A **clean desk policy** requires employees to lock away sensitive documents, remove written credentials and secure their workspace when they leave. It reduces exposure to visitors, cleaning staff and anyone else with physical access."
+  },
+  {
+   "id": "S8-5.1-0004",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A company will let employees read work email and use a collaboration app on their personal smartphones. The security manager is drafting the bring your own device (BYOD) policy. Which of the following statements belong in this policy? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Personal devices must be enrolled in mobile device management before they can access company data.",
+     "why": "Correct. A BYOD policy sets the conditions a personal device must meet, and MDM enrollment is a typical one."
+    },
+    {
+     "id": "b",
+     "text": "The company may remotely wipe the corporate container if the device is lost or the employee leaves.",
+     "why": "Correct. A BYOD policy must tell users in advance what the company may do to company data on their own device."
+    },
+    {
+     "id": "c",
+     "text": "Domain administrator passwords must be at least 20 characters long.",
+     "why": "This is a password standard for privileged accounts. It is unrelated to personal phones."
+    },
+    {
+     "id": "d",
+     "text": "The payroll system must be restored at the secondary site within four hours.",
+     "why": "A recovery time target belongs in the disaster recovery plan, not in a BYOD policy."
+    },
+    {
+     "id": "e",
+     "text": "To restore a mailbox, open the admin console and select the backup date.",
+     "why": "These are procedural steps for an administrator. They belong in a procedure or runbook."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "A **BYOD policy** defines the rules for using personal devices with company data: security requirements such as MDM enrollment and screen locks, and the company's rights, such as a selective wipe. Password lengths, recovery targets and restore steps belong in a standard, a plan and a procedure."
+  },
+  {
+   "id": "S8-5.1-0005",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A regional office building is expected to be unusable for three weeks after a flood. Leadership wants a document that explains how sales, billing and customer support will keep operating during that time, including temporary work locations and manual workarounds. Which of the following documents addresses this need?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Disaster recovery plan",
+     "why": "A DR plan focuses on restoring IT systems and data after a disaster. The need here is keeping business functions running."
+    },
+    {
+     "id": "b",
+     "text": "Business continuity plan",
+     "why": "Correct. A BCP describes how essential business functions continue during a disruption, including people, locations and workarounds."
+    },
+    {
+     "id": "c",
+     "text": "Incident response policy",
+     "why": "An incident response policy covers the handling of security incidents. A flood that closes a building is a continuity issue."
+    },
+    {
+     "id": "d",
+     "text": "Data retention policy",
+     "why": "A retention policy states how long records are kept. It does not describe how operations continue."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A **business continuity plan** keeps the business operating during a disruption: alternate work sites, manual processes and staffing. The **disaster recovery plan** is narrower and covers restoring technology. The two plans work together, but the scenario asks about business functions."
+  },
+  {
+   "id": "S8-5.1-0006",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An independent researcher finds a flaw in a company's customer portal. The researcher wants to report it but cannot find any contact point and fears legal action for testing the site. Which of the following should the company publish to address this situation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Acceptable use policy",
+     "why": "An AUP governs how employees and users may use company systems. It does not invite outside researchers to report flaws."
+    },
+    {
+     "id": "b",
+     "text": "Privacy policy",
+     "why": "A privacy policy explains how personal data is collected and used. It does not describe how to report vulnerabilities."
+    },
+    {
+     "id": "c",
+     "text": "Incident response policy",
+     "why": "An incident response policy governs internal handling of incidents. It is usually internal and does not set terms for outside researchers."
+    },
+    {
+     "id": "d",
+     "text": "Vulnerability disclosure policy",
+     "why": "Correct. It tells researchers how to report flaws, what testing is allowed and that good-faith reports are welcome."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "A **vulnerability disclosure policy** gives outside researchers a reporting channel, the testing rules (scope, what is off limits) and the company's commitment toward good-faith reporters. Without it, flaws may go unreported or be published without warning."
+  },
+  {
+   "id": "S8-5.1-0007",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A network team downloads an industry hardening benchmark for its switches. After review, the CIO approves a selected set of its settings and states that every new switch must match these settings before it is connected to production. How should the approved document now be classified?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Guideline, because it comes from an industry benchmark",
+     "why": "The source was advisory, but once management makes the settings mandatory the document is no longer optional guidance."
+    },
+    {
+     "id": "b",
+     "text": "Procedure, because it is used during deployment",
+     "why": "A procedure lists steps to perform. A list of required settings is a requirement, not a sequence of steps."
+    },
+    {
+     "id": "c",
+     "text": "Policy, because the CIO approved it",
+     "why": "Approval by an executive does not make a document a policy. Policies state intent, not device settings."
+    },
+    {
+     "id": "d",
+     "text": "Standard, because it is a mandatory configuration baseline",
+     "why": "Correct. A baseline of required settings that every device must meet is a standard."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "Benchmarks are advisory **guidelines** until the organization adopts them. Once a selected set of settings becomes mandatory for every switch, the document is a configuration **baseline**, which is a type of **standard**. A procedure would then describe the steps to apply that baseline."
+  },
+  {
+   "id": "S8-5.1-0008",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "match",
+   "difficulty": 2,
+   "stem": "A security analyst is organizing the company's GRC library. Match each excerpt to the type of document it most likely comes from.",
+   "data": {
+    "prompt": "Match each excerpt to its document type.",
+    "left": [
+     {
+      "id": "l1",
+      "text": "All employees must protect company information according to its classification."
+     },
+     {
+      "id": "l2",
+      "text": "Workstation screens must lock automatically after 10 minutes of inactivity."
+     },
+     {
+      "id": "l3",
+      "text": "Step 1: verify the caller's identity. Step 2: open the IAM console. Step 3: reset the MFA token."
+     },
+     {
+      "id": "l4",
+      "text": "Administrators should consider enabling verbose logging when troubleshooting."
+     },
+     {
+      "id": "l5",
+      "text": "If the primary data center is lost, core systems are restored at the secondary site within 8 hours."
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "text": "Policy"
+     },
+     {
+      "id": "r2",
+      "text": "Standard"
+     },
+     {
+      "id": "r3",
+      "text": "Procedure"
+     },
+     {
+      "id": "r4",
+      "text": "Guideline"
+     },
+     {
+      "id": "r5",
+      "text": "Disaster recovery plan"
+     },
+     {
+      "id": "r6",
+      "text": "Memorandum of understanding"
+     }
+    ]
+   },
+   "answer": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4",
+     "l5": "r5"
+    }
+   },
+   "explanation": "A **policy** states high-level mandatory intent. A **standard** gives a specific mandatory value. A **procedure** lists ordered steps. A **guideline** uses advisory wording such as should consider. A **disaster recovery plan** describes how and how fast systems are restored. An MOU is an agreement between parties, not an internal document."
+  },
+  {
+   "id": "S8-5.2-0001",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A storage array is valued at $200,000. A risk analyst estimates that a single power surge event would damage 25% of its value. What is the single loss expectancy (SLE) for this threat?",
+   "options": [
+    {
+     "id": "a",
+     "text": "$50,000",
+     "why": "Correct. SLE = asset value x exposure factor = $200,000 x 0.25 = $50,000."
+    },
+    {
+     "id": "b",
+     "text": "$150,000",
+     "why": "This is the value left after the loss ($200,000 - $50,000), not the loss itself."
+    },
+    {
+     "id": "c",
+     "text": "$200,000",
+     "why": "This is the full asset value. It would be the SLE only if the exposure factor were 100%."
+    },
+    {
+     "id": "d",
+     "text": "$800,000",
+     "why": "This divides the asset value by the exposure factor instead of multiplying."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "**SLE = AV x EF.** The asset value is $200,000 and the exposure factor is 25%, so one event costs $50,000. The SLE is then multiplied by the annualized rate of occurrence to get the ALE."
+  },
+  {
+   "id": "S8-5.2-0002",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "Equipment in a basement server room is valued at $500,000. A flood would destroy 40% of it, and the facilities team expects such a flood once every 10 years. What is the annualized loss expectancy (ALE) for this risk?",
+   "options": [
+    {
+     "id": "a",
+     "text": "$200,000",
+     "why": "This is the single loss expectancy ($500,000 x 0.40). It still has to be multiplied by the ARO."
+    },
+    {
+     "id": "b",
+     "text": "$50,000",
+     "why": "This multiplies the asset value by the ARO and skips the exposure factor."
+    },
+    {
+     "id": "c",
+     "text": "$20,000",
+     "why": "Correct. SLE = $500,000 x 0.40 = $200,000. ARO = 1/10 = 0.1. ALE = $200,000 x 0.1 = $20,000."
+    },
+    {
+     "id": "d",
+     "text": "$2,000,000",
+     "why": "This multiplies the SLE by 10 years instead of by an ARO of 0.1."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "First compute **SLE = AV x EF** = $500,000 x 0.40 = $200,000. One flood every 10 years is an **ARO of 0.1**. Then **ALE = SLE x ARO** = $200,000 x 0.1 = $20,000 per year."
+  },
+  {
+   "id": "S8-5.2-0003",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A company loses about 15 laptops per year to theft. Each loss costs $2,000 in hardware and recovery work. A tracking and remote-lock service costing $12,000 per year is expected to reduce losses to 3 laptops per year. What is the expected net annual benefit of the service?",
+   "options": [
+    {
+     "id": "a",
+     "text": "$24,000",
+     "why": "This is the drop in ALE ($30,000 - $6,000) before subtracting the $12,000 yearly cost of the service."
+    },
+    {
+     "id": "b",
+     "text": "$18,000",
+     "why": "This subtracts the service cost from the original ALE ($30,000 - $12,000) and ignores the remaining losses."
+    },
+    {
+     "id": "c",
+     "text": "$6,000",
+     "why": "This is the ALE that remains after the service is deployed, not the benefit."
+    },
+    {
+     "id": "d",
+     "text": "$12,000",
+     "why": "Correct. ALE before = $2,000 x 15 = $30,000. ALE after = $2,000 x 3 = $6,000. Savings $24,000 minus cost $12,000 = $12,000."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "The SLE is $2,000. **ALE before** = $2,000 x 15 = $30,000. **ALE after** = $2,000 x 3 = $6,000. The reduction is $24,000 per year, and the service costs $12,000 per year, so the net benefit is **$12,000**. A control is justified when its yearly cost is lower than the ALE reduction it brings."
+  },
+  {
+   "id": "S8-5.2-0004",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "After a risk assessment, a company buys a cyber insurance policy that pays for forensic investigation, legal fees and customer notification costs after a data breach. Which of the following risk treatments did the company choose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Avoidance",
+     "why": "Avoidance means stopping the risky activity. The company still processes the same data."
+    },
+    {
+     "id": "b",
+     "text": "Transference",
+     "why": "Correct. Insurance moves the financial impact of the risk to a third party, the insurer."
+    },
+    {
+     "id": "c",
+     "text": "Acceptance",
+     "why": "Acceptance means taking no further action and absorbing the loss. Paying for insurance is an action."
+    },
+    {
+     "id": "d",
+     "text": "Mitigation",
+     "why": "Mitigation reduces likelihood or impact with controls. Insurance does not reduce the chance of a breach."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "Buying insurance is **risk transference**: the financial impact is shifted to another party. The organization still owns the risk and the reputational impact, so transference is often combined with mitigating controls."
+  },
+  {
+   "id": "S8-5.2-0005",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An online store keeps customer card numbers so buyers can check out with one click. An assessment shows that securing this storage would be very expensive. Management decides to stop storing card numbers and to ask customers to enter them for every purchase. Which of the following risk treatments is this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mitigation",
+     "why": "Mitigation would add controls to protect the stored numbers. Here the stored numbers are removed."
+    },
+    {
+     "id": "b",
+     "text": "Acceptance",
+     "why": "Acceptance would keep storing the numbers and live with the risk. The company changed the activity instead."
+    },
+    {
+     "id": "c",
+     "text": "Avoidance",
+     "why": "Correct. Ending the activity that creates the risk removes the risk, which is avoidance."
+    },
+    {
+     "id": "d",
+     "text": "Transference",
+     "why": "Transference would shift the impact to a third party, such as an insurer or a payment provider. No party took on the risk here."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "**Risk avoidance** ends the activity that creates the risk. With no stored card numbers, that breach scenario disappears. The trade-off is the lost convenience feature, which management judged acceptable."
+  },
+  {
+   "id": "S8-5.2-0006",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A small company has no historical data about losses from security incidents. The risk team rates each identified risk as High, Medium or Low for likelihood and impact, then places it on a color-coded heat map. Which of the following approaches is the team using?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Quantitative risk analysis",
+     "why": "Quantitative analysis uses monetary values and frequencies such as SLE, ARO and ALE. The team uses rating labels."
+    },
+    {
+     "id": "b",
+     "text": "Qualitative risk analysis",
+     "why": "Correct. Ratings such as High, Medium and Low placed on a heat map are a qualitative method."
+    },
+    {
+     "id": "c",
+     "text": "Business impact analysis",
+     "why": "A BIA studies the effect of disruption on business functions and sets recovery targets. It is not a likelihood and impact rating of every risk."
+    },
+    {
+     "id": "d",
+     "text": "Gap analysis",
+     "why": "A gap analysis compares current controls with a target framework. It does not rate likelihood and impact."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "**Qualitative analysis** uses relative ratings based on judgment and is useful when reliable numbers are missing. **Quantitative analysis** assigns monetary values and frequencies, for example ALE = SLE x ARO."
+  },
+  {
+   "id": "S8-5.2-0007",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A security manager needs one central record that lists each identified risk with its score, category, owner, current mitigations and treatment status. The record will be reviewed every quarter and shared with senior leadership. Which of the following should the manager maintain?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Risk register",
+     "why": "Correct. A risk register tracks each risk with its owner, score, existing controls and treatment, and supports regular reviews and reporting."
+    },
+    {
+     "id": "b",
+     "text": "Asset inventory",
+     "why": "An asset inventory lists assets and their owners. It does not track risks, scores and treatments."
+    },
+    {
+     "id": "c",
+     "text": "Business impact analysis",
+     "why": "A BIA measures the impact of disruptions on business functions. It is an input to risk work, not the ongoing record of all risks."
+    },
+    {
+     "id": "d",
+     "text": "Vendor registry",
+     "why": "A vendor registry lists third parties and their risk tier. It covers suppliers, not all organizational risks."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A **risk register** is the living record of identified risks: description, category, score, owner, current mitigations, treatment decision and status. Regular **reviews** keep it current, and sharing it with leadership supports **communication** and management oversight."
+  },
+  {
+   "id": "S8-5.2-0008",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "A company is starting a business impact analysis (BIA) for its order-processing operations. Which of the following are outputs of a BIA? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A list of critical business functions and the systems they depend on",
+     "why": "Correct. A BIA identifies which functions are critical and the people, systems and suppliers they rely on."
+    },
+    {
+     "id": "b",
+     "text": "The impact of an outage over time, used to set maximum tolerable downtime and recovery objectives",
+     "why": "Correct. A BIA measures how the impact grows with downtime and produces targets such as MTD, RTO and RPO."
+    },
+    {
+     "id": "c",
+     "text": "A CVSS base score for each vulnerability found in the last scan",
+     "why": "CVSS scores come from vulnerability management, not from a BIA."
+    },
+    {
+     "id": "d",
+     "text": "The step-by-step commands to restore each database from backup",
+     "why": "Restore steps belong in a runbook or recovery procedure, which use BIA targets but are not BIA outputs."
+    },
+    {
+     "id": "e",
+     "text": "The selection of the insurer that will cover the outage",
+     "why": "Choosing an insurer is a risk transference decision taken later. It is not an analysis output."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "A **business impact analysis** identifies critical functions and their dependencies, and measures the operational, financial and legal impact of a disruption over time. Those results drive recovery objectives (MTD, RTO, RPO) and the continuity and recovery plans."
+  },
+  {
+   "id": "S8-5.2-0009",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A board of directors states: the company will take no risk that could lead to a regulatory penalty, but it will tolerate moderate risk when launching new products. Which of the following does this statement define?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Residual risk",
+     "why": "Residual risk is the risk left after controls are applied. The statement sets a limit, it does not measure remaining risk."
+    },
+    {
+     "id": "b",
+     "text": "Risk appetite",
+     "why": "Correct. Risk appetite is the amount and type of risk leadership is willing to pursue or retain to meet its goals."
+    },
+    {
+     "id": "c",
+     "text": "Risk register",
+     "why": "A risk register is a list of identified risks and their treatment. It is not a statement of leadership intent."
+    },
+    {
+     "id": "d",
+     "text": "Inherent risk",
+     "why": "Inherent risk is the level of risk before any controls are applied. It is not a statement of intent."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "**Risk appetite** is set by leadership and guides treatment decisions. If the **residual risk** of an activity is still above the appetite, more treatment is needed. Here the appetite is low for regulatory risk and moderate for product risk."
+  },
+  {
+   "id": "S8-5.3-0001",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A hospital is considering a new patient-scheduling platform, but its requirements are still undefined. It wants vendors to describe their products, capabilities and typical deployment options so it can learn what the market offers. Which of the following should the hospital issue?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Request for quote (RFQ)",
+     "why": "An RFQ asks for prices on a clearly defined product or quantity. The hospital has not defined what it needs."
+    },
+    {
+     "id": "b",
+     "text": "Request for proposal (RFP)",
+     "why": "An RFP asks vendors for a full solution and pricing against defined requirements, which do not exist yet."
+    },
+    {
+     "id": "c",
+     "text": "Statement of work (SOW)",
+     "why": "An SOW describes the work for a chosen vendor after a contract exists. It is not a market survey."
+    },
+    {
+     "id": "d",
+     "text": "Request for information (RFI)",
+     "why": "Correct. An RFI gathers general information about vendors and their capabilities early in the selection process."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "An **RFI** is used early to learn what is available and to build a shortlist. Once requirements are clear, the buyer issues an **RFP** for proposals or an **RFQ** for pricing on a defined item."
+  },
+  {
+   "id": "S8-5.3-0002",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company has already chosen the exact model of next-generation firewall it wants and needs 40 units with three years of support. It now wants several authorized resellers to compete on price. Which of the following documents should it send?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Request for quote (RFQ)",
+     "why": "Correct. An RFQ asks suppliers for a price on a precisely defined product and quantity."
+    },
+    {
+     "id": "b",
+     "text": "Request for information (RFI)",
+     "why": "An RFI explores what products exist. The company already knows the exact model."
+    },
+    {
+     "id": "c",
+     "text": "Expression of interest (EOI)",
+     "why": "An EOI asks vendors to signal interest in a future opportunity. It does not request firm pricing."
+    },
+    {
+     "id": "d",
+     "text": "Memorandum of understanding (MOU)",
+     "why": "An MOU records shared intent between parties. It is not a request for pricing."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "When the product and quantity are fully defined, an **RFQ** lets suppliers compete on price and terms. An **RFI** or **EOI** comes earlier in the process, before requirements are fixed."
+  },
+  {
+   "id": "S8-5.3-0003",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A member of a vendor selection committee reveals that her brother is a senior manager at one of the three companies that answered the request for proposal. Which of the following is the BEST course of action?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Have her sign a non-disclosure agreement and stay on the committee",
+     "why": "An NDA protects confidential information. It does not remove the personal interest that can bias her scoring."
+    },
+    {
+     "id": "b",
+     "text": "Record the conflict of interest and remove her from evaluating this RFP",
+     "why": "Correct. Disclosing the conflict and recusing the member protects the fairness of the vendor selection."
+    },
+    {
+     "id": "c",
+     "text": "Disqualify the brother's company from the RFP",
+     "why": "Excluding a possibly qualified vendor is unfair and unnecessary when recusal resolves the conflict."
+    },
+    {
+     "id": "d",
+     "text": "Let her continue because she disclosed the relationship voluntarily",
+     "why": "Disclosure is the first step, but she should still stop evaluating that vendor's proposal."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A **conflict of interest** can bias vendor selection. The usual control is to document it and have the person recuse themselves from the decision. Due diligence and an objective scoring process then continue as normal."
+  },
+  {
+   "id": "S8-5.3-0004",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A cloud provider's contract promises 99.9% monthly availability and gives service credits if it is missed. Internally, the provider's operations team aims for 99.95% so that it has a safety margin. Which of the following BEST describes the 99.95% internal target?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Service-level agreement (SLA)",
+     "why": "The SLA is the contractual commitment to the customer, here 99.9% with credits. The internal goal is not in the contract."
+    },
+    {
+     "id": "b",
+     "text": "Master services agreement (MSA)",
+     "why": "An MSA sets the general legal terms between the parties. It does not hold internal performance targets."
+    },
+    {
+     "id": "c",
+     "text": "Service-level objective (SLO)",
+     "why": "Correct. An SLO is a measurable performance target. It can be internal and stricter than the SLA."
+    },
+    {
+     "id": "d",
+     "text": "Statement of work (SOW)",
+     "why": "An SOW defines deliverables and tasks for a project. It is not a performance target."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "An **SLO** is a specific measurable target for a service level, such as availability. The **SLA** is the agreement that commits the provider to a level and states remedies. Setting an SLO above the SLA gives the provider a buffer before breaching the contract."
+  },
+  {
+   "id": "S8-5.3-0005",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A bank is negotiating with a managed service provider that will host customer data. The bank wants the contractual ability to examine the provider's security controls and records, either itself or through an independent firm it chooses, during the life of the contract. Which of the following should the bank insist on?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A non-disclosure agreement",
+     "why": "An NDA keeps shared information confidential. It does not grant the right to inspect the provider."
+    },
+    {
+     "id": "b",
+     "text": "A service-level objective",
+     "why": "An SLO is a performance target. It gives no inspection rights."
+    },
+    {
+     "id": "c",
+     "text": "A right-to-audit clause",
+     "why": "Correct. A right-to-audit clause lets the customer, or its chosen auditor, assess the vendor's controls and records."
+    },
+    {
+     "id": "d",
+     "text": "An expression of interest",
+     "why": "An EOI is an early procurement document. It has no effect once a contract is being signed."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "A **right-to-audit clause** gives the customer contractual access to verify the vendor's controls. Without it, the customer may only receive whatever reports the vendor chooses to share, such as compliance attestations."
+  },
+  {
+   "id": "S8-5.3-0006",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A company signed a contract with a payroll provider six months ago. Which of the following are ongoing vendor monitoring activities? (Choose three.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reviewing the provider's monthly uptime reports against the agreed service levels",
+     "why": "Correct. Service-level monitoring checks that the vendor keeps meeting its commitments."
+    },
+    {
+     "id": "b",
+     "text": "Requesting an updated independent compliance attestation each year",
+     "why": "Correct. A fresh attestation shows the vendor's controls are still assessed and effective."
+    },
+    {
+     "id": "c",
+     "text": "Keeping the provider's record in the vendor registry, with its risk tier and data access",
+     "why": "Correct. A vendor registry tracks third parties and their risk so reviews happen on schedule."
+    },
+    {
+     "id": "d",
+     "text": "Issuing a request for quote to compare payroll providers",
+     "why": "An RFQ is a selection activity. It does not monitor the current vendor."
+    },
+    {
+     "id": "e",
+     "text": "Publishing an expression of interest for payroll services",
+     "why": "An EOI is an early procurement step. It is not oversight of a signed vendor."
+    },
+    {
+     "id": "f",
+     "text": "Drafting a memorandum of understanding with a partner college",
+     "why": "An MOU records shared intent with a partner. It is unrelated to monitoring the payroll provider."
+    }
+   ],
+   "selectCount": 3,
+   "answer": {
+    "correct": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "explanation": "Third-party risk does not end at signature. **Vendor monitoring** includes service-level monitoring, periodic vendor assessments and compliance attestations, keeping the **vendor registry** current and, where the contract allows, audits and penetration tests."
+  },
+  {
+   "id": "S8-5.3-0007",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "match",
+   "difficulty": 2,
+   "stem": "A procurement analyst is filing the documents used with several partners and suppliers. Match each description to the type of agreement.",
+   "data": {
+    "prompt": "Match each description to the agreement type.",
+    "left": [
+     {
+      "id": "l1",
+      "text": "Defines measurable service commitments, such as 99.9% availability, and the credits owed if they are missed."
+     },
+     {
+      "id": "l2",
+      "text": "Records a shared intent to cooperate on a joint initiative, usually without binding obligations."
+     },
+     {
+      "id": "l3",
+      "text": "Goes beyond a statement of intent: defines each party's specific roles, responsibilities and conditions in a joint activity."
+     },
+     {
+      "id": "l4",
+      "text": "Forbids each party from revealing confidential information exchanged during the relationship."
+     },
+     {
+      "id": "l5",
+      "text": "Sets the general legal terms between two companies so that future projects can be added quickly."
+     },
+     {
+      "id": "l6",
+      "text": "Describes the deliverables, timeline and acceptance criteria for one specific project."
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "text": "Service-level agreement (SLA)"
+     },
+     {
+      "id": "r2",
+      "text": "Memorandum of understanding (MOU)"
+     },
+     {
+      "id": "r3",
+      "text": "Memorandum of agreement (MOA)"
+     },
+     {
+      "id": "r4",
+      "text": "Non-disclosure agreement (NDA)"
+     },
+     {
+      "id": "r5",
+      "text": "Master services agreement (MSA)"
+     },
+     {
+      "id": "r6",
+      "text": "Statement of work (SOW)"
+     },
+     {
+      "id": "r7",
+      "text": "Request for quote (RFQ)"
+     },
+     {
+      "id": "r8",
+      "text": "Service-level objective (SLO)"
+     }
+    ]
+   },
+   "answer": {
+    "pairs": {
+     "l1": "r1",
+     "l2": "r2",
+     "l3": "r3",
+     "l4": "r4",
+     "l5": "r5",
+     "l6": "r6"
+    }
+   },
+   "explanation": "An **SLA** commits to service levels with remedies. An **MOU** expresses shared intent and is usually not binding. An **MOA** goes a step further and defines each party's specific roles and responsibilities. An **NDA** protects confidential information. An **MSA** holds the common legal terms, and each **SOW** under it defines one project. An RFQ is a procurement request and an SLO is only a target, with no remedies."
+  },
+  {
+   "id": "S8-5.3-0008",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A company uses a software-as-a-service HR platform. Its security team wants to run a penetration test against the platform to verify the vendor's controls. Which of the following should the team do FIRST?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Start with passive reconnaissance, since it does not touch the vendor's systems",
+     "why": "Even reconnaissance is part of the test. The team needs agreed scope and permission from the vendor before the engagement starts."
+    },
+    {
+     "id": "b",
+     "text": "Test only the company's own tenant, since the company pays for it",
+     "why": "The infrastructure belongs to the vendor and is shared with other customers. Paying for a tenant does not authorize testing it."
+    },
+    {
+     "id": "c",
+     "text": "Obtain written permission from the vendor and agree on rules of engagement",
+     "why": "Correct. Testing a third party's systems requires its authorization and agreed scope, timing, methods and contacts."
+    },
+    {
+     "id": "d",
+     "text": "Ask the vendor for its source code so the test can be a known-environment test",
+     "why": "The type of environment is decided later. The first need is authorization, and vendors rarely release source code."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "Penetration testing a vendor is a legitimate monitoring activity only with the vendor's authorization. The **rules of engagement** define scope, timing, allowed techniques, data handling and emergency contacts. Testing without them can breach the contract, harm other tenants and break the law."
+  },
+  {
+   "id": "S8-5.3-0009",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "A company is evaluating a SaaS analytics vendor. The vendor stores customer data only in a country whose laws differ from the region where the company is regulated, and it exports data only in a proprietary format that would be costly to convert. Which of the following constraints does this vendor present? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Geography and jurisdiction",
+     "why": "Correct. Data stored under another country's laws can conflict with the company's regulatory and data residency obligations."
+    },
+    {
+     "id": "b",
+     "text": "Vendor lock-in",
+     "why": "Correct. A proprietary data format makes moving to another provider costly, which ties the company to this vendor."
+    },
+    {
+     "id": "c",
+     "text": "Staffing limitations",
+     "why": "Nothing in the scenario says the company lacks staff to manage the vendor."
+    },
+    {
+     "id": "d",
+     "text": "Conflict of interest",
+     "why": "No person involved in the decision has a personal interest in the vendor."
+    },
+    {
+     "id": "e",
+     "text": "Expression of interest",
+     "why": "An EOI is a procurement document, not a constraint on the vendor relationship."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Where data is stored decides which laws apply, so **geography and jurisdiction** are a key third-party constraint for regulated data. A proprietary export format creates **vendor lock-in**, which raises exit costs and weakens the company's negotiating position."
+  },
+  {
+   "id": "S8-5.4-0001",
+   "domain": 5,
+   "objective": "5.4",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A former customer of an online retailer asks the company to delete all personal data it holds about her because she no longer uses the service. Which of the following privacy rights is she exercising?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Data correction",
+     "why": "Data correction lets a person fix inaccurate data. She wants her data removed, not fixed."
+    },
+    {
+     "id": "b",
+     "text": "Opt-out",
+     "why": "Opting out stops a specific use, such as marketing email. It does not erase all held data."
+    },
+    {
+     "id": "c",
+     "text": "Right to be forgotten",
+     "why": "Correct. The right to be forgotten (erasure) lets a person ask for their personal data to be deleted when it is no longer needed."
+    },
+    {
+     "id": "d",
+     "text": "Processing restriction",
+     "why": "A restriction limits how data may be used while it is kept. She asked for deletion."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "The **right to be forgotten** lets a data subject request erasure of their personal data, subject to exceptions such as legal retention requirements. **Data correction**, **opt-out** and **processing restrictions** are separate rights."
+  },
+  {
+   "id": "S8-5.4-0002",
+   "domain": 5,
+   "objective": "5.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A retail company collects employee personal data and decides why and how it will be used. It sends the data to an external payroll firm, which processes it only according to the retailer's instructions. In privacy terms, what is the payroll firm?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Data controller",
+     "why": "The controller decides the purposes and means of processing. That is the retailer, not the payroll firm."
+    },
+    {
+     "id": "b",
+     "text": "Data owner",
+     "why": "A data owner is a person inside an organization who is accountable for a data set. The payroll firm is an outside party."
+    },
+    {
+     "id": "c",
+     "text": "Data subject",
+     "why": "The data subjects are the employees whose data is processed."
+    },
+    {
+     "id": "d",
+     "text": "Data processor",
+     "why": "Correct. A processor handles personal data on behalf of the controller and follows its instructions."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "The **controller** decides why and how personal data is processed and remains accountable. A **processor** acts on the controller's behalf under contract. Both have obligations, which is why controllers must assess and bind their processors."
+  },
+  {
+   "id": "S8-5.4-0003",
+   "domain": 5,
+   "objective": "5.4",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "The legal department notifies IT that a former employee is expected to sue the company. Email of the employee's manager is relevant. The retention policy deletes mailbox content older than 90 days, and the deletion job runs tonight. Which of the following should the administrator do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Let the job run, because the retention policy was approved by management",
+     "why": "A legal hold takes priority over routine deletion. Destroying relevant data can lead to penalties."
+    },
+    {
+     "id": "b",
+     "text": "Place the relevant mailboxes on legal hold so the content is preserved",
+     "why": "Correct. A legal hold suspends normal retention and deletion for data relevant to expected litigation."
+    },
+    {
+     "id": "c",
+     "text": "Wait for a court order before changing anything",
+     "why": "The duty to preserve starts when litigation is reasonably expected. Waiting would let the job delete the evidence."
+    },
+    {
+     "id": "d",
+     "text": "Export the mailboxes to a USB drive and let the job delete the originals",
+     "why": "This breaks the controlled preservation process and creates an unsecured copy of sensitive data."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A **legal hold** suspends normal **data retention** and deletion rules for information relevant to anticipated or active litigation. It must be applied before the data is lost. Legal counsel defines the scope, and IT preserves the data in place."
+  },
+  {
+   "id": "S8-5.4-0004",
+   "domain": 5,
+   "objective": "5.4",
+   "type": "multiple",
+   "difficulty": 1,
+   "stem": "A compliance officer is building a monitoring program. Which of the following are examples of compliance monitoring? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Each employee signs a yearly acknowledgement that they read the acceptable use policy",
+     "why": "Correct. Acknowledgements record that personnel received and accepted the rules."
+    },
+    {
+     "id": "b",
+     "text": "Each department head signs an attestation that the required controls in their area are operating",
+     "why": "Correct. An attestation is a formal statement by a responsible party that requirements are met."
+    },
+    {
+     "id": "c",
+     "text": "The marketing team adds an unsubscribe link to its newsletters",
+     "why": "An opt-out link supports privacy rights. It is not a check on compliance."
+    },
+    {
+     "id": "d",
+     "text": "Procurement issues a request for quote for new laptops",
+     "why": "An RFQ is a purchasing step. It does not monitor compliance."
+    },
+    {
+     "id": "e",
+     "text": "Legal places a mailbox on hold for a lawsuit",
+     "why": "A legal hold preserves data for litigation. It does not monitor compliance with requirements."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "**Compliance monitoring** gathers evidence that requirements are met. **Acknowledgements** show that people received and accepted a policy, and **attestations** are formal statements, often by management, that controls are in place. Audits then verify those claims."
+  },
+  {
+   "id": "S8-5.4-0005",
+   "domain": 5,
+   "objective": "5.4",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A bank requires employees in its international payments team to complete training on recognizing structured transactions, unusual fund movements and the duty to report suspicious activity to the compliance officer. Which of the following compliance training topics does this describe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Anti-bribery",
+     "why": "Anti-bribery training covers offering or accepting improper payments to gain business. The scenario is about suspicious fund flows."
+    },
+    {
+     "id": "b",
+     "text": "Anti-money laundering and counter-terrorism financing",
+     "why": "Correct. AML/CTF training teaches staff to spot and report transactions that may hide criminal or terrorist funds."
+    },
+    {
+     "id": "c",
+     "text": "Data handling",
+     "why": "Data handling training covers classifying and protecting information. It does not focus on transaction patterns."
+    },
+    {
+     "id": "d",
+     "text": "Business email compromise awareness",
+     "why": "BEC training covers fraudulent payment requests by email. The scenario is about monitoring transaction patterns."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "**AML/CTF** compliance training helps staff detect transactions designed to disguise the origin of funds or to finance terrorism, and explains the reporting duty. Financial organizations are typically required to deliver it to relevant staff."
+  },
+  {
+   "id": "S8-5.4-0006",
+   "domain": 5,
+   "objective": "5.4",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "After repeated audit findings, a regional regulator suspends a pharmacy chain's permit to operate in that region and fines the company for each month it was non-compliant. The decision is handled confidentially and stays private. Which of the following consequences of non-compliance does this describe? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Loss of license",
+     "why": "Correct. The permit to operate was suspended, so the company lost its license to do business there."
+    },
+    {
+     "id": "b",
+     "text": "Financial",
+     "why": "Correct. The monthly fines are a direct financial consequence."
+    },
+    {
+     "id": "c",
+     "text": "Contractual",
+     "why": "A contractual consequence comes from breaking an agreement with a business partner. Here a regulator acted."
+    },
+    {
+     "id": "d",
+     "text": "Reputational damage",
+     "why": "The decision stayed private, so no loss of trust or public image is described."
+    },
+    {
+     "id": "e",
+     "text": "Legal hold",
+     "why": "A legal hold is an obligation to preserve data for litigation. It is not a penalty for non-compliance."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Non-compliance can lead to **loss of license**, **financial** penalties, legal action, **contractual** penalties, **sanctions** and **reputational damage**. Here the regulator suspended the permit and imposed fines, which are the two direct effects described. Because the decision stayed confidential, reputational damage is not part of the scenario."
+  },
+  {
+   "id": "S8-5.5-0001",
+   "domain": 5,
+   "objective": "5.5",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company hires a firm to test its web application. The testers receive the application source code, the architecture diagrams and test accounts for every role before they start. Which of the following types of penetration test is this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Unknown environment",
+     "why": "In an unknown environment test the testers receive no internal information. Here they receive everything."
+    },
+    {
+     "id": "b",
+     "text": "Partially known environment",
+     "why": "A partially known test gives limited information, such as a user account. Here the testers have full documentation and code."
+    },
+    {
+     "id": "c",
+     "text": "Known environment",
+     "why": "Correct. A known environment test gives the testers full knowledge of the target, such as code, diagrams and credentials."
+    },
+    {
+     "id": "d",
+     "text": "Defensive",
+     "why": "Defensive testing describes the blue team role. It does not describe how much information the testers receive."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "In a **known environment** test the testers have full information, which allows deep and efficient coverage. **Unknown environment** testing simulates an outside attacker with no information, and **partially known** sits between the two."
+  },
+  {
+   "id": "S8-5.5-0002",
+   "domain": 5,
+   "objective": "5.5",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "At the start of an authorized engagement, a penetration tester collects employee names from job postings and social media, reads public DNS records, and searches certificate transparency logs, all without sending any traffic to the target's systems. Which of the following is the tester performing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Active reconnaissance",
+     "why": "Active reconnaissance interacts with the target, for example with port scans. The tester only used public sources."
+    },
+    {
+     "id": "b",
+     "text": "Passive reconnaissance",
+     "why": "Correct. Gathering information from public sources without touching the target is passive reconnaissance."
+    },
+    {
+     "id": "c",
+     "text": "Lateral movement",
+     "why": "Lateral movement happens after initial access, when an attacker moves between internal systems."
+    },
+    {
+     "id": "d",
+     "text": "Behavioral testing",
+     "why": "Behavioral testing observes how people or systems react. The tester is only gathering public information."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "**Passive reconnaissance** uses open sources such as public records, websites and social media, so the target is unlikely to detect it. **Active reconnaissance**, such as scanning, sends traffic to the target and can be logged."
+  },
+  {
+   "id": "S8-5.5-0003",
+   "domain": 5,
+   "objective": "5.5",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "A company is creating an internal audit function. The board wants a formal document that defines the function's purpose, its authority to access records and personnel, its reporting line to the audit committee, and its scope. Which of the following should be written?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rules of engagement",
+     "why": "Rules of engagement set the limits of a specific test, such as a penetration test. They do not create an audit function."
+    },
+    {
+     "id": "b",
+     "text": "Statement of work",
+     "why": "An SOW describes deliverables for a specific project with a supplier. It does not grant ongoing audit authority."
+    },
+    {
+     "id": "c",
+     "text": "Audit charter",
+     "why": "Correct. An audit charter sets the audit function's purpose, authority, independence, responsibilities and scope."
+    },
+    {
+     "id": "d",
+     "text": "Gap analysis",
+     "why": "A gap analysis is an engagement that compares current state with a target. It is not a governing document."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "The **audit charter** is the governing document of the audit function. It gives auditors their mandate and independence by defining authority, reporting lines and scope. Specific audits are then planned within it, including their **frequency**."
+  },
+  {
+   "id": "S8-5.5-0004",
+   "domain": 5,
+   "objective": "5.5",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company plans to adopt a new international information security framework. Before it builds a project plan, it compares its existing controls with each requirement of the framework to find what is missing. Which of the following activities is this?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Gap analysis",
+     "why": "Correct. A gap analysis compares the current state with a target state, such as a framework, to identify missing controls."
+    },
+    {
+     "id": "b",
+     "text": "Penetration test",
+     "why": "A penetration test tries to exploit weaknesses. It does not compare controls with framework requirements."
+    },
+    {
+     "id": "c",
+     "text": "Regulatory examination",
+     "why": "A regulatory examination is performed by a regulator on its own rules, not as internal planning for a new framework."
+    },
+    {
+     "id": "d",
+     "text": "Business impact analysis",
+     "why": "A BIA measures the impact of disruptions on business functions. It does not compare controls with a framework."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "A **gap analysis** measures the distance between where controls are today and what a framework or standard requires. The resulting list of gaps becomes the roadmap, and it is often repeated to track progress."
+  },
+  {
+   "id": "S8-5.5-0005",
+   "domain": 5,
+   "objective": "5.5",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "An auditor reviewing change management selects 25 of the 900 change tickets closed this year and checks each one for an approval record. The auditor also meets the change manager and two administrators to hear how emergency changes are handled. Which of the following data gathering techniques is the auditor using? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sampling",
+     "why": "Correct. Testing a subset of 25 tickets to draw conclusions about all 900 is sampling."
+    },
+    {
+     "id": "b",
+     "text": "Interviews",
+     "why": "Correct. Meeting staff to hear how the process works in practice is an interview."
+    },
+    {
+     "id": "c",
+     "text": "Benchmarking",
+     "why": "Benchmarking compares the organization with peers or industry practice. The auditor is testing internal records."
+    },
+    {
+     "id": "d",
+     "text": "Questionnaires",
+     "why": "Questionnaires are written questions sent to respondents. The auditor met staff in person."
+    },
+    {
+     "id": "e",
+     "text": "Behavioral testing",
+     "why": "Behavioral testing observes how people or systems react to conditions. The auditor reviewed records and asked questions."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Auditors combine evidence sources. **Sampling** tests a representative subset of records when testing every item is impractical, and **interviews** explain how a process works in practice. Questionnaires, surveys and management assertions are other common inputs."
+  },
+  {
+   "id": "S8-5.5-0006",
+   "domain": 5,
+   "objective": "5.5",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "During an assessment, a team maps each technique a known threat group has used, such as spear phishing for initial access or credential dumping, onto a matrix of adversary tactics and techniques. The team then checks which of those techniques its current detections cover. Which of the following reference sources is the team using?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cyber Kill Chain",
+     "why": "The Cyber Kill Chain describes seven linear stages of an intrusion. It is not a detailed matrix of techniques used for coverage mapping."
+    },
+    {
+     "id": "b",
+     "text": "Diamond Model of Intrusion Analysis",
+     "why": "The Diamond Model links adversary, capability, infrastructure and victim to analyze an event. It does not list techniques in a matrix."
+    },
+    {
+     "id": "c",
+     "text": "Common Vulnerability Scoring System",
+     "why": "CVSS rates the severity of vulnerabilities. It does not describe adversary behavior."
+    },
+    {
+     "id": "d",
+     "text": "MITRE ATT&CK",
+     "why": "Correct. ATT&CK is a knowledge base of adversary tactics and techniques organized as a matrix, often used to map detection coverage."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "**MITRE ATT&CK** catalogs real adversary tactics and techniques and is widely used to find detection gaps. The **Cyber Kill Chain** models intrusion stages at a higher level, and the **Diamond Model** relates the four core features of an intrusion event."
+  },
+  {
+   "id": "S8-5.5-0007",
+   "domain": 5,
+   "objective": "5.5",
+   "type": "single",
+   "difficulty": 3,
+   "stem": "A company runs an exercise where its attackers and its SOC analysts work side by side. Each time the attackers try a technique, they immediately share it so the analysts can check whether it was detected and tune their alerts before the next attempt. Which of the following best describes this exercise?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Offensive penetration testing",
+     "why": "Offensive testing alone focuses on attacking. Here the attackers and defenders cooperate in real time."
+    },
+    {
+     "id": "b",
+     "text": "Integrated penetration testing",
+     "why": "Correct. Integrated testing combines offensive and defensive teams that share results in real time to improve detection."
+    },
+    {
+     "id": "c",
+     "text": "Defensive penetration testing",
+     "why": "Defensive work alone focuses on detecting and responding. The scenario combines both roles."
+    },
+    {
+     "id": "d",
+     "text": "Unknown environment penetration testing",
+     "why": "This describes how much the testers know about the target, not how the teams cooperate."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "**Integrated** testing, often called purple teaming, joins **offensive** (red) and **defensive** (blue) work. Sharing each technique as it is attempted turns the test into a fast feedback loop that improves detections."
+  },
+  {
+   "id": "S8-5.5-0008",
+   "domain": 5,
+   "objective": "5.5",
+   "type": "multiple",
+   "difficulty": 2,
+   "stem": "A company lists the assessments planned for next year. Which of the following are external engagements? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "An examination by the financial regulator that supervises the company",
+     "why": "Correct. A regulatory examination is conducted by an outside authority."
+    },
+    {
+     "id": "b",
+     "text": "An audit by an independent firm that issues an opinion on the company's controls",
+     "why": "Correct. An independent third-party audit is performed by an outside party with no stake in the result."
+    },
+    {
+     "id": "c",
+     "text": "A self-assessment completed by each department against the control checklist",
+     "why": "A self-assessment is performed by the company's own staff, so it is internal."
+    },
+    {
+     "id": "d",
+     "text": "A review of internal audit results by the board's audit committee",
+     "why": "The audit committee is part of the company's own governance, so its review is internal."
+    },
+    {
+     "id": "e",
+     "text": "A compliance review performed by the company's compliance team",
+     "why": "The compliance team is internal staff, so this is an internal engagement."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "**External** engagements, such as **regulatory** examinations and **independent third-party audits**, are performed by outside parties and give stronger independent assurance. **Internal** activities include compliance reviews, **audit committee** oversight and **self-assessments**."
+  },
+  {
+   "id": "S8-5.6-0001",
+   "domain": 5,
+   "objective": "5.6",
+   "type": "single",
+   "difficulty": 1,
+   "stem": "A company with 4,000 employees in several time zones wants to assign security awareness modules by role, track who has completed them, and send automatic reminders to those who have not. Which of the following delivery mechanisms BEST meets these needs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "One-to-one coaching sessions",
+     "why": "Coaching is effective for individuals but does not scale to 4,000 people with automatic tracking."
+    },
+    {
+     "id": "b",
+     "text": "A learning management system",
+     "why": "Correct. An LMS assigns courses, tracks completion, sends reminders and produces reports at scale."
+    },
+    {
+     "id": "c",
+     "text": "A quarterly all-hands presentation",
+     "why": "A one-to-many session reaches many people at once but cannot assign by role or track individual completion well."
+    },
+    {
+     "id": "d",
+     "text": "A printed handbook given at hiring",
+     "why": "A handbook gives no tracking, no reminders and no updates for existing staff."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "A **learning management system (LMS)** scales training delivery and gives completion data for managerial reports. **One-to-one** and **one-to-many** sessions still have a place, for corrective coaching or live briefings, but they do not meet these tracking needs."
+  },
+  {
+   "id": "S8-5.6-0002",
+   "domain": 5,
+   "objective": "5.6",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An employee has clicked the link in three consecutive phishing simulations and entered credentials on the fake page twice. Which of the following types of training is MOST appropriate for this employee?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Initial onboarding training",
+     "why": "Onboarding training is given to new hires when they join. This employee is an existing staff member."
+    },
+    {
+     "id": "b",
+     "text": "Corrective training",
+     "why": "Correct. Corrective training addresses a specific failure or unsafe behavior shown by an individual."
+    },
+    {
+     "id": "c",
+     "text": "Training on emerging security topics",
+     "why": "Emerging topics cover new threats for everyone. The employee needs help with a basic, repeated behavior."
+    },
+    {
+     "id": "d",
+     "text": "Ongoing annual refresher training",
+     "why": "The annual refresher is given to all staff and has not changed this employee's behavior."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "**Corrective** training follows a failure, such as repeated phishing clicks, and focuses on that behavior, often one-to-one. **Targeted** training goes to a high-risk role or group, **ongoing** training reaches everyone regularly, and **onboarding** training is for new hires."
+  },
+  {
+   "id": "S8-5.6-0003",
+   "domain": 5,
+   "objective": "5.6",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "An accounts payable clerk receives an urgent email that appears to come from the CFO. It asks her to pay a supplier invoice today to new bank details and to keep it quiet because of a confidential acquisition. Based on business email compromise training, which of the following should she do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reply to the email and ask the CFO to confirm the request",
+     "why": "If the account is compromised or spoofed, the attacker receives the reply and confirms the request."
+    },
+    {
+     "id": "b",
+     "text": "Check that the display name matches the CFO before paying",
+     "why": "Display names are easy to fake and a compromised real account would also match."
+    },
+    {
+     "id": "c",
+     "text": "Pay the invoice, since the request is from a senior executive",
+     "why": "Urgency, secrecy and authority are classic BEC pressure tactics. Paying would likely send money to a criminal."
+    },
+    {
+     "id": "d",
+     "text": "Call the CFO on a number from the company directory to verify",
+     "why": "Correct. Out-of-band verification through a known, trusted channel defeats BEC requests."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "**Business email compromise** relies on urgency, authority and secrecy to push a payment or a change of bank details. Training teaches staff to verify such requests **out of band**, using a known phone number or process, never contact details provided in the message."
+  },
+  {
+   "id": "S8-5.6-0004",
+   "domain": 5,
+   "objective": "5.6",
+   "type": "multiple",
+   "difficulty": 3,
+   "stem": "The security awareness manager must show the executive team that the new awareness program has changed employee behavior. Which of the following metrics would BEST support this claim? (Choose two.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "A steady drop in the click rate on phishing simulations",
+     "why": "Correct. Fewer clicks on realistic simulations shows that behavior has changed."
+    },
+    {
+     "id": "b",
+     "text": "A rise in the share of employees who report suspicious messages",
+     "why": "Correct. More reports show staff now recognize and act on threats."
+    },
+    {
+     "id": "c",
+     "text": "The number of new training modules added to the LMS",
+     "why": "This measures the program's output, not any change in employee behavior."
+    },
+    {
+     "id": "d",
+     "text": "The total hours of training video watched",
+     "why": "Watching time shows exposure to content, not whether behavior changed."
+    },
+    {
+     "id": "e",
+     "text": "The number of employees who logged in to the training portal",
+     "why": "Logins show access to the portal, not improved security behavior."
+    }
+   ],
+   "selectCount": 2,
+   "answer": {
+    "correct": [
+     "a",
+     "b"
+    ]
+   },
+   "explanation": "Effective **metrics** measure behavior, not activity. Falling simulation click rates and rising report rates show that people recognize and react to threats. Completion and viewing counts are useful for **managerial reports** on coverage but do not prove effectiveness."
+  },
+  {
+   "id": "S8-5.6-0005",
+   "domain": 5,
+   "objective": "5.6",
+   "type": "single",
+   "difficulty": 2,
+   "stem": "Personnel behavior risk scoring shows that a small group of engineers frequently plugs unknown USB drives and charging cables into company laptops while traveling. The rest of the staff score low. Which of the following awareness actions is MOST appropriate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Repeat the full onboarding course for every employee",
+     "why": "Retraining everyone wastes time for low-risk staff and is less focused on the real problem."
+    },
+    {
+     "id": "b",
+     "text": "Assign targeted training on removable media and cable risks to that group",
+     "why": "Correct. Targeted training focuses on the specific behavior of the high-risk group identified by the scoring."
+    },
+    {
+     "id": "c",
+     "text": "Publish a general newsletter about emerging security topics",
+     "why": "A general newsletter is unlikely to change the specific behavior of this group."
+    },
+    {
+     "id": "d",
+     "text": "Remove the group's laptops until they pass a security exam",
+     "why": "This is disproportionate and disrupts work. Training should address the behavior first."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "**Personnel behavior risk scoring** identifies who needs attention. **Targeted** training on **removable media and cables**, such as malicious USB drives and cables with hidden implants, addresses that group's behavior efficiently. Technical controls, such as blocking unknown USB storage, can complement it."
+  },
+  {
+   "id": "S8-5.1-0500",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is a numbered IETF publication that defines internet standards such as protocols and formats.",
+   "options": [
+    {
+     "id": "a",
+     "text": "AML/CTF",
+     "why": "AML/CTF (Anti-money Laundering/Counter-terrorism Financing) requires training and checks to stop criminals from hiding illicit funds or funding violent extremist groups."
+    },
+    {
+     "id": "b",
+     "text": "RFC",
+     "why": "Correct. RFC stands for Request for Comments."
+    },
+    {
+     "id": "c",
+     "text": "LMS",
+     "why": "LMS (Learning Management System) delivers, tracks, and records completion of online training courses for each employee."
+    },
+    {
+     "id": "d",
+     "text": "AUP",
+     "why": "AUP (Acceptable Use Policy) lists the allowed and forbidden ways employees use company systems and networks, usually signed at hiring."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "RFC stands for Request for Comments. It is a numbered IETF publication that defines internet standards such as protocols and formats."
+  },
+  {
+   "id": "S8-5.1-0501",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It lists the allowed and forbidden ways employees use company systems and networks, usually signed at hiring.",
+   "options": [
+    {
+     "id": "a",
+     "text": "AML/CTF",
+     "why": "AML/CTF (Anti-money Laundering/Counter-terrorism Financing) requires training and checks to stop criminals from hiding illicit funds or funding violent extremist groups."
+    },
+    {
+     "id": "b",
+     "text": "LMS",
+     "why": "LMS (Learning Management System) delivers, tracks, and records completion of online training courses for each employee."
+    },
+    {
+     "id": "c",
+     "text": "RFC",
+     "why": "RFC (Request for Comments) is a numbered IETF publication that defines internet standards such as protocols and formats."
+    },
+    {
+     "id": "d",
+     "text": "AUP",
+     "why": "Correct. AUP stands for Acceptable Use Policy."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "AUP stands for Acceptable Use Policy. It lists the allowed and forbidden ways employees use company systems and networks, usually signed at hiring."
+  },
+  {
+   "id": "S8-5.1-0502",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It lets staff work from their personally owned phones and laptops under rules that separate and protect company data.",
+   "options": [
+    {
+     "id": "a",
+     "text": "LMS",
+     "why": "LMS (Learning Management System) delivers, tracks, and records completion of online training courses for each employee."
+    },
+    {
+     "id": "b",
+     "text": "RFC",
+     "why": "RFC (Request for Comments) is a numbered IETF publication that defines internet standards such as protocols and formats."
+    },
+    {
+     "id": "c",
+     "text": "BEC",
+     "why": "BEC (Business Email Compromise) tricks staff, through a spoofed or hijacked executive or vendor mailbox, into wiring funds or changing payment details."
+    },
+    {
+     "id": "d",
+     "text": "BYOD",
+     "why": "Correct. BYOD stands for Bring Your Own Device."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "BYOD stands for Bring Your Own Device. It lets staff work from their personally owned phones and laptops under rules that separate and protect company data."
+  },
+  {
+   "id": "S8-5.1-0503",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It requires training and checks to stop criminals from hiding illicit funds or funding violent extremist groups.",
+   "options": [
+    {
+     "id": "a",
+     "text": "LMS",
+     "why": "LMS (Learning Management System) delivers, tracks, and records completion of online training courses for each employee."
+    },
+    {
+     "id": "b",
+     "text": "RFC",
+     "why": "RFC (Request for Comments) is a numbered IETF publication that defines internet standards such as protocols and formats."
+    },
+    {
+     "id": "c",
+     "text": "AUP",
+     "why": "AUP (Acceptable Use Policy) lists the allowed and forbidden ways employees use company systems and networks, usually signed at hiring."
+    },
+    {
+     "id": "d",
+     "text": "AML/CTF",
+     "why": "Correct. AML/CTF stands for Anti-money Laundering/Counter-terrorism Financing."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "AML/CTF stands for Anti-money Laundering/Counter-terrorism Financing. It requires training and checks to stop criminals from hiding illicit funds or funding violent extremist groups."
+  },
+  {
+   "id": "S8-5.1-0504",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It delivers, tracks, and records completion of online training courses for each employee.",
+   "options": [
+    {
+     "id": "a",
+     "text": "BYOD",
+     "why": "BYOD (Bring Your Own Device) lets staff work from their personally owned phones and laptops under rules that separate and protect company data."
+    },
+    {
+     "id": "b",
+     "text": "BEC",
+     "why": "BEC (Business Email Compromise) tricks staff, through a spoofed or hijacked executive or vendor mailbox, into wiring funds or changing payment details."
+    },
+    {
+     "id": "c",
+     "text": "AML/CTF",
+     "why": "AML/CTF (Anti-money Laundering/Counter-terrorism Financing) requires training and checks to stop criminals from hiding illicit funds or funding violent extremist groups."
+    },
+    {
+     "id": "d",
+     "text": "LMS",
+     "why": "Correct. LMS stands for Learning Management System."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "LMS stands for Learning Management System. It delivers, tracks, and records completion of online training courses for each employee."
+  },
+  {
+   "id": "S8-5.1-0505",
+   "domain": 5,
+   "objective": "5.1",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It tricks staff, through a spoofed or hijacked executive or vendor mailbox, into wiring funds or changing payment details.",
+   "options": [
+    {
+     "id": "a",
+     "text": "AUP",
+     "why": "AUP (Acceptable Use Policy) lists the allowed and forbidden ways employees use company systems and networks, usually signed at hiring."
+    },
+    {
+     "id": "b",
+     "text": "LMS",
+     "why": "LMS (Learning Management System) delivers, tracks, and records completion of online training courses for each employee."
+    },
+    {
+     "id": "c",
+     "text": "BEC",
+     "why": "Correct. BEC stands for Business Email Compromise."
+    },
+    {
+     "id": "d",
+     "text": "AML/CTF",
+     "why": "AML/CTF (Anti-money Laundering/Counter-terrorism Financing) requires training and checks to stop criminals from hiding illicit funds or funding violent extremist groups."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "BEC stands for Business Email Compromise. It tricks staff, through a spoofed or hijacked executive or vendor mailbox, into wiring funds or changing payment details."
+  },
+  {
+   "id": "S8-5.2-0500",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the monetary cost of one occurrence of a risk, calculated as asset value times exposure factor.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SLE",
+     "why": "Correct. SLE stands for Single Loss Expectancy."
+    },
+    {
+     "id": "b",
+     "text": "ARO",
+     "why": "ARO (Annualized Rate of Occurrence) is the estimated number of times a given risk event is expected to happen in one year."
+    },
+    {
+     "id": "c",
+     "text": "ROI",
+     "why": "ROI (Return on Investment) compares the benefit of a security purchase with its cost to justify the spending."
+    },
+    {
+     "id": "d",
+     "text": "ALE",
+     "why": "ALE (Annualized Loss Expectancy) is the expected yearly cost of a risk, calculated by multiplying the per-event cost by the yearly frequency."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "SLE stands for Single Loss Expectancy. It is the monetary cost of one occurrence of a risk, calculated as asset value times exposure factor."
+  },
+  {
+   "id": "S8-5.2-0501",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the expected yearly cost of a risk, calculated by multiplying the per-event cost by the yearly frequency.",
+   "options": [
+    {
+     "id": "a",
+     "text": "ARO",
+     "why": "ARO (Annualized Rate of Occurrence) is the estimated number of times a given risk event is expected to happen in one year."
+    },
+    {
+     "id": "b",
+     "text": "ALE",
+     "why": "Correct. ALE stands for Annualized Loss Expectancy."
+    },
+    {
+     "id": "c",
+     "text": "ROI",
+     "why": "ROI (Return on Investment) compares the benefit of a security purchase with its cost to justify the spending."
+    },
+    {
+     "id": "d",
+     "text": "SLE",
+     "why": "SLE (Single Loss Expectancy) is the monetary cost of one occurrence of a risk, calculated as asset value times exposure factor."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "ALE stands for Annualized Loss Expectancy. It is the expected yearly cost of a risk, calculated by multiplying the per-event cost by the yearly frequency."
+  },
+  {
+   "id": "S8-5.2-0502",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is the estimated number of times a given risk event is expected to happen in one year.",
+   "options": [
+    {
+     "id": "a",
+     "text": "ALE",
+     "why": "ALE (Annualized Loss Expectancy) is the expected yearly cost of a risk, calculated by multiplying the per-event cost by the yearly frequency."
+    },
+    {
+     "id": "b",
+     "text": "ROI",
+     "why": "ROI (Return on Investment) compares the benefit of a security purchase with its cost to justify the spending."
+    },
+    {
+     "id": "c",
+     "text": "SLE",
+     "why": "SLE (Single Loss Expectancy) is the monetary cost of one occurrence of a risk, calculated as asset value times exposure factor."
+    },
+    {
+     "id": "d",
+     "text": "ARO",
+     "why": "Correct. ARO stands for Annualized Rate of Occurrence."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "ARO stands for Annualized Rate of Occurrence. It is the estimated number of times a given risk event is expected to happen in one year."
+  },
+  {
+   "id": "S8-5.2-0503",
+   "domain": 5,
+   "objective": "5.2",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It compares the benefit of a security purchase with its cost to justify the spending.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SLE",
+     "why": "SLE (Single Loss Expectancy) is the monetary cost of one occurrence of a risk, calculated as asset value times exposure factor."
+    },
+    {
+     "id": "b",
+     "text": "ALE",
+     "why": "ALE (Annualized Loss Expectancy) is the expected yearly cost of a risk, calculated by multiplying the per-event cost by the yearly frequency."
+    },
+    {
+     "id": "c",
+     "text": "ARO",
+     "why": "ARO (Annualized Rate of Occurrence) is the estimated number of times a given risk event is expected to happen in one year."
+    },
+    {
+     "id": "d",
+     "text": "ROI",
+     "why": "Correct. ROI stands for Return on Investment."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "ROI stands for Return on Investment. It compares the benefit of a security purchase with its cost to justify the spending."
+  },
+  {
+   "id": "S8-5.3-0500",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It asks vendors to submit a detailed solution and pricing for a defined project so bids can be compared formally.",
+   "options": [
+    {
+     "id": "a",
+     "text": "RFI",
+     "why": "RFI (Request for Information) asks vendors for general details about their capabilities early, before requirements are final."
+    },
+    {
+     "id": "b",
+     "text": "SOW",
+     "why": "SOW (Statement of Work) details the specific tasks, deliverables, timeline, and price of one project performed under a broader contract."
+    },
+    {
+     "id": "c",
+     "text": "RFQ",
+     "why": "RFQ (Request for Quote) asks vendors for exact pricing on clearly specified goods or services that are already decided."
+    },
+    {
+     "id": "d",
+     "text": "RFP",
+     "why": "Correct. RFP stands for Request for Proposal."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "RFP stands for Request for Proposal. It asks vendors to submit a detailed solution and pricing for a defined project so bids can be compared formally."
+  },
+  {
+   "id": "S8-5.3-0501",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It asks vendors for general details about their capabilities early, before requirements are final.",
+   "options": [
+    {
+     "id": "a",
+     "text": "RFQ",
+     "why": "RFQ (Request for Quote) asks vendors for exact pricing on clearly specified goods or services that are already decided."
+    },
+    {
+     "id": "b",
+     "text": "RFI",
+     "why": "Correct. RFI stands for Request for Information."
+    },
+    {
+     "id": "c",
+     "text": "SOW",
+     "why": "SOW (Statement of Work) details the specific tasks, deliverables, timeline, and price of one project performed under a broader contract."
+    },
+    {
+     "id": "d",
+     "text": "SLA",
+     "why": "SLA (Service-level Agreement) is a contract that defines measurable commitments such as 99.9 percent uptime and the penalties if the provider misses them."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "b"
+    ]
+   },
+   "explanation": "RFI stands for Request for Information. It asks vendors for general details about their capabilities early, before requirements are final."
+  },
+  {
+   "id": "S8-5.3-0502",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It asks vendors for exact pricing on clearly specified goods or services that are already decided.",
+   "options": [
+    {
+     "id": "a",
+     "text": "MOA",
+     "why": "MOA (Memorandum of Agreement) sets out the specific conditional responsibilities each party accepts to reach a shared goal, more binding than a simple pledge to cooperate."
+    },
+    {
+     "id": "b",
+     "text": "MSA",
+     "why": "MSA (Master Service Agreement) sets the general legal terms for all future work between two companies so each new project needs only a short addendum."
+    },
+    {
+     "id": "c",
+     "text": "RFQ",
+     "why": "Correct. RFQ stands for Request for Quote."
+    },
+    {
+     "id": "d",
+     "text": "RFI",
+     "why": "RFI (Request for Information) asks vendors for general details about their capabilities early, before requirements are final."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "RFQ stands for Request for Quote. It asks vendors for exact pricing on clearly specified goods or services that are already decided."
+  },
+  {
+   "id": "S8-5.3-0503",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It invites vendors to signal whether they want to take part in an upcoming procurement, before any detailed bid.",
+   "options": [
+    {
+     "id": "a",
+     "text": "MOU",
+     "why": "MOU (Memorandum of Understanding) records a mutual intent to cooperate without creating legally enforceable obligations."
+    },
+    {
+     "id": "b",
+     "text": "MSA",
+     "why": "MSA (Master Service Agreement) sets the general legal terms for all future work between two companies so each new project needs only a short addendum."
+    },
+    {
+     "id": "c",
+     "text": "SLA",
+     "why": "SLA (Service-level Agreement) is a contract that defines measurable commitments such as 99.9 percent uptime and the penalties if the provider misses them."
+    },
+    {
+     "id": "d",
+     "text": "EOI",
+     "why": "Correct. EOI stands for Expression of Interest."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "EOI stands for Expression of Interest. It invites vendors to signal whether they want to take part in an upcoming procurement, before any detailed bid."
+  },
+  {
+   "id": "S8-5.3-0504",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is a contract that defines measurable commitments such as 99.9 percent uptime and the penalties if the provider misses them.",
+   "options": [
+    {
+     "id": "a",
+     "text": "MOU",
+     "why": "MOU (Memorandum of Understanding) records a mutual intent to cooperate without creating legally enforceable obligations."
+    },
+    {
+     "id": "b",
+     "text": "SOW",
+     "why": "SOW (Statement of Work) details the specific tasks, deliverables, timeline, and price of one project performed under a broader contract."
+    },
+    {
+     "id": "c",
+     "text": "SLA",
+     "why": "Correct. SLA stands for Service-level Agreement."
+    },
+    {
+     "id": "d",
+     "text": "RFP",
+     "why": "RFP (Request for Proposal) asks vendors to submit a detailed solution and pricing for a defined project so bids can be compared formally."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "SLA stands for Service-level Agreement. It is a contract that defines measurable commitments such as 99.9 percent uptime and the penalties if the provider misses them."
+  },
+  {
+   "id": "S8-5.3-0505",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It is one specific measurable target, such as a response under 200 ms, used to judge whether the provider meets its commitments.",
+   "options": [
+    {
+     "id": "a",
+     "text": "SLO",
+     "why": "Correct. SLO stands for Service-level Objective."
+    },
+    {
+     "id": "b",
+     "text": "MOU",
+     "why": "MOU (Memorandum of Understanding) records a mutual intent to cooperate without creating legally enforceable obligations."
+    },
+    {
+     "id": "c",
+     "text": "NDA",
+     "why": "NDA (Non-disclosure Agreement) legally binds the parties to keep shared confidential information secret."
+    },
+    {
+     "id": "d",
+     "text": "SOW",
+     "why": "SOW (Statement of Work) details the specific tasks, deliverables, timeline, and price of one project performed under a broader contract."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "SLO stands for Service-level Objective. It is one specific measurable target, such as a response under 200 ms, used to judge whether the provider meets its commitments."
+  },
+  {
+   "id": "S8-5.3-0506",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It records a mutual intent to cooperate without creating legally enforceable obligations.",
+   "options": [
+    {
+     "id": "a",
+     "text": "NDA",
+     "why": "NDA (Non-disclosure Agreement) legally binds the parties to keep shared confidential information secret."
+    },
+    {
+     "id": "b",
+     "text": "MSA",
+     "why": "MSA (Master Service Agreement) sets the general legal terms for all future work between two companies so each new project needs only a short addendum."
+    },
+    {
+     "id": "c",
+     "text": "MOU",
+     "why": "Correct. MOU stands for Memorandum of Understanding."
+    },
+    {
+     "id": "d",
+     "text": "MOA",
+     "why": "MOA (Memorandum of Agreement) sets out the specific conditional responsibilities each party accepts to reach a shared goal, more binding than a simple pledge to cooperate."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "MOU stands for Memorandum of Understanding. It records a mutual intent to cooperate without creating legally enforceable obligations."
+  },
+  {
+   "id": "S8-5.3-0507",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It sets out the specific conditional responsibilities each party accepts to reach a shared goal, more binding than a simple pledge to cooperate.",
+   "options": [
+    {
+     "id": "a",
+     "text": "RFQ",
+     "why": "RFQ (Request for Quote) asks vendors for exact pricing on clearly specified goods or services that are already decided."
+    },
+    {
+     "id": "b",
+     "text": "RFP",
+     "why": "RFP (Request for Proposal) asks vendors to submit a detailed solution and pricing for a defined project so bids can be compared formally."
+    },
+    {
+     "id": "c",
+     "text": "MOU",
+     "why": "MOU (Memorandum of Understanding) records a mutual intent to cooperate without creating legally enforceable obligations."
+    },
+    {
+     "id": "d",
+     "text": "MOA",
+     "why": "Correct. MOA stands for Memorandum of Agreement."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "d"
+    ]
+   },
+   "explanation": "MOA stands for Memorandum of Agreement. It sets out the specific conditional responsibilities each party accepts to reach a shared goal, more binding than a simple pledge to cooperate."
+  },
+  {
+   "id": "S8-5.3-0508",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It legally binds the parties to keep shared confidential information secret.",
+   "options": [
+    {
+     "id": "a",
+     "text": "NDA",
+     "why": "Correct. NDA stands for Non-disclosure Agreement."
+    },
+    {
+     "id": "b",
+     "text": "EOI",
+     "why": "EOI (Expression of Interest) invites vendors to signal whether they want to take part in an upcoming procurement, before any detailed bid."
+    },
+    {
+     "id": "c",
+     "text": "MSA",
+     "why": "MSA (Master Service Agreement) sets the general legal terms for all future work between two companies so each new project needs only a short addendum."
+    },
+    {
+     "id": "d",
+     "text": "SLO",
+     "why": "SLO (Service-level Objective) is one specific measurable target, such as a response under 200 ms, used to judge whether the provider meets its commitments."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "NDA stands for Non-disclosure Agreement. It legally binds the parties to keep shared confidential information secret."
+  },
+  {
+   "id": "S8-5.3-0509",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It sets the general legal terms for all future work between two companies so each new project needs only a short addendum.",
+   "options": [
+    {
+     "id": "a",
+     "text": "MSA",
+     "why": "Correct. MSA stands for Master Service Agreement."
+    },
+    {
+     "id": "b",
+     "text": "RFQ",
+     "why": "RFQ (Request for Quote) asks vendors for exact pricing on clearly specified goods or services that are already decided."
+    },
+    {
+     "id": "c",
+     "text": "NDA",
+     "why": "NDA (Non-disclosure Agreement) legally binds the parties to keep shared confidential information secret."
+    },
+    {
+     "id": "d",
+     "text": "EOI",
+     "why": "EOI (Expression of Interest) invites vendors to signal whether they want to take part in an upcoming procurement, before any detailed bid."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "a"
+    ]
+   },
+   "explanation": "MSA stands for Master Service Agreement. It sets the general legal terms for all future work between two companies so each new project needs only a short addendum."
+  },
+  {
+   "id": "S8-5.3-0510",
+   "domain": 5,
+   "objective": "5.3",
+   "type": "single",
+   "difficulty": 1,
+   "drill": true,
+   "stem": "Quick drill: which acronym matches this description? It details the specific tasks, deliverables, timeline, and price of one project performed under a broader contract.",
+   "options": [
+    {
+     "id": "a",
+     "text": "RFQ",
+     "why": "RFQ (Request for Quote) asks vendors for exact pricing on clearly specified goods or services that are already decided."
+    },
+    {
+     "id": "b",
+     "text": "RFP",
+     "why": "RFP (Request for Proposal) asks vendors to submit a detailed solution and pricing for a defined project so bids can be compared formally."
+    },
+    {
+     "id": "c",
+     "text": "SOW",
+     "why": "Correct. SOW stands for Statement of Work."
+    },
+    {
+     "id": "d",
+     "text": "MSA",
+     "why": "MSA (Master Service Agreement) sets the general legal terms for all future work between two companies so each new project needs only a short addendum."
+    }
+   ],
+   "answer": {
+    "correct": [
+     "c"
+    ]
+   },
+   "explanation": "SOW stands for Statement of Work. It details the specific tasks, deliverables, timeline, and price of one project performed under a broader contract."
+  }
+ ]
+}
